@@ -1,0 +1,69 @@
+{
+ "palabra_cta": "SEÑALES",
+ "variante": "noche",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "5 señales de que\ntu web frena el\n[crecimiento]",
+   "subtitulo": "Y cómo comprobar cada una\nsin ayuda técnica",
+   "pie": "¿Cuántas te pasan?",
+   "tamano": 92
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Señal 1 de 5",
+   "titulo": "Las solicitudes llegan\na un buzón sin control",
+   "cuerpo": [
+    "Un buzón genérico, sin aviso al comercial ni seguimiento. Nadie sabe cuántas se quedan sin respuesta."
+   ],
+   "destacado": "**Compruébalo:** pide tú un presupuesto desde la web y mide cuánto tardan en contestarte."
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Señal 2 de 5",
+   "titulo": "En el móvil cuesta\npedir presupuesto",
+   "cuerpo": [
+    "El botón no se ve, el teléfono no se puede pulsar o el formulario pide demasiado. Cada paso de más es una excusa para dejarlo."
+   ],
+   "destacado": "**Compruébalo:** abre tu web en el móvil y cuenta los toques hasta enviar una solicitud."
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Señal 3 de 5",
+   "titulo": "Tu equipo comercial\nno sabe de dónde\nviene cada cliente",
+   "cuerpo": [
+    "Google, un anuncio, una recomendación… Sin ese dato no sabes qué funciona ni dónde invertir."
+   ],
+   "destacado": "**Compruébalo:** pregunta de dónde llegaron los 10 últimos clientes. ¿Hay datos o solo suposiciones?"
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Señal 4 de 5",
+   "titulo": "Cambiar un texto\ntarda semanas",
+   "cuerpo": [
+    "Todo depende de una persona o de un proveedor. Mientras, la web sigue enseñando servicios y datos que ya no valen."
+   ],
+   "destacado": "**Compruébalo:** piensa en el último cambio que pediste. ¿Cuánto tardó en publicarse?"
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Señal 5 de 5",
+   "titulo": "La web no habla de lo que\nhoy más factura",
+   "cuerpo": [
+    "La empresa ha crecido y ha cambiado. La web se quedó como el día que se publicó."
+   ],
+   "destacado": "**Compruébalo:** escribe tus 3 servicios más rentables. ¿Aparecen en la página de inicio?"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Comenta [SEÑALES]",
+   "texto": "Te enviamos la checklist para revisar tu web con tu equipo.",
+   "secundario": "Si te pasan dos o más, tu web funciona como un folleto, no como una herramienta comercial.",
+   "web": "corexia.es"
+  }
+ ],
+ "caption": "5 señales de que tu web está frenando el crecimiento de tu empresa. Y cómo comprobar cada una sin ayuda técnica.\n\n1. Las solicitudes llegan a un correo que nadie controla.\nPide tú un presupuesto desde la web y mide cuánto tardan en contestarte.\n\n2. En el móvil cuesta pedir presupuesto.\nAbre tu web en el móvil y cuenta los toques hasta enviar una solicitud.\n\n3. El equipo comercial no sabe de dónde viene cada cliente.\nPregunta de dónde llegaron los 10 últimos. ¿Hay datos o solo suposiciones?\n\n4. Cambiar un texto tarda semanas.\nPiensa en el último cambio que pediste. ¿Cuánto tardó en publicarse?\n\n5. La web no habla de lo que hoy más factura.\nEscribe tus 3 servicios más rentables. ¿Aparecen en la página de inicio?\n\nSi te pasan dos o más, tu web funciona como un folleto, no como una herramienta comercial. Tiene arreglo, y no siempre hace falta empezar de cero.\n\nComenta SEÑALES y te enviamos la checklist para revisarla con tu equipo.\n\n#diseñoweb #pymes #empresas #ventas #transformaciondigital #alicante #valencia",
+ "gbp": "5 señales de que tu web está frenando el crecimiento de tu empresa, y cómo comprobarlas en pocos minutos:\n\n1. Las solicitudes llegan a un correo que nadie controla. Pide tú un presupuesto desde la web y mide cuánto tardan en contestar.\n2. En el móvil cuesta pedir presupuesto. Cuenta los toques que necesitas hasta enviar una solicitud.\n3. El equipo comercial no sabe de dónde viene cada cliente. Pregunta por los 10 últimos.\n4. Cambiar un texto tarda semanas porque depende de una persona o de un proveedor.\n5. La web no habla de los servicios que hoy más facturan.\n\nSi te pasan dos o más, la web funciona como un folleto y no como una herramienta comercial. Tiene arreglo, y no siempre hace falta empezar de cero. Primera consulta gratis en corexia.es",
+ "linkedin_titulo": "5 señales de que tu web frena el crecimiento",
+ "linkedin_texto": "Muchas empresas que crecen siguen con la web que hicieron cuando eran la mitad de grandes. No falla de forma visible: simplemente deja de ayudar a vender.\n\nCinco señales que conviene revisar con el equipo, cada una con una comprobación sencilla:\n\n1. Las solicitudes llegan a un correo genérico y nadie sabe cuántas se pierden. Pedid un presupuesto desde vuestra propia web y medid el tiempo de respuesta.\n2. En el móvil cuesta pedir presupuesto. Contad los toques hasta enviar una solicitud.\n3. El equipo comercial no sabe de dónde viene cada cliente. Sin ese dato, cualquier decisión de inversión es una suposición.\n4. Actualizar la web depende de una persona o de un proveedor que tarda semanas.\n5. La web no habla de los servicios que hoy más facturan.\n\nUna web pensada como herramienta comercial recoge cada solicitud, avisa a quien tiene que responder, registra el origen y la puede actualizar vuestro propio equipo. Una web pensada como folleto solo informa.\n\nEn Corexia empezamos por entender cómo vende la empresa y dónde se atasca; después proponemos qué cambiar, con alcance, precio y plazos cerrados.\n\n¿Cuántas de las cinco os pasan?"
+}
