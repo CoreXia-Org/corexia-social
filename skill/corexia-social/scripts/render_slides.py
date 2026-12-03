@@ -7,7 +7,8 @@ Tipos de slide: portada, texto, caso, comparativa, pasos, cta y visuales: dato, 
 google, iconos, notificaciones (ver SKILL.md).
 Opciones: portada con "cifra" gigante; cualquier slide con "fondo": "degradado" (slide de acento).
 Pieza (clave "pieza"): carrusel (6-8 slides) o imagen (1 sola slide, sin numeración ni «Desliza»).
-Variantes (clave "variante" del JSON o --variante): noche (fondo navy) y dia (fondo claro).
+Variantes (clave "variante" del JSON o --variante): noche (fondo navy), dia (fondo claro) y boceto
+(papel, tinta negra y dibujos a mano con rough.js; clave "dibujos" por slide).
 """
 import argparse, asyncio, base64, html, json, re, sys
 from pathlib import Path
@@ -19,6 +20,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
+ROUGH = ROOT / "assets" / "vendor" / "rough.js"
+DIBUJOS_JS = ROOT / "assets" / "dibujos.js"
 
 
 def font_face():
@@ -33,6 +36,7 @@ def md(t):
     t = html.escape(t or "")
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\[(.+?)\]", r'<span class="grad">\1</span>', t)
+    t = re.sub(r"==(.+?)==", r'<span class="sel">\1</span>', t)
     return t.replace("\n", "<br>")
 
 
@@ -55,6 +59,10 @@ TEMAS = {
             "label": "#0a86c4", "violet": "#6a46f0", "card": "#fff", "cardb": "rgba(23,140,248,.35)",
             "col": "#fff", "colb": "rgba(40,70,160,.14)", "sharea": ".1", "shareb": ".14",
             "shadow": "0 18px 40px rgba(20,40,100,.08)", "phone": "#0b1530"},
+    "boceto": {"bg": "#f3f2ee", "ink": "#111111", "text": "#2c2c2c", "muted": "#6a6a6a", "soft": "#111111", "dot": "#111111",
+               "grid": "transparent", "glow1": "transparent", "glow2": "transparent",
+               "label": "#3d4ee8", "violet": "#3d4ee8", "card": "transparent", "cardb": "#111111",
+               "col": "transparent", "colb": "#111111", "sharea": "0", "shareb": "0", "shadow": "none", "phone": "#111111"},
 }
 
 
@@ -88,7 +96,7 @@ VISUALES = ("dato", "cita", "antesdespues", "google", "iconos", "notificaciones"
 def icono(nombre, size):
     if nombre not in ICONOS:
         sys.exit(f"Icono desconocido: {nombre}. Usa: {', '.join(ICONOS)}")
-    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="#fff" stroke-width="2" '
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round">{ICONOS[nombre]}</svg>')
 
 
@@ -151,7 +159,7 @@ p+p{margin-top:22px}
 .sk{height:16px;border-radius:8px;background:#e3e6ea;margin:6px 0}
 .igrid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .ic{border-radius:22px;padding:34px 32px;background:var(--col);border:2px solid var(--colb);box-shadow:var(--shadow)}
-.ib{width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6);margin-bottom:22px}
+.ib{color:#fff;width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6);margin-bottom:22px}
 .ic h4{font-size:34px;font-weight:700;line-height:1.2;margin-bottom:8px}.ic p{font-size:26px;line-height:1.45}
 .irow{display:flex;gap:30px;align-items:flex-start;margin-bottom:34px}.irow .ib{flex:none;margin:0}
 .irow h4{font-size:38px;font-weight:700;line-height:1.2;margin-bottom:6px}.irow p{font-size:28px;line-height:1.45}
@@ -161,9 +169,26 @@ p+p{margin-top:22px}
 .clk{font-size:92px;font-weight:500;line-height:1;letter-spacing:-2px}
 .dte{font-size:22px;color:rgba(255,255,255,.8);margin:8px 0 24px}
 .ntf{display:flex;gap:16px;text-align:left;background:rgba(255,255,255,.92);color:#16181d;border-radius:24px;padding:14px 18px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.ntf .ni{flex:none;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6)}
+.ntf .ni{color:#fff;flex:none;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6)}
 .ntf .na{display:flex;justify-content:space-between;font-size:15px;color:#6b7280;text-transform:uppercase;letter-spacing:1px}
 .ntf .nt{font-size:21px;font-weight:700;line-height:1.25;margin-top:2px}.ntf .nx{font-size:18px;color:#3f4550;line-height:1.3}
+.sel{display:inline-block;position:relative;padding:.06em .3em;margin:.12em 0;background:rgba(23,180,248,.22);border-left:4px solid var(--label);border-right:4px solid var(--label);font-weight:400;text-transform:uppercase;font-size:.52em;letter-spacing:-.02em;line-height:1.15;vertical-align:middle}
+.sel:before,.sel:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--label)}
+.sel:before{left:-11px;top:-9px}.sel:after{right:-11px;bottom:-9px}
+body.boceto .bg{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.boceto h1{letter-spacing:-4px;line-height:1}body.boceto h2{letter-spacing:-2px}
+body.boceto .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+body.boceto .cta-img .grad,body.boceto p .grad{color:var(--label)}
+body.boceto .sel{background:rgba(61,78,232,.2)}
+body.boceto .card,body.boceto .col,body.boceto .ic,body.boceto .ba,body.boceto .share{background:transparent;border:3px solid #111;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:none}
+body.boceto .ba-d{border-color:var(--label)}
+body.boceto .n,body.boceto .ib,body.boceto .av{background:transparent;border:3px solid #111;color:#111;border-radius:50% 45% 52% 48%/48% 52% 46% 54%}
+body.boceto .ib{border-radius:18px 22px 16px 24px}
+body.boceto .rule{background:#111;height:3px}
+body.boceto .strike:after{background:var(--label)}
+.hdr{position:absolute;left:110px;top:92px;font-size:26px;font-weight:500;color:#111}.hdr:before{content:"";display:block;width:430px;height:3px;background:#111;margin-bottom:20px}
+.dib{position:absolute;overflow:visible;pointer-events:none}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible;pointer-events:none}
 body.acento{background:linear-gradient(140deg,#17b4f8 0%,#4f7ff7 45%,#7c5cf6 100%);--ink:#fff;--text:rgba(255,255,255,.9);--muted:rgba(255,255,255,.78);--soft:#fff;--label:#fff;--grid:rgba(255,255,255,.08);--dot:#fff}
 body.acento .glow,body.acento .glow2{display:none}
 body.acento .sq{background:#fff!important}
@@ -262,7 +287,7 @@ def slide_html(s, i):
         out = head.replace('<h2>', '<h2 style="margin-bottom:28px">', 1)
         if s.get("texto"):
             out += f'<p style="margin:-6px 0 34px">{md(s["texto"])}</p>'
-        return out + (f'<div class="phone"><div class="scr"><div class="sbar">{icono("lupa", 26).replace("#fff", "#5f6368")}'
+        return out + (f'<div class="phone"><div class="scr"><div class="sbar">{icono("lupa", 26).replace("currentColor", "#5f6368")}'
                       f'{html.escape(s["busqueda"])}</div><div class="tabs"><span class="on">Todo</span><span>Maps</span>'
                       f'<span>Imágenes</span><span>Noticias</span></div><div class="map">{pins}</div>{res}</div></div>')
     if t == "iconos":
@@ -290,7 +315,60 @@ def slide_html(s, i):
     raise ValueError(f"Tipo de slide desconocido: {t}")
 
 
-def page(inner, n, total, ff, tema, derecha=None, acento=False):
+POSICIONES = {"arriba-izq": (60, 150), "arriba-der": (None, 30), "abajo-izq": (50, None), "abajo-der": (None, None),
+              "centro-izq": (50, "c"), "centro-der": (None, "c")}
+
+
+def dibujos_html(lista):
+    out = ""
+    for k, d in enumerate(lista or []):
+        tam = d.get("tam", 420)
+        x, y = d.get("x"), d.get("y")
+        px, py = POSICIONES.get(d.get("pos", "abajo-izq"), (50, None))
+        if x is None:
+            x = px if px is not None else 1080 - 50 - tam
+        if y is None:
+            y = (1350 - tam) // 2 if py == "c" else (py if py is not None else 1350 - 170 - tam)
+        sw = round(5.2 * 200 / tam, 2)  # grosor visual constante (~5 px)
+        op = html.escape(json.dumps({"seed": d.get("seed", 11 + k * 7), "sw": d.get("trazo", sw), "acento": d.get("acento", True)}))
+        rot = f"transform:rotate({d['rot']}deg);" if d.get("rot") else ""
+        out += (f'<svg class="dib" data-dibujo="{html.escape(d["nombre"])}" data-op="{op}" viewBox="0 0 200 200" '
+                f'style="left:{x}px;top:{y}px;width:{tam}px;height:{tam}px;{rot}"></svg>')
+    return out
+
+
+SCRIPT_BOCETO = """<script>{rough}</script><script>{dib}</script><script>
+document.fonts.ready.then(() => {{
+  try {{
+    document.querySelectorAll('svg[data-dibujo]').forEach(el => dibujar(el, el.dataset.dibujo, JSON.parse(el.dataset.op)));
+    const ov = document.getElementById('ov'), rc = rough.svg(ov);
+    document.querySelectorAll('h1 .grad, h2 .grad').forEach((e, i) => {{
+      const r = e.getBoundingClientRect();
+      const o = {{stroke: CX_ACC, strokeWidth: 4, roughness: 1.3, bowing: 2, seed: 9 + i, disableMultiStroke: true}};
+      if (r.width / r.height > 3.6) {{  // palabra muy ancha: subrayado a mano en vez de círculo
+        const y = r.bottom - r.height * 0.08;
+        ov.appendChild(rc.curve([[r.left - 6, y], [r.left + r.width * .5, y + 10], [r.right + 8, y - 2]], o));
+        ov.appendChild(rc.curve([[r.left + 14, y + 14], [r.left + r.width * .55, y + 20], [r.right - 10, y + 10]], o));
+      }} else {{
+        ov.appendChild(rc.ellipse(r.left + r.width / 2, r.top + r.height / 2 + 4, r.width + 56, r.height + 6, o));
+      }}
+    }});
+  }} catch (err) {{ window.__error = String(err); }}
+  window.__listo = true;
+}});
+</script>"""
+
+
+def page(inner, n, total, ff, tema, derecha=None, acento=False, boceto=False, s=None):
+    s = s or {}
+    if boceto:
+        caja = s.get("caja")
+        estilo_c = f' style="left:{caja[0]}px;top:{caja[1]}px;right:{caja[2]}px;bottom:{caja[3]}px"' if caja else ""
+        script = SCRIPT_BOCETO.format(rough=ROUGH.read_text(encoding="utf-8"), dib=DIBUJOS_JS.read_text(encoding="utf-8"))
+        return (f'<html><head><meta charset="utf-8"><style>{ff}{tema}{CSS}</style></head><body class="boceto{" acento" if acento else ""}">'
+                f'<div class="bg"></div><div class="hdr">Corexia</div>{dibujos_html(s.get("dibujos"))}<div class="c"{estilo_c}>{inner}</div>'
+                f'<svg id="ov"></svg><div class="foot"><div class="brand">{logo(n, "width:40px;height:40px")}corexia.es</div>'
+                f'<div>{derecha or f"{n} / {total}"}</div></div>{script}</body></html>')
     corners = ('<div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>'
                '<div class="sq" style="left:43px;top:43px;background:#17b4f8"></div><div class="sq" style="right:43px;top:43px;background:#7c5cf6"></div>'
                '<div class="sq" style="left:43px;bottom:43px;background:#7c5cf6"></div><div class="sq" style="right:43px;bottom:43px;background:#17b4f8"></div>')
@@ -319,8 +397,13 @@ async def render(spec, out, prefijo, variante=None):
         b = await p.chromium.launch()
         pg = await b.new_page(viewport={"width": 1080, "height": 1350})
         for i, s in enumerate(slides, 1):
-            await pg.set_content(page(slide_html(s, i), i, len(slides), ff, tema, derecha, s.get("fondo") == "degradado"))
+            await pg.set_content(page(slide_html(s, i), i, len(slides), ff, tema, derecha, s.get("fondo") == "degradado", variante == "boceto", s))
             await pg.evaluate("document.fonts.ready")
+            if variante == "boceto":
+                await pg.wait_for_function("window.__listo === true", timeout=10000)
+                err = await pg.evaluate("window.__error || ''")
+                if err:
+                    sys.exit(f"Error al dibujar la slide {i}: {err}")
             await pg.wait_for_timeout(150)
             over = await pg.evaluate("(()=>{const c=document.querySelector('.c');return c.scrollHeight>c.clientHeight+2})()")
             f = out / f"{prefijo}-{i}.png"
