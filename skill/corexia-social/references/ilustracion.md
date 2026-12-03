@@ -28,10 +28,10 @@ Ilustraciones hechas a mano en código (`assets/dibujos.js`, con rough.js) para 
 - **Pelo:** tinta rayada densa. Cambia de forma entre personajes (corto, melena…).
 - **Piel:** color papel; no se representa ningún tono de piel concreto.
 - **Ropa:** rayado en cian o violeta. Traje con corbata o americana con solapas para perfiles profesionales.
-- **Manos:** óvalos simples, sin dedos. Nunca tapan ojos ni boca. Un brazo que cruza el cuerpo lleva relleno de papel debajo y el rayado en otro ángulo para separarse de la ropa.
+- **Manos:** formas simples. Si la mano es protagonista (p. ej. un puño), marca los dedos doblados con 3 pliegues y el pulgar por encima; si no, basta un óvalo. Nunca tapan ojos ni boca. Un brazo que cruza el cuerpo lleva relleno de papel debajo y el rayado en otro ángulo para separarse de la ropa.
 - **Diversidad:** alterna hombres y mujeres. En un carrusel con 2 o más personas no repitas siempre el mismo personaje.
 - **Repertorio de poses y expresiones:**
-  - `pensativo`: duda o problema; cabeza ladeada, mirada hacia arriba, una ceja levantada, puño apoyado en la mandíbula (nunca dedos sobre la cara) y burbujas de pensamiento con «?».
+  - `pensativo`: duda o problema; cabeza ladeada, mirada hacia arriba, una ceja levantada, puño de frente bajo la barbilla con los dedos doblados marcados y el brazo en diagonal sin tapar la corbata y burbujas de pensamiento con «?».
   - `contento`: resultado conseguido; brazos arriba, ojos cerrados de alegría.
   - `abogada`: profesional en acción, con un documento en la mano.
 
