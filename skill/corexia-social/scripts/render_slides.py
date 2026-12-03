@@ -193,6 +193,7 @@ body.boceto .strike:after{background:var(--label)}
 .hdr:after{content:"";width:260px;height:4px;margin-left:22px;border-radius:2px;background:linear-gradient(90deg,#17b4f8,#7c5cf6)}
 body.boceto .foot .brand{visibility:hidden}
 .dib{position:absolute;overflow:visible;pointer-events:none}
+.ilus{mix-blend-mode:multiply;height:auto}
 #ov{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible;pointer-events:none}
 body.acento{background:linear-gradient(140deg,#17b4f8 0%,#4f7ff7 45%,#7c5cf6 100%);--ink:#fff;--text:rgba(255,255,255,.9);--muted:rgba(255,255,255,.78);--soft:#fff;--label:#fff;--grid:rgba(255,255,255,.08);--dot:#fff}
 body.acento .glow,body.acento .glow2{display:none}
@@ -324,9 +325,28 @@ POSICIONES = {"arriba-izq": (60, 150), "arriba-der": (None, 30), "abajo-izq": (5
               "centro-izq": (50, "c"), "centro-der": (None, "c")}
 
 
+BASE = Path(".")  # carpeta del JSON: las rutas de "imagen" son relativas a ella
+
+
+def imagen_html(d):
+    """Ilustración en PNG/JPG (p. ej. generada con IA en el estilo de references/ilustracion.md).
+    {"imagen": ruta, "x", "y", "tam": ancho px}. Se funde con el papel con multiply: el fondo de la imagen debe ser blanco."""
+    ruta = Path(d["imagen"])
+    ruta = ruta if ruta.is_absolute() else BASE / ruta
+    if not ruta.exists():
+        ruta = Path(__file__).resolve().parent.parent / d["imagen"]
+    mime = "image/png" if ruta.suffix.lower() == ".png" else "image/jpeg"
+    b64 = base64.b64encode(ruta.read_bytes()).decode()
+    return (f'<img class="dib ilus" src="data:{mime};base64,{b64}" '
+            f'style="left:{d.get("x", 60)}px;top:{d.get("y", 170)}px;width:{d.get("tam", 960)}px">')
+
+
 def dibujos_html(lista):
     out = ""
     for k, d in enumerate(lista or []):
+        if d.get("imagen"):
+            out += imagen_html(d)
+            continue
         tam = d.get("tam", 420)
         x, y = d.get("x"), d.get("y")
         px, py = POSICIONES.get(d.get("pos", "abajo-izq"), (50, None))
@@ -452,4 +472,5 @@ if __name__ == "__main__":
     ap.add_argument("--prefijo", default="corexia")
     ap.add_argument("--variante", choices=list(TEMAS), help="anula la clave \"variante\" del JSON")
     a = ap.parse_args()
+    BASE = Path(a.spec).resolve().parent
     asyncio.run(render(json.loads(Path(a.spec).read_text(encoding="utf-8")), Path(a.salida), a.prefijo, a.variante))

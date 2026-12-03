@@ -120,6 +120,8 @@ def main(path):
                 if x.get("icono", "mensaje") not in ICONOS:
                     E.append(f"Slide {i}: icono «{x.get('icono')}» no existe.")
         for dj in s.get("dibujos", []) or []:
+            if dj.get("imagen"):
+                continue
             if dj.get("nombre") not in DIBUJOS:
                 E.append(f"Slide {i}: dibujo «{dj.get('nombre')}» no existe. Usa: {', '.join(DIBUJOS)}.")
         if s.get("dibujos") and variante != "boceto":
