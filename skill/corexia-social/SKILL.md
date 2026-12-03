@@ -17,7 +17,7 @@ Genera una publicación completa con la marca de Corexia, la revisa y la deja pr
 2. **Competencia.** Busca en la web lo que han publicado recientemente 2-3 competidores de `marca.md` (web, blog, redes). Detecta un tema que tratan de forma genérica o con promesas vagas y que Corexia puede explicar mejor con su diferencial. Si no encuentras nada útil, sigue con la rotación.
 3. **Contenido.** Escribe `publicacion.json` con estas claves:
    - `palabra_cta`: la palabra que se pide comentar (p. ej. `GEO`).
-   - `variante`: `noche` o `dia`, la contraria a la de la última entrada del historial.
+   - `variante`: `noche`, `dia` o `boceto`, la siguiente en la rotación (ver «Plantillas»).
    - `pieza`: `carrusel` o `imagen` (ver «Piezas»).
    - `slides`: carrusel = 6-8 slides con los tipos de abajo; la primera es `portada` y debe parar el scroll, la última siempre `cta`, y al menos 2 son visuales (`dato`, `cita`, `antesdespues`, `google`, `iconos`); no más de 2 `texto` seguidas. Imagen = 1 sola slide visual o `portada`. Una idea por slide, frases cortas.
    - `caption`: Instagram/Facebook, ≤ 2.000 caracteres, primera línea = gancho, 5-8 hashtags al final, CTA «Comenta PALABRA» o consulta gratis.
@@ -31,7 +31,7 @@ Genera una publicación completa con la marca de Corexia, la revisa y la deja pr
    - Corrige, vuelve a renderizar y repite. Máximo 2 rondas. Si sigue habiendo un problema bloqueante, en el paso 7 programa con `"draft": true` y avisa.
 6. **Subida.** `python scripts/subir_github.py --repo <repo> --carpeta AAAA-MM-DD-tema salida/*-[0-9].png` (orden -1 … -n) y después el PDF si es carrusel (`... --carpeta AAAA-MM-DD-tema salida/*-linkedin.pdf`). Devuelve las URLs raw. Token: variable `GITHUB_TOKEN` (si viene en las instrucciones de la tarea, expórtalo así) o archivo `.corexia-secrets/github_token`. Nunca lo escribas en el resumen, en commits ni en el post.
 7. **Metricool.** Programa Instagram (carrusel o imagen) y GBP a la hora de `config.json` del mismo día, según `references/metricool.md`.
-8. **Historial.** `python scripts/subir_github.py --repo <repo> --historial "AAAA-MM-DD | formato | tema | palabra CTA | redes | pieza: carrusel|imagen | variante: noche|dia"`. Pieza y variante son obligatorias: las siguientes publicaciones las usan para rotar.
+8. **Historial.** `python scripts/subir_github.py --repo <repo> --historial "AAAA-MM-DD | formato | tema | palabra CTA | redes | pieza: carrusel|imagen | variante: noche|dia|boceto"`. Pieza y variante son obligatorias: las siguientes publicaciones las usan para rotar.
 9. **Resumen final** (breve):
    - Tema elegido y qué viste en la competencia.
    - Revisión: una línea por ronda con lo corregido, o «sin cambios».
@@ -41,7 +41,7 @@ Genera una publicación completa con la marca de Corexia, la revisa y la deja pr
    - Cualquier fallo.
 
 ## Tipos de slide (JSON)
-Marcado: `[texto]` = degradado de marca (como mucho 1 por slide), `**texto**` = negrita, `\n` = salto de línea.
+Marcado: `[texto]` = degradado de marca (en `boceto`: rodeado con un círculo a mano, o subrayado si es muy ancho; como mucho 1 por slide), `==texto==` = recuadro de selección en mayúsculas finas con tiradores (como en Figma/Canva), `**texto**` = negrita, `\n` = salto de línea.
 ```json
 {"tipo":"portada","tachado":["Mito parte 1","parte 2"],"titulo":"Frase\ncon [clave]","pie":"¿De verdad?"}
 {"tipo":"portada","titulo":"Gancho grande","subtitulo":"opcional","pie":"Te lo contamos","tamano":104}
@@ -81,12 +81,21 @@ Ejemplos completos: `assets/ejemplo-seo-geo.json`, `assets/ejemplo-visual.json` 
 
 Regla: tras 2 carruseles seguidos en el historial, la siguiente es `imagen`; nunca 2 imágenes seguidas. Las entradas antiguas sin `pieza:` cuentan como carrusel.
 
-## Plantillas (se alternan)
-Hay dos variantes con la misma marca; se intercalan publicación a publicación para que el perfil no se vea monótono:
+## Plantillas (rotan)
+Tres variantes con la misma marca, en este orden: `noche` → `dia` → `boceto` → `noche`…
 - `noche`: fondo navy #060c1a, texto blanco.
 - `dia`: fondo claro #f3f6fc, texto navy #0b1530, tarjetas blancas con sombra suave.
+- `boceto`: estilo editorial de cuaderno. Papel #f3f2ee con textura, tinta negra, titulares enormes, un solo acento azul #3d4ee8 (recuadro de selección `==…==` y círculo a mano en `[…]`) y dibujos a mano (rough.js). Cabecera con línea y «Corexia». Funciona mejor con poco texto: la portada o la imagen única se apoyan en un dibujo + titular corto que nombra el problema del cliente («¿Qué ==automatizo== [primero]?»).
 
-Regla: la variante es la contraria a la de la última línea de `historial.md` que tenga `variante:`. Si ninguna la tiene, empieza por `dia`. Se puede forzar al renderizar con `--variante noche|dia`.
+Regla: usa la siguiente a la de la última línea de `historial.md` que tenga `variante:`. Si ninguna la tiene, empieza por `dia`. Se puede forzar con `--variante noche|dia|boceto`.
+
+### Dibujos (solo `boceto`)
+Cada slide acepta `"dibujos": [{"nombre":"pensativo","pos":"abajo-izq","tam":420}]`. Posición con `pos` (`arriba-izq`, `arriba-der`, `abajo-izq`, `abajo-der`, `centro-izq`, `centro-der`) o con `x`/`y` en píxeles (lienzo 1080×1350); `tam` = lado en px; opcional `rot` (grados) y `acento` (false = todo en negro). Para dejar sitio al dibujo, mueve el bloque de texto con `"caja": [izq, arriba, der, abajo]` (márgenes en px; por defecto 110, 150, 110, 190).
+Dibujos: pensativo, contento, lio (ovillo de dudas con «?»), monedas (€), grafica, bombilla, reloj, lupa, movil, sobre, calendario, engranajes, robot, bocadillo, check, flecha, chispas.
+- Portada típica: personaje (`pensativo` o `lio` encima, como un pensamiento) a la izquierda y titular a la derecha con `caja`; 1-2 dibujos pequeños de apoyo en las esquinas.
+- Slides interiores: como mucho 1 dibujo pequeño (160-280 px) en una esquina libre. Que no pise el texto: revisa cada PNG.
+- No copies ilustraciones de otras cuentas: usa solo estos dibujos.
+Ejemplo: `assets/ejemplo-boceto.json`.
 
 ## Identidad visual (ya incluida en el script; no la cambies)
 Fondo con rejilla sutil (navy o claro según variante) · degradado cian #17b4f8 → violeta #7c5cf6 · Poppins · esquinas de marco con cuadrados de color (el motivo del logo) · pie con logo y «corexia.es» · numeración n / total (o «Comenta PALABRA» en imagen única). Formato 1080×1350.
