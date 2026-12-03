@@ -326,6 +326,7 @@ POSICIONES = {"arriba-izq": (60, 150), "arriba-der": (None, 30), "abajo-izq": (5
 
 
 BASE = Path(".")  # carpeta del JSON: las rutas de "imagen" son relativas a ella
+ILUSTRACIONES = Path(__file__).resolve().parent.parent / "assets" / "ilustraciones"  # <nombre>.png por dibujo
 
 
 def imagen_html(d):
@@ -354,6 +355,13 @@ def dibujos_html(lista):
             x = px if px is not None else 1080 - 50 - tam
         if y is None:
             y = (1350 - tam) // 2 if py == "c" else (py if py is not None else 1350 - 170 - tam)
+        png = ILUSTRACIONES / f"{d['nombre']}.png"
+        if png.exists() and not d.get("vector"):  # ilustración de la librería en imagen (mejor acabado)
+            rot = f"transform:rotate({d['rot']}deg);" if d.get("rot") else ""
+            b64 = base64.b64encode(png.read_bytes()).decode()
+            out += (f'<img class="dib ilus" alt="" src="data:image/png;base64,{b64}" '
+                    f'style="left:{x}px;top:{y}px;width:{tam}px;height:{tam}px;object-fit:contain;{rot}">')
+            continue
         sw = round(5.2 * 200 / tam, 2)  # grosor visual constante (~5 px)
         op = html.escape(json.dumps({"seed": d.get("seed", 11 + k * 7), "sw": d.get("trazo", sw), "acento": d.get("acento", True)}))
         rot = f"transform:rotate({d['rot']}deg);" if d.get("rot") else ""
@@ -382,7 +390,7 @@ document.fonts.ready.then(() => {{
     }});
     ov.insertAdjacentHTML('afterbegin', '<defs>' + defs + '</defs>');
   }} catch (err) {{ window.__error = String(err); }}
-  window.__listo = true;
+  Promise.all([...document.images].map(i => i.decode().catch(() => {{}}))).then(() => {{ window.__listo = true; }});
 }});
 </script>"""
 

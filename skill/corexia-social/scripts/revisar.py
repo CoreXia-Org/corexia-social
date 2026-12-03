@@ -18,6 +18,7 @@ ICONOS = ("reloj", "euro", "movil", "lupa", "grafica", "check", "mensaje", "ubic
 DIBUJOS = ("pensativo", "contento", "lio", "monedas", "grafica", "bombilla", "reloj", "lupa", "movil", "sobre",
            "calendario", "engranajes", "robot", "bocadillo", "check", "flecha", "chispas",
            "expedientes", "balanza", "mazo", "documento", "portatil", "abogada")  # mismos que assets/dibujos.js
+ILUS = Path(__file__).resolve().parent.parent / "assets" / "ilustraciones"  # PNG por dibujo (tienen prioridad)
 RELLENO = ["lorem", "todo:", "xxx", "[palabra]", "palabra_cta", "tu-usuario", "pendiente"]
 TEL = re.compile(r"(\+34[\s-]?)?\b[6789]\d{2}[\s.-]?\d{2,3}[\s.-]?\d{2,3}[\s.-]?\d{0,3}\b")
 
@@ -122,7 +123,7 @@ def main(path):
         for dj in s.get("dibujos", []) or []:
             if dj.get("imagen"):
                 continue
-            if dj.get("nombre") not in DIBUJOS:
+            if dj.get("nombre") not in DIBUJOS and not (ILUS / f"{dj.get('nombre')}.png").exists():
                 E.append(f"Slide {i}: dibujo «{dj.get('nombre')}» no existe. Usa: {', '.join(DIBUJOS)}.")
         if s.get("dibujos") and variante != "boceto":
             A.append(f"Slide {i}: 'dibujos' solo se ve bien en la variante 'boceto' (tinta negra).")
