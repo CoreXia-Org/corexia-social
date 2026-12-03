@@ -25,6 +25,8 @@ La hace un **revisor independiente**: un subagente si el entorno lo permite (pá
 - Sin palabras sueltas en la última línea de títulos (mete `\n`).
 - Degradado `[ ]` como mucho en un sitio por slide.
 - Numeración y orden correctos; la slide CTA lleva el logo.
+- Carrusel con al menos 2 slides visuales y sin bloques largos de texto. Imagen única: se entiende sola en 2 segundos.
+- Maqueta de Google: solo el cliente real tiene nombre; ningún competidor.
 
 **Por red**
 - Instagram/Facebook: caption que se entiende sin ver las slides; primera línea = gancho.

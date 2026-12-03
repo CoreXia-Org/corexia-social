@@ -21,16 +21,19 @@
    "destacado": "**Eligen unas pocas fuentes y las citan.** Si tu web no es una de ellas, para esa persona no existes."
   },
   {
-   "tipo": "caso",
+   "tipo": "google",
    "etiqueta": "Lo que no ha cambiado",
-   "titulo": "Cuando alguien busca «barbería cerca de mí», sigue mirando Google.",
-   "cuerpo": [
-    "El mapa, las reseñas y el pack local siguen siendo donde un negocio de barrio gana o pierde clientes."
-   ],
-   "caso": {
-    "cliente": "Caso real · NL CutStudio, Guadassuar",
-    "resultado": "Nº 1 en Google para «barbería» en su pueblo en menos de 3 meses. [CTR del 14 %.]"
-   }
+   "titulo": "Quien busca «barbería\ncerca de mí» sigue\nmirando Google",
+   "busqueda": "barbería cerca de mí",
+   "resultados": [
+    {
+     "nombre": "NL CutStudio",
+     "detalle": "Nº 1 en su pueblo · CTR 14 %",
+     "destacado": true
+    },
+    {},
+    {}
+   ]
   },
   {
    "tipo": "comparativa",
@@ -67,13 +70,11 @@
    ]
   },
   {
-   "tipo": "texto",
+   "tipo": "cita",
    "etiqueta": "Cómo lo hacemos en Corexia",
-   "titulo": "Somos dos.\nY damos la cara.",
-   "cuerpo": [
-    "**Daniel** diseña y desarrolla la web.\n**Mohammed** la posiciona en Google."
-   ],
-   "destacado": "Hablas siempre con quien hace el trabajo. Precio y fecha cerrados antes de empezar. Seguimiento mes a mes, con números."
+   "texto": "Somos dos y damos la cara:\nhablas siempre con\n[quien hace el trabajo.]",
+   "autor": "Daniel y Mohammed",
+   "rol": "Diseño web · SEO y marketing"
   },
   {
    "tipo": "cta",

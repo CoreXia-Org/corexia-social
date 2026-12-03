@@ -16,6 +16,8 @@ Un post con providers [{"network":"instagram"}], media = lista de URLs raw de Gi
  "instagramData":{"type":"POST","collaborators":[],"isAiGenerated":false}}
 ```
 
+Imagen única (`pieza: imagen`): mismo JSON con `media` de una sola URL y un solo `mediaAltText`.
+
 ## Google Business Profile — createScheduledPost aparte
 providers [{"network":"gmb"}], gmbData {"type":"publication"}, media [] (o la portada como única imagen si se quiere), text ≤ 1.500 caracteres.
 Reglas de Google: sin números de teléfono en el texto, sin hashtags, tono informativo, terminar con «Primera consulta gratis en corexia.es».

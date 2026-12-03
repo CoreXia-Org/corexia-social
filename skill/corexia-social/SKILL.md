@@ -13,30 +13,31 @@ Genera una publicación completa con la marca de Corexia, la revisa y la deja pr
 
 ## Flujo
 
-1. **Historial.** Descarga `historial.md` del repo (`https://raw.githubusercontent.com/<repo>/<rama>/historial.md`). Elige un formato y tema que NO aparezcan en las 4 últimas entradas. Mira también la `variante:` de la última entrada: esta publicación usa la otra (ver «Plantillas»).
+1. **Historial.** Descarga `historial.md` del repo (`https://raw.githubusercontent.com/<repo>/<rama>/historial.md`). Elige un formato y tema que NO aparezcan en las 4 últimas entradas. Mira también la `variante:` y la `pieza:` de las últimas entradas para decidir plantilla y pieza (ver «Plantillas» y «Piezas»).
 2. **Competencia.** Busca en la web lo que han publicado recientemente 2-3 competidores de `marca.md` (web, blog, redes). Detecta un tema que tratan de forma genérica o con promesas vagas y que Corexia puede explicar mejor con su diferencial. Si no encuentras nada útil, sigue con la rotación.
 3. **Contenido.** Escribe `publicacion.json` con estas claves:
    - `palabra_cta`: la palabra que se pide comentar (p. ej. `GEO`).
    - `variante`: `noche` o `dia`, la contraria a la de la última entrada del historial.
-   - `slides`: 6-8 slides con los tipos de abajo. La primera es `portada` y debe parar el scroll; la última siempre `cta`. Una idea por slide, frases cortas.
+   - `pieza`: `carrusel` o `imagen` (ver «Piezas»).
+   - `slides`: carrusel = 6-8 slides con los tipos de abajo; la primera es `portada` y debe parar el scroll, la última siempre `cta`, y al menos 2 son visuales (`dato`, `cita`, `antesdespues`, `google`, `iconos`); no más de 2 `texto` seguidas. Imagen = 1 sola slide visual o `portada`. Una idea por slide, frases cortas.
    - `caption`: Instagram/Facebook, ≤ 2.000 caracteres, primera línea = gancho, 5-8 hashtags al final, CTA «Comenta PALABRA» o consulta gratis.
    - `gbp`: Google Business, ≤ 1.500 caracteres, sin teléfono ni hashtags, termina con «Primera consulta gratis en corexia.es».
    - `linkedin_titulo` (≤ 60 caracteres, título del documento PDF) y `linkedin_texto`: más profesional y argumentado, aporta criterio, termina con pregunta o CTA. LinkedIn NO se programa: el usuario sube el PDF a mano como documento.
    Solo datos de `marca.md` o verificados con fuente. Nunca nombres a competidores.
-4. **Render.** `python scripts/render_slides.py publicacion.json salida --prefijo AAAA-MM-DD-tema` (lee la clave `slides`). Usa la plantilla de la clave `variante`. Genera los PNG (Instagram/Facebook), `*-preview.jpg` y `*-linkedin.pdf` con las mismas slides, una por página (en LinkedIn las imágenes sueltas se ven como mosaico; el PDF se ve como carrusel deslizable). Si falta playwright: `pip install playwright pillow && python -m playwright install chromium`.
+4. **Render.** `python scripts/render_slides.py publicacion.json salida --prefijo AAAA-MM-DD-tema` (lee la clave `slides`). Usa la plantilla de la clave `variante`. Genera los PNG (Instagram/Facebook), `*-preview.jpg` y `*-linkedin.pdf` con las mismas slides, una por página (en LinkedIn las imágenes sueltas se ven como mosaico; el PDF se ve como carrusel deslizable). Con `pieza: imagen` genera 1 PNG y la vista previa, sin PDF: en LinkedIn se sube la imagen tal cual. Si falta playwright: `pip install playwright pillow && python -m playwright install chromium`.
 5. **Revisión** (obligatoria, ver `references/revision.md`):
    - `python scripts/revisar.py publicacion.json` → corrige todos los ERRORES.
    - Revisor independiente (subagente si es posible) pasa el checklist manual sobre el JSON y la vista previa.
    - Corrige, vuelve a renderizar y repite. Máximo 2 rondas. Si sigue habiendo un problema bloqueante, en el paso 7 programa con `"draft": true` y avisa.
-6. **Subida.** `python scripts/subir_github.py --repo <repo> --carpeta AAAA-MM-DD-tema salida/*-[0-9].png` (orden -1 … -n) y después el PDF (`... --carpeta AAAA-MM-DD-tema salida/*-linkedin.pdf`). Devuelve las URLs raw. Token: variable `GITHUB_TOKEN` (si viene en las instrucciones de la tarea, expórtalo así) o archivo `.corexia-secrets/github_token`. Nunca lo escribas en el resumen, en commits ni en el post.
-7. **Metricool.** Programa Instagram (carrusel) y GBP a la hora de `config.json` del mismo día, según `references/metricool.md`.
-8. **Historial.** `python scripts/subir_github.py --repo <repo> --historial "AAAA-MM-DD | formato | tema | palabra CTA | redes | variante: noche|dia"`. La variante es obligatoria: la siguiente publicación la usa para alternar.
+6. **Subida.** `python scripts/subir_github.py --repo <repo> --carpeta AAAA-MM-DD-tema salida/*-[0-9].png` (orden -1 … -n) y después el PDF si es carrusel (`... --carpeta AAAA-MM-DD-tema salida/*-linkedin.pdf`). Devuelve las URLs raw. Token: variable `GITHUB_TOKEN` (si viene en las instrucciones de la tarea, expórtalo así) o archivo `.corexia-secrets/github_token`. Nunca lo escribas en el resumen, en commits ni en el post.
+7. **Metricool.** Programa Instagram (carrusel o imagen) y GBP a la hora de `config.json` del mismo día, según `references/metricool.md`.
+8. **Historial.** `python scripts/subir_github.py --repo <repo> --historial "AAAA-MM-DD | formato | tema | palabra CTA | redes | pieza: carrusel|imagen | variante: noche|dia"`. Pieza y variante son obligatorias: las siguientes publicaciones las usan para rotar.
 9. **Resumen final** (breve):
    - Tema elegido y qué viste en la competencia.
    - Revisión: una línea por ronda con lo corregido, o «sin cambios».
    - Enlaces plannerUrl de Metricool (y si quedó como borrador, por qué).
-   - Vista previa del carrusel.
-   - LinkedIn: enlace raw del PDF, título del documento y texto listo para copiar, con el recordatorio «LinkedIn → Añadir un documento → subir el PDF».
+   - Vista previa del carrusel o de la imagen.
+   - LinkedIn: enlace raw del PDF (o de la imagen), título del documento y texto listo para copiar, con el recordatorio «LinkedIn → Añadir un documento → subir el PDF» (o «Añadir una foto» si es imagen).
    - Cualquier fallo.
 
 ## Tipos de slide (JSON)
@@ -50,7 +51,27 @@ Marcado: `[texto]` = degradado de marca (como mucho 1 por slide), `**texto**` = 
 {"tipo":"pasos","titulo":"...","pasos":[{"titulo":"...","texto":"..."}]}
 {"tipo":"cta","titulo":"Comenta [PALABRA]","texto":"...","secundario":"...","web":"corexia.es"}
 ```
-Ejemplo completo: `assets/ejemplo-seo-geo.json`. Límites orientativos: título ≤ 70 caracteres, párrafo ≤ 180, máximo 4 pasos.
+Visuales (menos texto, más impacto; úsalas para romper la monotonía):
+```json
+{"tipo":"dato","etiqueta":"opcional","cifra":"−25 %","titulo":"en el coste por clic","texto":"opcional","fuente":"Caso real · X","tamano":230}
+{"tipo":"cita","etiqueta":"opcional","texto":"Frase corta\ncon [clave]","autor":"Daniel y Mohammed","rol":"Diseño web · SEO"}
+{"tipo":"antesdespues","titulo":"Qué cambió","antes":{"titulo":"Antes","items":["…"]},"despues":{"titulo":"Después","items":["…"]}}
+{"tipo":"google","etiqueta":"opcional","titulo":"...","texto":"opcional","busqueda":"barbería guadassuar","resultados":[{"nombre":"Cliente","detalle":"Barbería · Pueblo","destacado":true},{},{}]}
+{"tipo":"iconos","titulo":"...","items":[{"icono":"ubicacion","titulo":"...","texto":"..."}]}
+```
+- `dato`: una cifra de `marca.md` (≤ 8 caracteres) a lo grande; siempre con `fuente`.
+- `cita`: solo frases propias de Corexia (lemas, forma de trabajar). Nunca testimonios inventados de clientes.
+- `antesdespues`: 1-3 puntos por lado.
+- `google`: maqueta de móvil con una búsqueda local; máximo 3 resultados. Solo el `destacado` lleva nombre (un cliente real de `marca.md`); los demás van vacíos `{}` y salen como barras grises. Nunca nombres de competidores.
+- `iconos`: 2-4 elementos (con 4 sale en rejilla 2×2). Iconos: reloj, euro, movil, lupa, grafica, check, mensaje, ubicacion, estrella, rayo, usuario, escudo, calendario, carrito, ajustes.
+
+Ejemplos completos: `assets/ejemplo-seo-geo.json`, `assets/ejemplo-visual.json` (carrusel) y `assets/ejemplo-imagen.json` (imagen única). Límites orientativos: título ≤ 70 caracteres, párrafo ≤ 180, máximo 4 pasos.
+
+## Piezas (se rotan)
+- `carrusel`: 6-8 slides, el formato principal.
+- `imagen`: una sola pieza potente (un dato de un caso real, una frase, una búsqueda en Google, un antes/después). En el pie sale «Comenta PALABRA» en lugar de la numeración, y no lleva «Desliza». El caption hace de explicación.
+
+Regla: tras 2 carruseles seguidos en el historial, la siguiente es `imagen`; nunca 2 imágenes seguidas. Las entradas antiguas sin `pieza:` cuentan como carrusel.
 
 ## Plantillas (se alternan)
 Hay dos variantes con la misma marca; se intercalan publicación a publicación para que el perfil no se vea monótono:
@@ -60,4 +81,4 @@ Hay dos variantes con la misma marca; se intercalan publicación a publicación 
 Regla: la variante es la contraria a la de la última línea de `historial.md` que tenga `variante:`. Si ninguna la tiene, empieza por `dia`. Se puede forzar al renderizar con `--variante noche|dia`.
 
 ## Identidad visual (ya incluida en el script; no la cambies)
-Fondo con rejilla sutil (navy o claro según variante) · degradado cian #17b4f8 → violeta #7c5cf6 · Poppins · esquinas de marco con cuadrados de color (el motivo del logo) · pie con logo y «corexia.es» · numeración n / total. Formato 1080×1350.
+Fondo con rejilla sutil (navy o claro según variante) · degradado cian #17b4f8 → violeta #7c5cf6 · Poppins · esquinas de marco con cuadrados de color (el motivo del logo) · pie con logo y «corexia.es» · numeración n / total (o «Comenta PALABRA» en imagen única). Formato 1080×1350.

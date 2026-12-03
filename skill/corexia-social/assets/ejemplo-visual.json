@@ -1,0 +1,18 @@
+{
+ "variante": "dia",
+ "pieza": "carrusel",
+ "palabra_cta": "LOCAL",
+ "slides": [
+  {"tipo": "portada", "titulo": "Tu cliente\nte busca en\nGoogle [ahora]", "subtitulo": "¿Te encuentra a ti\no a la competencia?", "pie": "Míralo así.", "tamano": 100},
+  {"tipo": "google", "etiqueta": "Caso real · NL CutStudio", "titulo": "Esto ve quien busca\n«barbería» en su pueblo", "busqueda": "barbería guadassuar", "resultados": [{"nombre": "NL CutStudio", "detalle": "Barbería · Guadassuar · Abierto", "destacado": true}, {}, {}]},
+  {"tipo": "dato", "etiqueta": "En menos de 3 meses", "cifra": "Nº 1", "titulo": "en Google para\n«barbería» en su pueblo", "texto": "Y un **14 %** de quienes ven el resultado hacen clic.", "fuente": "Caso real · NL CutStudio, Guadassuar"},
+  {"tipo": "antesdespues", "titulo": "Qué cambió", "antes": {"items": ["Ficha de Google a medias", "Web sin el nombre del pueblo", "Nadie pedía reseñas"]}, "despues": {"items": ["Ficha completa y coherente con la web", "Páginas pensadas para búsquedas locales", "Reseñas pedidas tras cada visita"]}},
+  {"tipo": "iconos", "titulo": "Lo que revisamos\nen tu negocio", "items": [{"icono": "ubicacion", "titulo": "Ficha de Google", "texto": "Datos, horario y fotos al día."}, {"icono": "estrella", "titulo": "Reseñas", "texto": "Cuántas, recientes y respondidas."}, {"icono": "movil", "titulo": "Web en el móvil", "texto": "Rápida y fácil de contactar."}, {"icono": "lupa", "titulo": "Búsquedas", "texto": "Qué escribe tu cliente de verdad."}]},
+  {"tipo": "cita", "etiqueta": "Cómo trabajamos", "texto": "Si tu negocio crece,\nnosotros también.\n[Así de simple.]", "autor": "Equipo Corexia", "rol": "Daniel y Mohammed"},
+  {"tipo": "cta", "titulo": "Comenta [LOCAL]", "texto": "y te decimos qué mejorar en tu ficha de Google.", "secundario": "¿Prefieres hablarlo? La primera consulta es **gratis y sin compromiso**.", "web": "corexia.es"}
+ ],
+ "caption": "Tu cliente te busca en Google ahora mismo. ¿Te encuentra?\n\nNL CutStudio, una barbería de Guadassuar, llegó al nº 1 en Google para «barbería» en su pueblo en menos de 3 meses. Sin trucos: ficha completa, web pensada para búsquedas locales y reseñas pedidas tras cada visita.\n\nComenta LOCAL y te decimos qué mejorar en tu ficha de Google.\n\n#SEOlocal #GoogleBusiness #MarketingLocal #Valencia #Alicante #Pymes",
+ "gbp": "Cuando alguien busca un servicio cerca, Google enseña primero el mapa con unos pocos negocios. NL CutStudio, barbería de Guadassuar, llegó al nº 1 para «barbería» en su pueblo en menos de 3 meses con una ficha completa, una web pensada para búsquedas locales y reseñas constantes. Primera consulta gratis en corexia.es",
+ "linkedin_titulo": "SEO local: del mapa al nº 1 en 3 meses",
+ "linkedin_texto": "En los negocios de barrio, la batalla se juega en el mapa de Google. Un caso real y lo que revisamos siempre. ¿Cuándo revisaste tu ficha por última vez?"
+}
