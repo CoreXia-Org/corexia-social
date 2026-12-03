@@ -2,7 +2,7 @@
 """Comprobaciones automáticas de una publicación de Corexia antes de publicar.
 
 Uso: python revisar.py publicacion.json
-publicacion.json = {"palabra_cta": "GEO", "slides": [...], "caption": "...", "gbp": "...",
+publicacion.json = {"variante": "noche|dia", "pieza": "carrusel|imagen", "palabra_cta": "GEO", "slides": [...], "caption": "...", "gbp": "...",
                     "linkedin_titulo": "...", "linkedin_texto": "..."}
 Sale con código 1 si hay ERRORES (bloquean la publicación). Los AVISOS los revisa el revisor a mano.
 """
@@ -12,6 +12,9 @@ from pathlib import Path
 COMPETIDORES = ["xufa", "impala seo", "idital", "agenciaseo", "kupakia", "softalian", "daimako", "expiey",
                 "tandem", "nereida", "seoinnova", "webpositer", "aznar ortega", "unetcom", "fábrica del seo",
                 "fabrica del seo", "coodex", "adverbis"]
+VISUALES = ("dato", "cita", "antesdespues", "google", "iconos")
+ICONOS = ("reloj", "euro", "movil", "lupa", "grafica", "check", "mensaje", "ubicacion", "estrella", "rayo",
+          "usuario", "escudo", "calendario", "carrito", "ajustes")  # mismos que render_slides.py
 RELLENO = ["lorem", "todo:", "xxx", "[palabra]", "palabra_cta", "tu-usuario", "pendiente"]
 TEL = re.compile(r"(\+34[\s-]?)?\b[6789]\d{2}[\s.-]?\d{2,3}[\s.-]?\d{2,3}[\s.-]?\d{0,3}\b")
 
@@ -29,9 +32,10 @@ def textos_slide(s):
             out.append(v)
         elif isinstance(v, list):
             for x in v:
-                out += [x] if isinstance(x, str) else [y for y in x.values() if isinstance(y, str)]
+                out += [x] if isinstance(x, str) else [y for y in x.values() if isinstance(y, str)] if isinstance(x, dict) else []
         elif isinstance(v, dict):
-            out += [y for y in v.values() if isinstance(y, str)]
+            for y in v.values():
+                out += [y] if isinstance(y, str) else [z for z in y if isinstance(z, str)] if isinstance(y, list) else []
     return out
 
 
@@ -47,13 +51,29 @@ def main(path):
     if p.get("variante") not in ("noche", "dia"):
         E.append("Falta la clave 'variante' o no es 'noche' ni 'dia' (alterna respecto a la última entrada de historial.md).")
 
-    # Slides
-    if not 6 <= len(slides) <= 8:
-        E.append(f"El carrusel tiene {len(slides)} slides (deben ser 6-8).")
-    if slides and slides[0].get("tipo") != "portada":
-        E.append("La primera slide debe ser tipo 'portada'.")
-    if slides and slides[-1].get("tipo") != "cta":
-        E.append("La última slide debe ser tipo 'cta'.")
+    # Pieza y slides
+    pieza = p.get("pieza", "carrusel")
+    if pieza not in ("carrusel", "imagen"):
+        E.append("'pieza' debe ser 'carrusel' o 'imagen'.")
+    tipos = [s.get("tipo") for s in slides]
+    if pieza == "imagen":
+        if len(slides) != 1:
+            E.append(f"Una imagen única lleva 1 slide (hay {len(slides)}).")
+        elif tipos[0] not in VISUALES + ("portada",):
+            E.append(f"La imagen única debe ser 'portada' o visual ({', '.join(VISUALES)}), no '{tipos[0]}'.")
+    else:
+        if not 6 <= len(slides) <= 8:
+            E.append(f"El carrusel tiene {len(slides)} slides (deben ser 6-8).")
+        if slides and tipos[0] != "portada":
+            E.append("La primera slide debe ser tipo 'portada'.")
+        if slides and tipos[-1] != "cta":
+            E.append("La última slide debe ser tipo 'cta'.")
+        nv = sum(t in VISUALES for t in tipos)
+        if nv < 2:
+            E.append(f"El carrusel tiene {nv} slides visuales; mínimo 2 de: {', '.join(VISUALES)}.")
+        racha = max((len(m) for m in re.findall(r"t+", "".join("t" if t == "texto" else "x" for t in tipos))), default=0)
+        if racha > 2:
+            A.append(f"Hay {racha} slides 'texto' seguidas; intercala una visual.")
     for i, s in enumerate(slides, 1):
         if len(limpio(s.get("titulo", ""))) > 75:
             A.append(f"Slide {i}: título largo ({len(limpio(s['titulo']))} caracteres); ideal ≤ 70.")
@@ -62,11 +82,38 @@ def main(path):
                 A.append(f"Slide {i}: párrafo de {len(limpio(c))} caracteres; ideal ≤ 180.")
         if len(s.get("pasos", []) or []) > 4:
             E.append(f"Slide {i}: más de 4 pasos.")
+        if s.get("tipo") == "iconos":
+            its = s.get("items", [])
+            if not 2 <= len(its) <= 4:
+                E.append(f"Slide {i}: 'iconos' lleva 2-4 elementos.")
+            for x in its:
+                if x.get("icono") not in ICONOS:
+                    E.append(f"Slide {i}: icono «{x.get('icono')}» no existe. Usa: {', '.join(ICONOS)}.")
+        if s.get("tipo") == "antesdespues":
+            for lado in ("antes", "despues"):
+                if not 1 <= len((s.get(lado) or {}).get("items", [])) <= 3:
+                    E.append(f"Slide {i}: '{lado}' lleva 1-3 puntos.")
+        if s.get("tipo") == "google" and not all(isinstance(r, dict) for r in s.get("resultados", [])):
+            E.append(f"Slide {i}: cada resultado de Google debe ser un objeto ({{}} si va vacío).")
+        elif s.get("tipo") == "google":
+            if not s.get("busqueda"):
+                E.append(f"Slide {i}: falta 'busqueda'.")
+            if len(s.get("resultados", [])) > 3:
+                E.append(f"Slide {i}: máximo 3 resultados en la maqueta de Google.")
+            if not any(r.get("destacado") for r in s.get("resultados", [])):
+                A.append(f"Slide {i}: ningún resultado de Google está 'destacado'.")
+            nombres = [r["nombre"] for r in s.get("resultados", []) if r.get("nombre") and not r.get("destacado")]
+            if nombres:
+                E.append(f"Slide {i}: resultados no destacados con nombre ({', '.join(nombres)}); déjalos vacíos {{}} (salen como barras grises).")
+        if s.get("tipo") == "dato" and not s.get("fuente"):
+            E.append(f"Slide {i}: el 'dato' necesita 'fuente' (caso real o fuente verificada).")
+        if s.get("tipo") == "dato" and len(limpio(s.get("cifra", ""))) > 8:
+            A.append(f"Slide {i}: cifra «{s.get('cifra')}» larga; ideal ≤ 8 caracteres o baja 'tamano'.")
 
     # CTA coherente
     if palabra:
         cta_txt = " ".join(textos_slide(slides[-1])) if slides else ""
-        if palabra.lower() not in cta_txt.lower():
+        if pieza != "imagen" and palabra.lower() not in cta_txt.lower():
             E.append(f"La palabra del CTA «{palabra}» no aparece en la última slide.")
         if palabra.lower() not in cap.lower():
             E.append(f"La palabra del CTA «{palabra}» no aparece en el caption.")
