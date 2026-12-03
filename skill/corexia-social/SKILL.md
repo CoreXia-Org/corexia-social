@@ -1,0 +1,55 @@
+---
+name: "corexia-social"
+description: Crea, revisa y programa publicaciones de redes sociales de Corexia (corexia.es) con su identidad visual — carrusel de Instagram/Facebook en PNG, PDF de slides para LinkedIn, texto para Google Business Profile — sube las imágenes a GitHub y las programa en Metricool. Úsala SIEMPRE que se pida una publicación, post, carrusel, slides o contenido para Instagram, Facebook, LinkedIn o Google Business de Corexia, cuando se ejecute la tarea programada de contenido de martes y jueves, o cuando se mencione Metricool junto a Corexia, aunque no se nombre la skill.
+---
+
+# Publicaciones de Corexia
+
+Genera una publicación completa con la marca de Corexia, la revisa y la deja programada. Lee antes:
+- `references/marca.md` — datos, casos, tono, competidores y rotación de formatos (obligatorio).
+- `references/revision.md` — checklist de revisión (obligatorio antes de publicar).
+- `references/metricool.md` — cómo programar en Metricool (obligatorio antes de publicar).
+- `config.json` — repo de GitHub, días y hora.
+
+## Flujo
+
+1. **Historial.** Descarga `historial.md` del repo (`https://raw.githubusercontent.com/<repo>/<rama>/historial.md`). Elige un formato y tema que NO aparezcan en las 4 últimas entradas.
+2. **Competencia.** Busca en la web lo que han publicado recientemente 2-3 competidores de `marca.md` (web, blog, redes). Detecta un tema que tratan de forma genérica o con promesas vagas y que Corexia puede explicar mejor con su diferencial. Si no encuentras nada útil, sigue con la rotación.
+3. **Contenido.** Escribe `publicacion.json` con estas claves:
+   - `palabra_cta`: la palabra que se pide comentar (p. ej. `GEO`).
+   - `slides`: 6-8 slides con los tipos de abajo. La primera es `portada` y debe parar el scroll; la última siempre `cta`. Una idea por slide, frases cortas.
+   - `caption`: Instagram/Facebook, ≤ 2.000 caracteres, primera línea = gancho, 5-8 hashtags al final, CTA «Comenta PALABRA» o consulta gratis.
+   - `gbp`: Google Business, ≤ 1.500 caracteres, sin teléfono ni hashtags, termina con «Primera consulta gratis en corexia.es».
+   - `linkedin_titulo` (≤ 60 caracteres, título del documento PDF) y `linkedin_texto`: más profesional y argumentado, aporta criterio, termina con pregunta o CTA. LinkedIn NO se programa: el usuario sube el PDF a mano como documento.
+   Solo datos de `marca.md` o verificados con fuente. Nunca nombres a competidores.
+4. **Render.** `python scripts/render_slides.py publicacion.json salida --prefijo AAAA-MM-DD-tema` (lee la clave `slides`). Genera los PNG (Instagram/Facebook), `*-preview.jpg` y `*-linkedin.pdf` con las mismas slides, una por página (en LinkedIn las imágenes sueltas se ven como mosaico; el PDF se ve como carrusel deslizable). Si falta playwright: `pip install playwright pillow && python -m playwright install chromium`.
+5. **Revisión** (obligatoria, ver `references/revision.md`):
+   - `python scripts/revisar.py publicacion.json` → corrige todos los ERRORES.
+   - Revisor independiente (subagente si es posible) pasa el checklist manual sobre el JSON y la vista previa.
+   - Corrige, vuelve a renderizar y repite. Máximo 2 rondas. Si sigue habiendo un problema bloqueante, en el paso 7 programa con `"draft": true` y avisa.
+6. **Subida.** `python scripts/subir_github.py --repo <repo> --carpeta AAAA-MM-DD-tema salida/*-[0-9].png` (orden -1 … -n) y después el PDF (`... --carpeta AAAA-MM-DD-tema salida/*-linkedin.pdf`). Devuelve las URLs raw. Token: variable `GITHUB_TOKEN` (si viene en las instrucciones de la tarea, expórtalo así) o archivo `.corexia-secrets/github_token`. Nunca lo escribas en el resumen, en commits ni en el post.
+7. **Metricool.** Programa Instagram (carrusel) y GBP a la hora de `config.json` del mismo día, según `references/metricool.md`.
+8. **Historial.** `python scripts/subir_github.py --repo <repo> --historial "AAAA-MM-DD | formato | tema | palabra CTA | redes"`.
+9. **Resumen final** (breve):
+   - Tema elegido y qué viste en la competencia.
+   - Revisión: una línea por ronda con lo corregido, o «sin cambios».
+   - Enlaces plannerUrl de Metricool (y si quedó como borrador, por qué).
+   - Vista previa del carrusel.
+   - LinkedIn: enlace raw del PDF, título del documento y texto listo para copiar, con el recordatorio «LinkedIn → Añadir un documento → subir el PDF».
+   - Cualquier fallo.
+
+## Tipos de slide (JSON)
+Marcado: `[texto]` = degradado de marca (como mucho 1 por slide), `**texto**` = negrita, `\n` = salto de línea.
+```json
+{"tipo":"portada","tachado":["Mito parte 1","parte 2"],"titulo":"Frase\ncon [clave]","pie":"¿De verdad?"}
+{"tipo":"portada","titulo":"Gancho grande","subtitulo":"opcional","pie":"Te lo contamos","tamano":104}
+{"tipo":"texto","etiqueta":"opcional","titulo":"...","cuerpo":["párrafo"],"destacado":"opcional"}
+{"tipo":"caso","etiqueta":"...","titulo":"...","cuerpo":["..."],"caso":{"cliente":"Caso real · X","resultado":"... [dato]"}}
+{"tipo":"comparativa","titulo":"...","izq":{"titulo":"A","texto":"..."},"der":{"titulo":"B","texto":"..."},"comun":{"intro":"...","texto":"..."}}
+{"tipo":"pasos","titulo":"...","pasos":[{"titulo":"...","texto":"..."}]}
+{"tipo":"cta","titulo":"Comenta [PALABRA]","texto":"...","secundario":"...","web":"corexia.es"}
+```
+Ejemplo completo: `assets/ejemplo-seo-geo.json`. Límites orientativos: título ≤ 70 caracteres, párrafo ≤ 180, máximo 4 pasos.
+
+## Identidad visual (ya incluida en el script; no la cambies)
+Fondo navy #060c1a con rejilla sutil · degradado cian #17b4f8 → violeta #7c5cf6 · Poppins · esquinas de marco con cuadrados de color (el motivo del logo) · pie con logo y «corexia.es» · numeración n / total. Formato 1080×1350.
