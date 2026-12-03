@@ -1,8 +1,10 @@
-// Ilustraciones a mano para la variante «boceto» (rough.js, MIT, en assets/vendor), con la paleta de Corexia:
-// tinta navy, rellenos rayados en cian y violeta. Cada dibujo se traza en un lienzo de 200x200.
+// Ilustraciones vectoriales planas para la variante «boceto» (rough.js con roughness 0, MIT, en assets/vendor),
+// con la paleta de Corexia: contorno navy uniforme, rellenos lisos en azul, violeta y cian, piel y papel en blanco.
+// Cada dibujo se traza en un lienzo de 200x200.
 // Uso: dibujar(svg, "nombre", {seed, sw, acento}) — sw = grosor del trazo en unidades del lienzo.
 (function () {
-  const INK = "#0b1530", C1 = "#17b4f8", C2 = "#7c5cf6", PAPEL = "#f4f6fb";
+  const INK = "#0b1530", C1 = "#17b4f8", C2 = "#7c5cf6", AZ = "#5b6cf6", PAPEL = "#ffffff";
+  const T1 = "#d3effd", T2 = "#9d8afa", SOMBRA = "#e1e6f3", PELO2 = "#34467e";
   window.CX_ACC = C2;
 
   function aleatorio(seed) {
@@ -21,92 +23,117 @@
     svg.appendChild(t);
   }
 
-  // Relleno rayado de color + contorno en tinta
-  const rel = (s, color, gap) => ({ ...s, fill: color, fillStyle: "hachure", hachureGap: gap || 6, fillWeight: s.strokeWidth * 0.7 });
-  const liso = (s, color) => ({ ...s, fill: color, fillStyle: "solid" });
+  // Rellenos lisos (estilo vectorial plano) + contorno en tinta
+  const rel = (s, color) => ({ ...s, fill: color, fillStyle: "solid" });
+  const liso = rel;
   const fino = (s, k) => ({ ...s, strokeWidth: s.strokeWidth * (k || 0.6) });
+  const plano = (s, color) => ({ ...s, stroke: "none", fill: color, fillStyle: "solid" }); // brillo o sombra sin contorno
+  let nGrad = 0;
+  function grad(svg, a, b, x2, y2) { // degradado lineal dentro del dibujo; devuelve url(#id)
+    let defs = svg.querySelector("defs");
+    if (!defs) { defs = document.createElementNS("http://www.w3.org/2000/svg", "defs"); svg.prepend(defs); }
+    const id = "cxd" + (++nGrad);
+    defs.insertAdjacentHTML("beforeend", `<linearGradient id="${id}" x1="0" y1="0" x2="${x2 ?? 1}" y2="${y2 ?? 1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`);
+    return `url(#${id})`;
+  }
+  const espejo = (pts) => pts.map(([x, y]) => [200 - x, y]);
+  const mover = (pts, dy) => pts.map(([x, y]) => [x, y + dy]);
+
+  // Busto común: cuello, traje con solapas, camisa, corbata opcional, orejas, cara y pelo.
+  // o = {pelo: "corto"|"melena", corbata, traje: [colorA, colorB], cara: {...}, dy}
+  function busto(rc, g, svg, s, o) {
+    const dy = o.dy || 0, P = (pts) => mover(pts, dy), Y = (v) => v + dy;
+    if (o.pelo === "melena") g(rc.path(`M70 ${Y(140)} C 56 ${Y(134)} 54 ${Y(116)} 58 ${Y(98)} C 52 ${Y(64)} 70 ${Y(40)} 100 ${Y(40)} C 130 ${Y(40)} 148 ${Y(64)} 142 ${Y(98)} C 146 ${Y(116)} 144 ${Y(134)} 130 ${Y(140)} Z`, rel(s, INK)));
+    g(rc.polygon(P([[88, 106], [112, 106], [112, 146], [88, 146]]), liso(s, PAPEL)));
+    g(rc.path(`M89.5 ${Y(117)} Q 100 ${Y(128)} 110.5 ${Y(117)} L 110.5 ${Y(128)} Q 100 ${Y(136)} 89.5 ${Y(128)} Z`, plano(s, SOMBRA)));
+    const [ta, tb] = o.traje || [C2, AZ];
+    g(rc.path(`M24 200 C 26 ${Y(170)} 46 ${Y(150)} 82 ${Y(142)} L 118 ${Y(142)} C 154 ${Y(150)} 174 ${Y(170)} 176 200 Z`, { ...s, fill: grad(svg, ta, tb), fillStyle: "solid" }));
+    g(rc.polygon(P([[82, 142], [118, 142], [100, 186]]), liso(s, PAPEL)));
+    if (o.corbata) {
+      g(rc.polygon(P([[95, 147], [105, 147], [103.5, 155], [96.5, 155]]), liso(s, C1)));
+      g(rc.polygon(P([[96.5, 155], [103.5, 155], [107, 182], [100, 190], [93, 182]]), liso(s, C1)));
+    }
+    const cuello = [[82, 142], [91, 135], [100, 151]];
+    g(rc.polygon(P(cuello), liso(s, PAPEL))); g(rc.polygon(P(espejo(cuello)), liso(s, PAPEL)));
+    const solapa = [[82, 143], [70, 152], [80, 161], [74, 166], [98, 200]];
+    g(rc.polygon(P(solapa), rel(s, T2))); g(rc.polygon(P(espejo(solapa)), rel(s, T2)));
+    // cabeza
+    if (o.pelo !== "melena") { g(rc.ellipse(73, Y(88), 11, 18, liso(s, PAPEL))); g(rc.ellipse(127, Y(88), 11, 18, liso(s, PAPEL))); }
+    g(rc.path(`M74 ${Y(80)} C 74 ${Y(56)} 86 ${Y(46)} 100 ${Y(46)} C 114 ${Y(46)} 126 ${Y(56)} 126 ${Y(80)} C 126 ${Y(103)} 114 ${Y(119)} 100 ${Y(119)} C 86 ${Y(119)} 74 ${Y(103)} 74 ${Y(80)} Z`, liso(s, PAPEL)));
+    if (o.pelo === "melena") {
+      g(rc.path(`M73 ${Y(88)} C 66 ${Y(58)} 80 ${Y(40)} 102 ${Y(40)} C 124 ${Y(40)} 136 ${Y(58)} 127 ${Y(88)} C 124 ${Y(72)} 114 ${Y(62)} 100 ${Y(58)} C 96 ${Y(68)} 84 ${Y(78)} 73 ${Y(88)} Z`, rel(s, INK)));
+      g(rc.path(`M86 ${Y(48)} C 96 ${Y(43)} 110 ${Y(43)} 118 ${Y(49)}`, { ...fino(s, 0.8), stroke: PELO2 }));
+    } else {
+      g(rc.path(`M72 ${Y(86)} C 65 ${Y(62)} 71 ${Y(42)} 90 ${Y(35)} C 102 ${Y(31)} 114 ${Y(28)} 124 ${Y(34)} C 135 ${Y(42)} 135 ${Y(60)} 128 ${Y(86)} C 127 ${Y(73)} 124 ${Y(65)} 119 ${Y(60)} C 108 ${Y(64)} 92 ${Y(64)} 82 ${Y(58)} C 77 ${Y(66)} 74 ${Y(75)} 72 ${Y(86)} Z`, rel(s, INK)));
+      g(rc.path(`M90 ${Y(41)} C 100 ${Y(36)} 112 ${Y(35)} 121 ${Y(41)}`, { ...fino(s, 0.8), stroke: PELO2 }));
+    }
+    cara(rc, g, s, o.cara || {}, dy);
+  }
+
+  // Cara sobria: cejas, ojos pequeños, nariz de un trazo y boca corta
+  function cara(rc, g, s, c, dy) {
+    const Y = (v) => v + dy, mx = c.mirada || 0, my = c.miradaY || 0, ci = c.cejaI || 0, cd = c.cejaD || 0;
+    const ceja = { ...s, strokeWidth: s.strokeWidth * 1.1 };
+    g(rc.path(`M82 ${Y(71 + ci)} Q 88 ${Y(68 + ci)} 94 ${Y(70 + ci)}`, ceja));
+    g(rc.path(`M106 ${Y(70 + cd)} Q 112 ${Y(68 + cd)} 118 ${Y(71 + cd)}`, ceja));
+    if (c.ojos === "cerrados") {
+      g(rc.path(`M83 ${Y(84)} Q 88 ${Y(79)} 93 ${Y(84)}`, s)); g(rc.path(`M107 ${Y(84)} Q 112 ${Y(79)} 117 ${Y(84)}`, s));
+    } else {
+      g(rc.ellipse(88 + mx, Y(82 + my), 5.5, 7, plano(s, INK)));
+      g(rc.ellipse(112 + mx, Y(82 + my), 5.5, 7, plano(s, INK)));
+      g(rc.path(`M83 ${Y(78)} Q 88 ${Y(75.5)} 93 ${Y(77.5)}`, fino(s, 0.55))); g(rc.path(`M107 ${Y(77.5)} Q 112 ${Y(75.5)} 117 ${Y(78)}`, fino(s, 0.55)));
+    }
+    g(rc.path(`M101 ${Y(87)} Q 97 ${Y(97)} 102 ${Y(98)}`, fino(s, 0.75)));
+    if (c.boca === "sonrisa") g(rc.path(`M90 ${Y(104)} Q 100 ${Y(115)} 110 ${Y(104)} Z`, liso(fino(s, 0.8), INK)));
+    else if (c.boca === "suave") g(rc.path(`M93 ${Y(106)} Q 100 ${Y(111)} 107 ${Y(106)}`, fino(s, 0.85)));
+    else g(rc.path(`M95 ${Y(108)} Q 101 ${Y(106)} 107 ${Y(108)}`, fino(s, 0.85)));
+  }
 
   function moneda(rc, g, svg, cx, cy, r, s, color) {
-    g(rc.ellipse(cx + 5, cy + 6, r * 2, r * 2, rel(s, color, 5)));
+    g(rc.ellipse(cx + 4, cy + 5, r * 2, r * 2, liso(s, color)));
     g(rc.ellipse(cx, cy, r * 2, r * 2, liso(s, PAPEL)));
     g(rc.ellipse(cx, cy, r * 1.6, r * 1.6, fino(s)));
-    texto(svg, cx, cy + 2, "€", r * 1.05, -8, INK);
+    texto(svg, cx, cy + 2, "€", r * 1.05, 0, INK);
   }
 
   const D = {
     // ---------- personas ----------
-    // Reglas (references/ilustracion.md): cabeza ≈ 1/3 de la figura, cuello, hombros redondeados,
-    // ropa rayada en cian o violeta, piel = papel, pelo en tinta rayada densa, cara mínima
-    // (ojos punto, cejas, nariz de un trazo, boca) y manos como óvalos simples.
-    pensativo(rc, g, svg, s) { // abogado pensando: puño bajo la barbilla, mirada arriba, burbujas de pensamiento
-      const grupo = (rot, cx, cy) => {
-        const el = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        el.setAttribute("transform", `translate(0 7) rotate(${rot} ${cx} ${cy})`);
-        svg.appendChild(el);
-        return (n) => el.appendChild(n);
-      };
-      // cuerpo: americana con solapas, camisa y corbata
-      g(rc.rectangle(88, 118, 22, 24, liso(s, PAPEL)));
-      g(rc.path("M30 200 C 32 162 58 140 99 140 C 140 140 166 162 168 200 Z", rel(s, C2, 6)));
-      g(rc.polygon([[84, 140], [114, 140], [99, 176]], liso(s, PAPEL)));
-      g(rc.polygon([[95, 150], [103, 150], [106, 186], [99, 196], [92, 186]], rel(s, C1, 3)));
-      g(rc.line(84, 140, 99, 194, fino(s, 0.8))); g(rc.line(114, 140, 99, 194, fino(s, 0.8)));
-      // cabeza ladeada
-      const h = grupo(-7, 100, 110);
-      h(rc.ellipse(66, 84, 10, 16, liso(s, PAPEL))); h(rc.ellipse(134, 84, 10, 16, liso(s, PAPEL)));
-      h(rc.ellipse(100, 80, 66, 78, liso(s, PAPEL)));
-      h(rc.path("M66 80 C 60 46 84 36 104 38 C 126 40 142 56 134 82 C 130 66 118 58 100 58 C 90 58 80 64 74 70 C 72 74 68 76 66 80 Z", rel(s, INK, 3)));
-      h(rc.circle(88, 82, 11, liso(s, PAPEL))); h(rc.circle(112, 82, 11, liso(s, PAPEL)));
-      h(rc.circle(90, 79, 6, liso(s, INK))); h(rc.circle(114, 79, 6, liso(s, INK)));
-      h(rc.curve([[80, 70], [87, 66], [95, 69]], s)); h(rc.curve([[105, 64], [113, 60], [121, 64]], s));
-      h(rc.curve([[101, 86], [98, 95], [103, 96]], fino(s, 0.7)));
-      h(rc.curve([[100, 104], [108, 103], [116, 100]], s));
-      // antebrazo que sube por delante del pecho; papel debajo para separarlo de la americana
-      const brazo = [[42, 200], [76, 200], [108, 150], [80, 145]];
-      g(rc.polygon(brazo, liso(s, PAPEL)));
-      g(rc.polygon(brazo, { ...rel(s, C2, 5), hachureAngle: 50 }));
-      g(rc.polygon([[80, 146], [110, 150], [112, 141], [81, 137]], liso(s, PAPEL)));
-      // mano: un círculo simple bajo la barbilla, sin dedos
-      g(rc.circle(98, 132, 30, liso(s, PAPEL)));
+    // Reglas (references/ilustracion.md): busto vectorial plano, contorno navy uniforme, traje en degradado
+    // violeta→azul, camisa y piel en blanco, pelo navy con un brillo, cara sobria (ojos pequeños, cejas, nariz y boca cortas).
+    pensativo(rc, g, svg, s) { // profesional pensando: mano bajo la barbilla, mirada arriba, burbuja con «?»
+      busto(rc, g, svg, s, { pelo: "corto", corbata: true, cara: { mirada: 2, miradaY: -2, cejaD: -4, boca: "duda" } });
+      // brazo cruzado hacia la barbilla
+      g(rc.path("M46 200 C 54 178 70 156 86 140 L 110 150 C 98 168 86 186 82 200 Z", { ...s, fill: grad(svg, AZ, C2, 1, 0), fillStyle: "solid" }));
+      g(rc.polygon([[85, 141], [110, 151], [114, 142], [89, 132]], liso(s, PAPEL)));
+      // puño con el índice apoyado en la barbilla
+      g(rc.path("M88 129 C 87 121 93 116 100 116 L 111 116 C 117 116 118 122 114 124.5 C 119 126 119 132 114 133 C 118 135 116 141 110 141 L 97 141 C 91 141 88 136 88 129 Z", liso(s, PAPEL)));
+      g(rc.path("M93 122 Q 101 119.5 108 121", fino(s, 0.6)));
       // burbujas de pensamiento
-      g(rc.circle(146, 44, 8, { ...s, stroke: C2 })); g(rc.circle(158, 30, 12, { ...s, stroke: C2 }));
-      g(rc.circle(178, 16, 26, rel(s, C1, 4)));
-      texto(svg, 178, 17, "?", 22, 0, INK);
+      g(rc.circle(140, 50, 7, liso(fino(s, 0.8), PAPEL))); g(rc.circle(151, 38, 11, liso(fino(s, 0.8), PAPEL)));
+      g(rc.circle(174, 20, 34, liso(s, PAPEL)));
+      texto(svg, 174, 21, "?", 24, 0, C2);
     },
     contento(rc, g, svg, s) { // persona celebrando con los brazos arriba
-      g(rc.rectangle(90, 120, 20, 24, liso(s, PAPEL)));
-      g(rc.path("M44 200 C 46 164 66 142 100 142 C 134 142 154 164 156 200", rel(s, C1, 6)));
-      g(rc.polygon([[56, 160], [72, 150], [50, 96], [36, 104]], rel(s, C1, 5)));
-      g(rc.polygon([[144, 160], [128, 150], [150, 96], [164, 104]], rel(s, C1, 5)));
-      g(rc.ellipse(42, 92, 22, 24, liso(s, PAPEL))); g(rc.ellipse(158, 92, 22, 24, liso(s, PAPEL)));
-      g(rc.ellipse(100, 88, 64, 74, liso(s, PAPEL)));
-      g(rc.path("M68 84 C 64 56 84 46 102 48 C 122 50 136 62 132 86 C 120 74 104 70 90 72 C 80 74 72 78 68 84 Z", rel(s, INK, 3)));
-      g(rc.curve([[84, 92], [89, 86], [94, 92]], s)); g(rc.curve([[106, 92], [111, 86], [116, 92]], s));
-      g(rc.curve([[100, 96], [98, 102], [102, 103]], fino(s, 0.7)));
-      g(rc.path("M88 110 Q 100 124 112 110 Z", liso(s, INK)));
-      g(rc.line(26, 64, 18, 52, { ...s, stroke: C2 })); g(rc.line(174, 64, 182, 52, { ...s, stroke: C2 }));
-      g(rc.line(100, 30, 100, 18, { ...s, stroke: C1 }));
+      const manga = { ...s, fill: grad(svg, C1, AZ, 0, 1), fillStyle: "solid" };
+      const brazo = [[56, 168], [76, 154], [54, 98], [36, 106]];
+      g(rc.polygon(brazo, manga)); g(rc.polygon(espejo(brazo), manga));
+      const puno = [[36, 106], [54, 98], [52, 92], [35, 99]];
+      g(rc.polygon(puno, liso(s, PAPEL))); g(rc.polygon(espejo(puno), liso(s, PAPEL)));
+      g(rc.ellipse(43, 84, 20, 22, liso(s, PAPEL))); g(rc.ellipse(157, 84, 20, 22, liso(s, PAPEL)));
+      busto(rc, g, svg, s, { pelo: "corto", traje: [C1, AZ], dy: 6, cara: { ojos: "cerrados", boca: "sonrisa", cejaI: -3, cejaD: -3 } });
+      g(rc.line(24, 56, 16, 44, { ...s, stroke: C2 })); g(rc.line(176, 56, 184, 44, { ...s, stroke: C2 }));
+      g(rc.line(100, 24, 100, 12, { ...s, stroke: C1 }));
     },
     abogada(rc, g, svg, s) { // abogada con un documento en la mano
-      g(rc.path("M60 134 C 50 96 56 44 100 40 C 144 44 150 96 140 134 Z", rel(s, INK, 3)));
-      g(rc.rectangle(90, 116, 20, 26, liso(s, PAPEL)));
-      g(rc.path("M36 200 C 38 162 62 140 100 140 C 138 140 162 162 164 200", rel(s, C2, 6)));
-      g(rc.polygon([[86, 140], [114, 140], [100, 170]], liso(s, PAPEL)));
-      g(rc.line(86, 140, 100, 186, fino(s, 0.8))); g(rc.line(114, 140, 100, 186, fino(s, 0.8)));
-      g(rc.ellipse(100, 86, 62, 74, liso(s, PAPEL)));
-      g(rc.path("M70 84 C 70 60 86 50 104 52 C 120 54 132 64 130 84 C 118 70 96 66 70 84 Z", rel(s, INK, 3)));
-      g(rc.circle(89, 90, 7, liso(s, INK))); g(rc.circle(111, 90, 7, liso(s, INK)));
-      g(rc.line(82, 80, 94, 79, s)); g(rc.line(106, 79, 118, 80, s));
-      g(rc.curve([[100, 92], [98, 100], [102, 101]], fino(s, 0.7)));
-      g(rc.curve([[92, 110], [100, 116], [108, 110]], s));
+      busto(rc, g, svg, s, { pelo: "melena", cara: { boca: "suave" } });
       g(rc.polygon([[112, 150], [166, 142], [172, 192], [118, 200]], liso(s, PAPEL)));
-      for (let k = 0; k < 3; k++) g(rc.line(124, 160 + k * 11, 160, 155 + k * 11, fino(s, 0.5)));
-      g(rc.ellipse(118, 172, 22, 26, liso(s, PAPEL)));
+      for (let k = 0; k < 3; k++) g(rc.line(126, 160 + k * 11, 160, 155 + k * 11, { ...fino(s, 0.5), stroke: k ? INK : C2 }));
+      g(rc.path("M108 178 C 106 168 114 162 122 164 L 128 166 C 132 168 132 174 128 176 C 132 180 130 186 124 186 L 114 186 C 110 186 108 182 108 178 Z", liso(s, PAPEL)));
     },
     // ---------- objetos de oficina y negocio ----------
     lio(rc, g, svg, s, o) { // nube de dudas: papeles sueltos girando con interrogaciones
       const r = aleatorio(o.seed || 3);
-      g(rc.path("M40 120 C 20 120 16 90 40 86 C 36 60 70 50 84 66 C 94 40 136 42 140 70 C 166 64 184 92 164 110 C 176 132 146 146 130 132 C 118 150 82 150 72 134 C 60 146 34 140 40 120 Z", rel(s, C1, 9)));
+      g(rc.path("M40 120 C 20 120 16 90 40 86 C 36 60 70 50 84 66 C 94 40 136 42 140 70 C 166 64 184 92 164 110 C 176 132 146 146 130 132 C 118 150 82 150 72 134 C 60 146 34 140 40 120 Z", rel(s, T1)));
       [[70, 92, C2], [104, 84, INK], [136, 96, C2], [96, 116, INK]].forEach(([x, y, c]) => texto(svg, x, y, "?", 28 + r() * 8, (r() - 0.5) * 40, c));
       if (o.cola !== false) { g(rc.circle(60, 160, 14, s)); g(rc.circle(44, 184, 8, s)); }
     },
@@ -139,7 +166,7 @@
       g(rc.line(56, 30, 40, 18, s)); g(rc.line(144, 30, 160, 18, s));
     },
     lupa(rc, g, svg, s) {
-      g(rc.circle(84, 84, 110, rel(s, C1, 10)));
+      g(rc.circle(84, 84, 110, rel(s, AZ)));
       g(rc.circle(84, 84, 86, liso(s, PAPEL)));
       g(rc.polygon([[122, 118], [134, 108], [184, 160], [172, 172]], rel(s, C2, 5)));
     },
@@ -151,7 +178,7 @@
       g(rc.line(90, 172, 110, 172, { ...s, stroke: PAPEL }));
     },
     sobre(rc, g, svg, s) {
-      g(rc.rectangle(24, 56, 152, 100, rel(s, C1, 9)));
+      g(rc.rectangle(24, 56, 152, 100, rel(s, T1)));
       g(rc.linearPath([[24, 56], [100, 116], [176, 56]], s));
       g(rc.circle(168, 56, 34, liso(s, C2)));
       texto(svg, 168, 57, "1", 22, 0, "#fff");
@@ -188,11 +215,11 @@
       g(rc.rectangle(64, 150, 72, 36, rel(s, C2, 6)));
     },
     bocadillo(rc, g, svg, s) {
-      g(rc.path("M30 40 Q 30 22 50 22 L 160 22 Q 178 22 178 40 L 178 110 Q 178 128 160 128 L 84 128 L 52 162 L 58 128 L 50 128 Q 30 128 30 110 Z", rel(s, C1, 9)));
+      g(rc.path("M30 40 Q 30 22 50 22 L 160 22 Q 178 22 178 40 L 178 110 Q 178 128 160 128 L 84 128 L 52 162 L 58 128 L 50 128 Q 30 128 30 110 Z", rel(s, T1)));
       for (let k = 0; k < 3; k++) g(rc.line(52, 52 + k * 26, 150 - k * 30, 52 + k * 26, { ...s, stroke: INK }));
     },
     check(rc, g, svg, s) {
-      g(rc.circle(100, 100, 150, rel(s, C1, 9)));
+      g(rc.circle(100, 100, 150, rel(s, T1)));
       g(rc.linearPath([[62, 102], [90, 132], [142, 70]], { ...s, stroke: C2, strokeWidth: s.strokeWidth * 1.8 }));
     },
     flecha(rc, g, svg, s) {
@@ -207,11 +234,13 @@
     // ---------- despacho / sector legal ----------
     expedientes(rc, g, svg, s) { // pila de carpetas con pestañas
       g(rc.rectangle(30, 128, 140, 40, rel(s, C2, 7)));
-      g(rc.rectangle(24, 92, 150, 40, rel(s, C1, 7)));
+      g(rc.rectangle(24, 92, 150, 40, rel(s, AZ)));
       g(rc.rectangle(36, 56, 140, 40, rel(s, C2, 7)));
       g(rc.rectangle(54, 44, 40, 14, liso(s, PAPEL)));
       g(rc.rectangle(110, 80, 40, 14, liso(s, PAPEL)));
       g(rc.rectangle(46, 116, 40, 14, liso(s, PAPEL)));
+      [[50, 76], [38, 112], [44, 148]].forEach(([x, y]) => g(rc.circle(x, y, 10, liso(fino(s, 0.8), PAPEL))));
+      [[66, 72, 160], [56, 108, 150], [62, 144, 154]].forEach(([x, y, x2]) => g(rc.rectangle(x, y, x2 - x - 20, 10, plano(s, PAPEL))));
       g(rc.line(16, 170, 186, 170, s));
     },
     balanza(rc, g, svg, s) {
@@ -254,7 +283,8 @@
     if (!D[nombre]) throw new Error("Dibujo desconocido: " + nombre);
     const rc = rough.svg(svg);
     const g = (n) => svg.appendChild(n);
-    const s = { stroke: INK, strokeWidth: o.sw || 2.6, roughness: 1.1, bowing: 1, seed: o.seed || 5, disableMultiStroke: true };
+    const s = { stroke: INK, strokeWidth: o.sw || 2.6, roughness: 0, bowing: 0, seed: o.seed || 5, disableMultiStroke: true };
+    svg.setAttribute("stroke-linejoin", "round"); svg.setAttribute("stroke-linecap", "round");
     D[nombre](rc, g, svg, s, o);
   };
 })();

@@ -8,7 +8,7 @@ google, iconos, notificaciones (ver SKILL.md).
 Opciones: portada con "cifra" gigante; cualquier slide con "fondo": "degradado" (slide de acento).
 Pieza (clave "pieza"): carrusel (6-8 slides) o imagen (1 sola slide, sin numeración ni «Desliza»).
 Variantes (clave "variante" del JSON o --variante): noche (fondo navy), dia (fondo claro) y boceto
-(papel, tinta negra y dibujos a mano con rough.js; clave "dibujos" por slide).
+(papel, tinta navy e ilustraciones vectoriales planas con rough.js; clave "dibujos" por slide).
 """
 import argparse, asyncio, base64, html, json, re, sys
 from pathlib import Path
