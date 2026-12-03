@@ -59,10 +59,10 @@ TEMAS = {
             "label": "#0a86c4", "violet": "#6a46f0", "card": "#fff", "cardb": "rgba(23,140,248,.35)",
             "col": "#fff", "colb": "rgba(40,70,160,.14)", "sharea": ".1", "shareb": ".14",
             "shadow": "0 18px 40px rgba(20,40,100,.08)", "phone": "#0b1530"},
-    "boceto": {"bg": "#f3f2ee", "ink": "#111111", "text": "#2c2c2c", "muted": "#6a6a6a", "soft": "#111111", "dot": "#111111",
+    "boceto": {"bg": "#f4f6fb", "ink": "#0b1530", "text": "#2b3550", "muted": "#6b7690", "soft": "#0b1530", "dot": "#0b1530",
                "grid": "transparent", "glow1": "transparent", "glow2": "transparent",
-               "label": "#3d4ee8", "violet": "#3d4ee8", "card": "transparent", "cardb": "#111111",
-               "col": "transparent", "colb": "#111111", "sharea": "0", "shareb": "0", "shadow": "none", "phone": "#111111"},
+               "label": "#6a46f0", "violet": "#7c5cf6", "card": "transparent", "cardb": "#0b1530",
+               "col": "transparent", "colb": "#0b1530", "sharea": "0", "shareb": "0", "shadow": "none", "phone": "#0b1530"},
 }
 
 
@@ -179,14 +179,18 @@ body.boceto .bg{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:/
 body.boceto h1{letter-spacing:-4px;line-height:1}body.boceto h2{letter-spacing:-2px}
 body.boceto .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
 body.boceto .cta-img .grad,body.boceto p .grad{color:var(--label)}
-body.boceto .sel{background:rgba(61,78,232,.2)}
-body.boceto .card,body.boceto .col,body.boceto .ic,body.boceto .ba,body.boceto .share{background:transparent;border:3px solid #111;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:none}
+body.boceto .sel{background:linear-gradient(90deg,rgba(23,180,248,.22),rgba(124,92,246,.22));border-left-color:#17b4f8;border-right-color:#7c5cf6}
+body.boceto .sel:before{background:#17b4f8}body.boceto .sel:after{background:#7c5cf6}
+body.boceto .card,body.boceto .col,body.boceto .ic,body.boceto .ba,body.boceto .share{background:transparent;border:3px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:none}
 body.boceto .ba-d{border-color:var(--label)}
-body.boceto .n,body.boceto .ib,body.boceto .av{background:transparent;border:3px solid #111;color:#111;border-radius:50% 45% 52% 48%/48% 52% 46% 54%}
+body.boceto .n,body.boceto .ib,body.boceto .av{background:transparent;border:3px solid var(--ink);color:var(--ink);border-radius:50% 45% 52% 48%/48% 52% 46% 54%}
 body.boceto .ib{border-radius:18px 22px 16px 24px}
-body.boceto .rule{background:#111;height:3px}
+body.boceto .rule{background:linear-gradient(90deg,#17b4f8,#7c5cf6);height:4px}
 body.boceto .strike:after{background:var(--label)}
-.hdr{position:absolute;left:110px;top:92px;font-size:26px;font-weight:500;color:#111}.hdr:before{content:"";display:block;width:430px;height:3px;background:#111;margin-bottom:20px}
+.hdr{position:absolute;left:104px;top:70px;display:flex;align-items:center;gap:18px;font-size:50px;font-weight:700;letter-spacing:-1.5px;color:var(--ink)}
+.hdr .dom{color:var(--muted);font-weight:500}
+.hdr:after{content:"";width:260px;height:4px;margin-left:22px;border-radius:2px;background:linear-gradient(90deg,#17b4f8,#7c5cf6)}
+body.boceto .foot .brand{visibility:hidden}
 .dib{position:absolute;overflow:visible;pointer-events:none}
 #ov{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible;pointer-events:none}
 body.acento{background:linear-gradient(140deg,#17b4f8 0%,#4f7ff7 45%,#7c5cf6 100%);--ink:#fff;--text:rgba(255,255,255,.9);--muted:rgba(255,255,255,.78);--soft:#fff;--label:#fff;--grid:rgba(255,255,255,.08);--dot:#fff}
@@ -342,9 +346,11 @@ document.fonts.ready.then(() => {{
   try {{
     document.querySelectorAll('svg[data-dibujo]').forEach(el => dibujar(el, el.dataset.dibujo, JSON.parse(el.dataset.op)));
     const ov = document.getElementById('ov'), rc = rough.svg(ov);
+    let defs = '';
     document.querySelectorAll('h1 .grad, h2 .grad').forEach((e, i) => {{
       const r = e.getBoundingClientRect();
-      const o = {{stroke: CX_ACC, strokeWidth: 4, roughness: 1.3, bowing: 2, seed: 9 + i, disableMultiStroke: true}};
+      defs += `<linearGradient id="cxg${{i}}" gradientUnits="userSpaceOnUse" x1="${{r.left - 40}}" y1="0" x2="${{r.right + 40}}" y2="0"><stop offset="0" stop-color="#17b4f8"/><stop offset="1" stop-color="#7c5cf6"/></linearGradient>`;
+      const o = {{stroke: `url(#cxg${{i}})`, strokeWidth: 5, roughness: 1.3, bowing: 2, seed: 9 + i, disableMultiStroke: true}};
       if (r.width / r.height > 3.6) {{  // palabra muy ancha: subrayado a mano en vez de círculo
         const y = r.bottom - r.height * 0.08;
         ov.appendChild(rc.curve([[r.left - 6, y], [r.left + r.width * .5, y + 10], [r.right + 8, y - 2]], o));
@@ -353,6 +359,7 @@ document.fonts.ready.then(() => {{
         ov.appendChild(rc.ellipse(r.left + r.width / 2, r.top + r.height / 2 + 4, r.width + 56, r.height + 6, o));
       }}
     }});
+    ov.insertAdjacentHTML('afterbegin', '<defs>' + defs + '</defs>');
   }} catch (err) {{ window.__error = String(err); }}
   window.__listo = true;
 }});
@@ -363,10 +370,10 @@ def page(inner, n, total, ff, tema, derecha=None, acento=False, boceto=False, s=
     s = s or {}
     if boceto:
         caja = s.get("caja")
-        estilo_c = f' style="left:{caja[0]}px;top:{caja[1]}px;right:{caja[2]}px;bottom:{caja[3]}px"' if caja else ""
+        estilo_c = f' style="left:{caja[0]}px;top:{caja[1]}px;right:{caja[2]}px;bottom:{caja[3]}px;justify-content:flex-start"' if caja else ""
         script = SCRIPT_BOCETO.format(rough=ROUGH.read_text(encoding="utf-8"), dib=DIBUJOS_JS.read_text(encoding="utf-8"))
         return (f'<html><head><meta charset="utf-8"><style>{ff}{tema}{CSS}</style></head><body class="boceto{" acento" if acento else ""}">'
-                f'<div class="bg"></div><div class="hdr">Corexia</div>{dibujos_html(s.get("dibujos"))}<div class="c"{estilo_c}>{inner}</div>'
+                f'<div class="bg"></div><div class="hdr">{logo("h" + str(n), "width:86px;height:86px")}<span>corexia<span class="dom">.es</span></span></div>{dibujos_html(s.get("dibujos"))}<div class="c"{estilo_c}>{inner}</div>'
                 f'<svg id="ov"></svg><div class="foot"><div class="brand">{logo(n, "width:40px;height:40px")}corexia.es</div>'
                 f'<div>{derecha or f"{n} / {total}"}</div></div>{script}</body></html>')
     corners = ('<div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>'
