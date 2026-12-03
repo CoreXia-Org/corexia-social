@@ -61,14 +61,15 @@
       h(rc.curve([[80, 70], [87, 66], [95, 69]], s)); h(rc.curve([[105, 64], [113, 60], [121, 64]], s));
       h(rc.curve([[101, 86], [98, 95], [103, 96]], fino(s, 0.7)));
       h(rc.curve([[100, 104], [108, 103], [116, 100]], s));
-      // antebrazo desde abajo a la izquierda hasta la mandíbula; papel debajo para separarlo de la americana
-      const brazo = [[30, 200], [64, 200], [80, 138], [58, 132]];
+      // antebrazo que sube por delante del pecho; papel debajo para separarlo de la americana
+      const brazo = [[42, 200], [76, 200], [108, 150], [80, 145]];
       g(rc.polygon(brazo, liso(s, PAPEL)));
       g(rc.polygon(brazo, { ...rel(s, C2, 5), hachureAngle: 50 }));
-      g(rc.polygon([[58, 132], [80, 138], [83, 128], [61, 122]], liso(s, PAPEL)));
-      // puño apoyado en el lado de la mandíbula (sin dedos sobre la cara)
-      g(rc.path("M58 122 C 54 108 62 100 72 101 C 82 102 86 110 84 120 C 82 128 74 131 66 130 C 62 129 59 126 58 122 Z", liso(s, PAPEL)));
-      g(rc.line(62, 111, 78, 109, fino(s, 0.5))); g(rc.line(62, 119, 78, 118, fino(s, 0.5)));
+      g(rc.polygon([[80, 146], [110, 150], [112, 141], [81, 137]], liso(s, PAPEL)));
+      // puño de frente bajo la barbilla: cuatro dedos doblados y el pulgar por encima
+      g(rc.path("M80 128 C 80 121 86 119 94 120 L 108 120 C 114 120 117 124 116 130 Q 118 137 113 140 Q 114 146 107 146 Q 103 149 99 146 Q 95 149 91 146 Q 86 148 84 143 C 80 139 80 134 80 128 Z", liso(s, PAPEL)));
+      g(rc.line(91, 133, 91, 145, fino(s, 0.5))); g(rc.line(99, 133, 99, 146, fino(s, 0.5))); g(rc.line(107, 133, 107, 145, fino(s, 0.5)));
+      g(rc.curve([[82, 130], [92, 125], [106, 127], [112, 131]], fino(s, 0.7)));
       // burbujas de pensamiento
       g(rc.circle(146, 44, 8, { ...s, stroke: C2 })); g(rc.circle(158, 30, 12, { ...s, stroke: C2 }));
       g(rc.circle(178, 16, 26, rel(s, C1, 4)));
