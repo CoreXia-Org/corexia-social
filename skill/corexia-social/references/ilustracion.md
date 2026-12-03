@@ -50,8 +50,12 @@ Para crear un personaje nuevo, parte de uno existente y conserva el orden de cap
 - **Accesibilidad:** la información nunca va solo en el dibujo. El texto de la slide y el `mediaAltText` de Metricool deben contar lo mismo.
 - **Revisión:** mira cada PNG a tamaño real. Ningún dibujo puede cortarse, solaparse con otro ni pisar texto.
 
+## Librería en imagen (prioritaria)
+`assets/ilustraciones/<nombre>.png` contiene la versión final de cada dibujo, recortada de una hoja generada con IA en este estilo. Es la referencia visual: cualquier dibujo nuevo debe parecerse a estos (línea navy fina, degradados azul→violeta, blancos lavanda, personajes con traje y cara sobria). `assets/dibujos.js` queda como respaldo vectorial.
+
 ## Añadir un dibujo nuevo
-1. Dibújalo en `assets/dibujos.js` dentro del lienzo 200×200, con los ayudantes `rel` (relleno en degradado de marca), `liso` (relleno liso), `plano` (brillo o sombra sin contorno), `fino` (trazo fino), `grad`/`gradId` (degradados), `svgRaw` (SVG directo para piezas con curvas y esquinas redondeadas) y `persona` (personajes).
+1. **Preferido:** genera una hoja con el prompt base de abajo (fondo liso, nombre de cada dibujo escrito debajo a la derecha, rejilla regular), recórtala con `python3 scripts/cortar_hoja.py hoja.png assets/ilustraciones --ancho <px por columna> --filas <bordes y> --nombres a,b,c` y revisa cada PNG (sin restos de texto ni de dibujos vecinos).
+1. **Respaldo en código:** dibújalo en `assets/dibujos.js` dentro del lienzo 200×200, con los ayudantes `rel` (relleno en degradado de marca), `liso` (relleno liso), `plano` (brillo o sombra sin contorno), `fino` (trazo fino), `grad`/`gradId` (degradados), `svgRaw` (SVG directo para piezas con curvas y esquinas redondeadas) y `persona` (personajes).
 2. Añade su nombre a `DIBUJOS` en `scripts/revisar.py` y a la lista de `SKILL.md`.
 3. Renderiza una hoja de prueba a 330 px y a 200 px y comprueba que se reconoce en los dos tamaños.
 
