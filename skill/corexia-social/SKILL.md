@@ -13,23 +13,24 @@ Genera una publicación completa con la marca de Corexia, la revisa y la deja pr
 
 ## Flujo
 
-1. **Historial.** Descarga `historial.md` del repo (`https://raw.githubusercontent.com/<repo>/<rama>/historial.md`). Elige un formato y tema que NO aparezcan en las 4 últimas entradas.
+1. **Historial.** Descarga `historial.md` del repo (`https://raw.githubusercontent.com/<repo>/<rama>/historial.md`). Elige un formato y tema que NO aparezcan en las 4 últimas entradas. Mira también la `variante:` de la última entrada: esta publicación usa la otra (ver «Plantillas»).
 2. **Competencia.** Busca en la web lo que han publicado recientemente 2-3 competidores de `marca.md` (web, blog, redes). Detecta un tema que tratan de forma genérica o con promesas vagas y que Corexia puede explicar mejor con su diferencial. Si no encuentras nada útil, sigue con la rotación.
 3. **Contenido.** Escribe `publicacion.json` con estas claves:
    - `palabra_cta`: la palabra que se pide comentar (p. ej. `GEO`).
+   - `variante`: `noche` o `dia`, la contraria a la de la última entrada del historial.
    - `slides`: 6-8 slides con los tipos de abajo. La primera es `portada` y debe parar el scroll; la última siempre `cta`. Una idea por slide, frases cortas.
    - `caption`: Instagram/Facebook, ≤ 2.000 caracteres, primera línea = gancho, 5-8 hashtags al final, CTA «Comenta PALABRA» o consulta gratis.
    - `gbp`: Google Business, ≤ 1.500 caracteres, sin teléfono ni hashtags, termina con «Primera consulta gratis en corexia.es».
    - `linkedin_titulo` (≤ 60 caracteres, título del documento PDF) y `linkedin_texto`: más profesional y argumentado, aporta criterio, termina con pregunta o CTA. LinkedIn NO se programa: el usuario sube el PDF a mano como documento.
    Solo datos de `marca.md` o verificados con fuente. Nunca nombres a competidores.
-4. **Render.** `python scripts/render_slides.py publicacion.json salida --prefijo AAAA-MM-DD-tema` (lee la clave `slides`). Genera los PNG (Instagram/Facebook), `*-preview.jpg` y `*-linkedin.pdf` con las mismas slides, una por página (en LinkedIn las imágenes sueltas se ven como mosaico; el PDF se ve como carrusel deslizable). Si falta playwright: `pip install playwright pillow && python -m playwright install chromium`.
+4. **Render.** `python scripts/render_slides.py publicacion.json salida --prefijo AAAA-MM-DD-tema` (lee la clave `slides`). Usa la plantilla de la clave `variante`. Genera los PNG (Instagram/Facebook), `*-preview.jpg` y `*-linkedin.pdf` con las mismas slides, una por página (en LinkedIn las imágenes sueltas se ven como mosaico; el PDF se ve como carrusel deslizable). Si falta playwright: `pip install playwright pillow && python -m playwright install chromium`.
 5. **Revisión** (obligatoria, ver `references/revision.md`):
    - `python scripts/revisar.py publicacion.json` → corrige todos los ERRORES.
    - Revisor independiente (subagente si es posible) pasa el checklist manual sobre el JSON y la vista previa.
    - Corrige, vuelve a renderizar y repite. Máximo 2 rondas. Si sigue habiendo un problema bloqueante, en el paso 7 programa con `"draft": true` y avisa.
 6. **Subida.** `python scripts/subir_github.py --repo <repo> --carpeta AAAA-MM-DD-tema salida/*-[0-9].png` (orden -1 … -n) y después el PDF (`... --carpeta AAAA-MM-DD-tema salida/*-linkedin.pdf`). Devuelve las URLs raw. Token: variable `GITHUB_TOKEN` (si viene en las instrucciones de la tarea, expórtalo así) o archivo `.corexia-secrets/github_token`. Nunca lo escribas en el resumen, en commits ni en el post.
 7. **Metricool.** Programa Instagram (carrusel) y GBP a la hora de `config.json` del mismo día, según `references/metricool.md`.
-8. **Historial.** `python scripts/subir_github.py --repo <repo> --historial "AAAA-MM-DD | formato | tema | palabra CTA | redes"`.
+8. **Historial.** `python scripts/subir_github.py --repo <repo> --historial "AAAA-MM-DD | formato | tema | palabra CTA | redes | variante: noche|dia"`. La variante es obligatoria: la siguiente publicación la usa para alternar.
 9. **Resumen final** (breve):
    - Tema elegido y qué viste en la competencia.
    - Revisión: una línea por ronda con lo corregido, o «sin cambios».
@@ -51,5 +52,12 @@ Marcado: `[texto]` = degradado de marca (como mucho 1 por slide), `**texto**` = 
 ```
 Ejemplo completo: `assets/ejemplo-seo-geo.json`. Límites orientativos: título ≤ 70 caracteres, párrafo ≤ 180, máximo 4 pasos.
 
+## Plantillas (se alternan)
+Hay dos variantes con la misma marca; se intercalan publicación a publicación para que el perfil no se vea monótono:
+- `noche`: fondo navy #060c1a, texto blanco.
+- `dia`: fondo claro #f3f6fc, texto navy #0b1530, tarjetas blancas con sombra suave.
+
+Regla: la variante es la contraria a la de la última línea de `historial.md` que tenga `variante:`. Si ninguna la tiene, empieza por `dia`. Se puede forzar al renderizar con `--variante noche|dia`.
+
 ## Identidad visual (ya incluida en el script; no la cambies)
-Fondo navy #060c1a con rejilla sutil · degradado cian #17b4f8 → violeta #7c5cf6 · Poppins · esquinas de marco con cuadrados de color (el motivo del logo) · pie con logo y «corexia.es» · numeración n / total. Formato 1080×1350.
+Fondo con rejilla sutil (navy o claro según variante) · degradado cian #17b4f8 → violeta #7c5cf6 · Poppins · esquinas de marco con cuadrados de color (el motivo del logo) · pie con logo y «corexia.es» · numeración n / total. Formato 1080×1350.

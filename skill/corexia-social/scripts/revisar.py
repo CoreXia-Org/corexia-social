@@ -43,6 +43,10 @@ def main(path):
     cap, gbp = p.get("caption", ""), p.get("gbp", "")
     lt, ltx = p.get("linkedin_titulo", ""), p.get("linkedin_texto", "")
 
+    # Plantilla (se alterna noche / dia; ver SKILL.md)
+    if p.get("variante") not in ("noche", "dia"):
+        E.append("Falta la clave 'variante' o no es 'noche' ni 'dia' (alterna respecto a la última entrada de historial.md).")
+
     # Slides
     if not 6 <= len(slides) <= 8:
         E.append(f"El carrusel tiene {len(slides)} slides (deben ser 6-8).")
