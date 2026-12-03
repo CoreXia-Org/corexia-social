@@ -16,28 +16,10 @@
    ],
    "dibujos": [
     {
-     "nombre": "expedientes",
-     "x": 70,
-     "y": 330,
-     "tam": 320
-    },
-    {
-     "nombre": "pensativo",
-     "x": 390,
-     "y": 200,
-     "tam": 400
-    },
-    {
-     "nombre": "reloj",
-     "x": 800,
-     "y": 250,
-     "tam": 190
-    },
-    {
-     "nombre": "balanza",
-     "x": 810,
-     "y": 470,
-     "tam": 200
+     "imagen": "ilustraciones/despacho-portada.png",
+     "x": 79,
+     "y": 184,
+     "tam": 975
     }
    ]
   },
