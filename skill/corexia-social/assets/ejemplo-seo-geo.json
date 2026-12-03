@@ -1,0 +1,90 @@
+{
+ "variante": "dia",
+ "palabra_cta": "GEO",
+ "slides": [
+  {
+   "tipo": "portada",
+   "tachado": [
+    "El SEO",
+    "ha muerto."
+   ],
+   "titulo": "Ahora todo\nes [GEO].",
+   "pie": "¿De verdad?"
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Lo que sí está pasando",
+   "titulo": "Cada vez más gente le pregunta a una IA en vez de a Google.",
+   "cuerpo": [
+    "ChatGPT, Gemini, Perplexity o Claude no te enseñan 10 enlaces azules."
+   ],
+   "destacado": "**Eligen unas pocas fuentes y las citan.** Si tu web no es una de ellas, para esa persona no existes."
+  },
+  {
+   "tipo": "google",
+   "etiqueta": "Lo que no ha cambiado",
+   "titulo": "Quien busca «barbería\ncerca de mí» sigue\nmirando Google",
+   "busqueda": "barbería cerca de mí",
+   "resultados": [
+    {
+     "nombre": "NL CutStudio",
+     "detalle": "Nº 1 en su pueblo · CTR 14 %",
+     "destacado": true
+    },
+    {},
+    {}
+   ]
+  },
+  {
+   "tipo": "comparativa",
+   "titulo": "No son rivales.\nSon el mismo trabajo\nbien hecho.",
+   "izq": {
+    "titulo": "SEO",
+    "texto": "Que Google te ponga delante cuando te buscan."
+   },
+   "der": {
+    "titulo": "GEO",
+    "texto": "Que una IA te elija como fuente fiable y te cite."
+   },
+   "comun": {
+    "intro": "Los dos premian lo mismo:",
+    "texto": "contenido claro, bien estructurado, con datos que se pueden comprobar."
+   }
+  },
+  {
+   "tipo": "pasos",
+   "titulo": "Por dónde empezar,\nsin humo",
+   "pasos": [
+    {
+     "titulo": "Ficha de Google completa",
+     "texto": "Y coherente con tu web: mismo nombre, dirección, horario y servicios."
+    },
+    {
+     "titulo": "Responde lo que pregunta tu cliente",
+     "texto": "Precios orientativos, zona, plazos. Datos concretos, no frases bonitas."
+    },
+    {
+     "titulo": "Que las máquinas te entiendan",
+     "texto": "Datos estructurados y una web rápida que Google y las IAs leen sin esfuerzo."
+    }
+   ]
+  },
+  {
+   "tipo": "cita",
+   "etiqueta": "Cómo lo hacemos en Corexia",
+   "texto": "Somos dos y damos la cara:\nhablas siempre con\n[quien hace el trabajo.]",
+   "autor": "Daniel y Mohammed",
+   "rol": "Diseño web · SEO y marketing"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Comenta [GEO]",
+   "texto": "y te enviamos la checklist para revisar tu web: SEO local + IA.",
+   "secundario": "¿Prefieres que la miremos contigo? La primera consulta es **gratis y sin compromiso**."
+  }
+ ],
+ "caption": "El SEO ha muerto. Ahora todo es GEO.\n¿De verdad?\n\nCada vez más gente pregunta a ChatGPT, Gemini o Perplexity. Esas IAs no enseñan 10 enlaces: eligen unas pocas fuentes y las citan.\n\nPero cuando alguien busca «barbería cerca de mí», sigue mirando Google. NL CutStudio llegó al nº 1 en su pueblo en menos de 3 meses, con un CTR del 14 %.\n\nSEO y GEO no compiten. Los dos premian lo mismo: contenido claro, bien estructurado y con datos que se pueden comprobar.\n\nEn Corexia somos dos ingenieros y hablas siempre con quien hace el trabajo.\n\n💬 Comenta GEO y te enviamos la checklist para revisar tu web.\n\n#SEOLocal #GEO #DiseñoWebValencia #SEOAlicante #MarketingDigital #Pymes #Corexia",
+ "gbp": "¿El SEO ha muerto y ahora todo es GEO? No tan rápido.\n\nCada vez más gente pregunta a ChatGPT, Gemini o Perplexity, y esas IAs eligen unas pocas fuentes y las citan. Pero cuando alguien busca «barbería cerca de mí», sigue mirando Google: el mapa, las reseñas y la ficha del negocio. NL CutStudio, barbería de Guadassuar, llegó al nº 1 para «barbería» en su pueblo en menos de 3 meses.\n\nSEO y GEO premian lo mismo: contenido claro, bien estructurado y con datos comprobables.\n\nPrimera consulta gratis en corexia.es",
+ "linkedin_titulo": "SEO vs GEO: qué cambia de verdad con la IA",
+ "linkedin_texto": "Últimamente se repite mucho que «el SEO ha muerto y ahora todo es GEO». La parte cierta: una parte creciente de las búsquedas empieza en asistentes de IA, que citan unas pocas fuentes. La parte exagerada: para un negocio local, Google sigue siendo el principal canal de captación. Los dos canales premian lo mismo: información coherente, contenido que responde preguntas reales y una web que las máquinas entienden. Si quieres la checklist que usamos, comenta GEO."
+}
