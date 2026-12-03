@@ -86,9 +86,9 @@
     },
     {
      "nombre": "flecha",
-     "x": 400,
-     "y": 300,
-     "tam": 220
+     "x": 410,
+     "y": 262,
+     "tam": 270
     },
     {
      "nombre": "check",
@@ -120,9 +120,9 @@
     },
     {
      "nombre": "flecha",
-     "x": 400,
-     "y": 300,
-     "tam": 220
+     "x": 410,
+     "y": 262,
+     "tam": 270
     },
     {
      "nombre": "expedientes",
