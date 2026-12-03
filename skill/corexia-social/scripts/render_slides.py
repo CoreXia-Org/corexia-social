@@ -4,7 +4,8 @@
 Uso: python render_slides.py spec.json carpeta_salida [--prefijo nombre]
 Marcado en textos: [texto] = degradado de marca, **texto** = negrita blanca, \n = salto.
 Tipos de slide: portada, texto, caso, comparativa, pasos, cta y visuales: dato, cita, antesdespues,
-google, iconos (ver SKILL.md).
+google, iconos, notificaciones (ver SKILL.md).
+Opciones: portada con "cifra" gigante; cualquier slide con "fondo": "degradado" (slide de acento).
 Pieza (clave "pieza"): carrusel (6-8 slides) o imagen (1 sola slide, sin numeración ni «Desliza»).
 Variantes (clave "variante" del JSON o --variante): noche (fondo navy) y dia (fondo claro).
 """
@@ -81,7 +82,7 @@ ICONOS = {
     "carrito": '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4h11L21 7H6"/>',
     "ajustes": '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
 }
-VISUALES = ("dato", "cita", "antesdespues", "google", "iconos")
+VISUALES = ("dato", "cita", "antesdespues", "google", "iconos", "notificaciones")
 
 
 def icono(nombre, size):
@@ -155,6 +156,21 @@ p+p{margin-top:22px}
 .irow{display:flex;gap:30px;align-items:flex-start;margin-bottom:34px}.irow .ib{flex:none;margin:0}
 .irow h4{font-size:38px;font-weight:700;line-height:1.2;margin-bottom:6px}.irow p{font-size:28px;line-height:1.45}
 .foot .cta-img{color:var(--ink);font-weight:500}
+.lock{width:560px;margin:0 auto;border-radius:56px;padding:18px;background:var(--phone);box-shadow:0 30px 70px rgba(5,10,30,.35)}
+.lscr{border-radius:40px;height:640px;overflow:hidden;padding:34px 22px;background:linear-gradient(165deg,#13204a 0%,#3a2d80 55%,#1590d8 100%);color:#fff;text-align:center}
+.clk{font-size:92px;font-weight:500;line-height:1;letter-spacing:-2px}
+.dte{font-size:22px;color:rgba(255,255,255,.8);margin:8px 0 24px}
+.ntf{display:flex;gap:16px;text-align:left;background:rgba(255,255,255,.92);color:#16181d;border-radius:24px;padding:14px 18px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ntf .ni{flex:none;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6)}
+.ntf .na{display:flex;justify-content:space-between;font-size:15px;color:#6b7280;text-transform:uppercase;letter-spacing:1px}
+.ntf .nt{font-size:21px;font-weight:700;line-height:1.25;margin-top:2px}.ntf .nx{font-size:18px;color:#3f4550;line-height:1.3}
+body.acento{background:linear-gradient(140deg,#17b4f8 0%,#4f7ff7 45%,#7c5cf6 100%);--ink:#fff;--text:rgba(255,255,255,.9);--muted:rgba(255,255,255,.78);--soft:#fff;--label:#fff;--grid:rgba(255,255,255,.08);--dot:#fff}
+body.acento .glow,body.acento .glow2{display:none}
+body.acento .sq{background:#fff!important}
+body.acento .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#071234}
+body.acento .rule{background:#fff}
+body.acento svg [stroke^="url"]{stroke:#fff}
+body.acento .av{background:#fff;color:#4f7ff7}
 '''
 
 
@@ -168,7 +184,9 @@ def slide_html(s, i):
         out = ""
         if s.get("tachado"):
             out += '<h1 style="font-size:118px">' + "<br>".join(f'<span class="strike">{md(x)}</span>' for x in s["tachado"]) + "</h1>"
-        size = s.get("tamano", 118)
+        if s.get("cifra"):
+            out += f'<div><span class="big grad" style="font-size:{s.get("tamano_cifra", 400)}px;letter-spacing:-12px;margin-bottom:10px">{md(s["cifra"])}</span></div>'
+        size = s.get("tamano", 84 if s.get("cifra") else 118)
         out += f'<h1 style="font-size:{size}px;margin-top:{40 if s.get("tachado") else 0}px">{md(s["titulo"])}</h1>'
         if s.get("subtitulo"):
             out += f'<p style="margin-top:44px;font-size:40px">{md(s["subtitulo"])}</p>'
@@ -258,14 +276,25 @@ def slide_html(s, i):
                 f'<div class="irow"><div class="ib">{icono(x["icono"], 40)}</div><div><h4>{md(x["titulo"])}</h4><p>{md(x.get("texto", ""))}</p></div></div>'
                 for x in items)
         return head + cuerpo
+    if t == "notificaciones":
+        avisos = "".join(
+            f'<div class="ntf"><div class="ni">{icono(a.get("icono", "mensaje"), 26)}</div><div style="flex:1">'
+            f'<div class="na"><span>{html.escape(a.get("app", "Tu web"))}</span><span>{html.escape(a.get("cuando", "ahora"))}</span></div>'
+            f'<div class="nt">{md(a["titulo"])}</div><div class="nx">{md(a.get("texto", ""))}</div></div></div>'
+            for a in s["avisos"])
+        out = head.replace('<h2>', '<h2 style="margin-bottom:28px">', 1)
+        if s.get("texto"):
+            out += f'<p style="margin:-6px 0 34px">{md(s["texto"])}</p>'
+        return out + (f'<div class="lock"><div class="lscr"><div class="clk">{html.escape(s.get("hora", "9:41"))}</div>'
+                      f'<div class="dte">{html.escape(s.get("fecha", ""))}</div>{avisos}</div></div>')
     raise ValueError(f"Tipo de slide desconocido: {t}")
 
 
-def page(inner, n, total, ff, tema, derecha=None):
+def page(inner, n, total, ff, tema, derecha=None, acento=False):
     corners = ('<div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>'
                '<div class="sq" style="left:43px;top:43px;background:#17b4f8"></div><div class="sq" style="right:43px;top:43px;background:#7c5cf6"></div>'
                '<div class="sq" style="left:43px;bottom:43px;background:#7c5cf6"></div><div class="sq" style="right:43px;bottom:43px;background:#17b4f8"></div>')
-    return (f'<html><head><meta charset="utf-8"><style>{ff}{tema}{CSS}</style></head><body><div class="bg"></div><div class="glow"></div><div class="glow2"></div>'
+    return (f'<html><head><meta charset="utf-8"><style>{ff}{tema}{CSS}</style></head><body{' class="acento"' if acento else ''}><div class="bg"></div><div class="glow"></div><div class="glow2"></div>'
             f'{corners}<div class="c">{inner}</div><div class="foot"><div class="brand">{logo(n, "width:40px;height:40px")}corexia.es</div>'
             f'<div>{derecha or f"{n} / {total}"}</div></div></body></html>')
 
@@ -290,7 +319,7 @@ async def render(spec, out, prefijo, variante=None):
         b = await p.chromium.launch()
         pg = await b.new_page(viewport={"width": 1080, "height": 1350})
         for i, s in enumerate(slides, 1):
-            await pg.set_content(page(slide_html(s, i), i, len(slides), ff, tema, derecha))
+            await pg.set_content(page(slide_html(s, i), i, len(slides), ff, tema, derecha, s.get("fondo") == "degradado"))
             await pg.evaluate("document.fonts.ready")
             await pg.wait_for_timeout(150)
             over = await pg.evaluate("(()=>{const c=document.querySelector('.c');return c.scrollHeight>c.clientHeight+2})()")
