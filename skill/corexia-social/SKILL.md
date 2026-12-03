@@ -45,6 +45,7 @@ Marcado: `[texto]` = degradado de marca (como mucho 1 por slide), `**texto**` = 
 ```json
 {"tipo":"portada","tachado":["Mito parte 1","parte 2"],"titulo":"Frase\ncon [clave]","pie":"¿De verdad?"}
 {"tipo":"portada","titulo":"Gancho grande","subtitulo":"opcional","pie":"Te lo contamos","tamano":104}
+{"tipo":"portada","cifra":"4","titulo":"procesos que tu\npyme puede dejar\nen [automático]","pie":"¿Cuál te quita más horas?"}
 {"tipo":"texto","etiqueta":"opcional","titulo":"...","cuerpo":["párrafo"],"destacado":"opcional"}
 {"tipo":"caso","etiqueta":"...","titulo":"...","cuerpo":["..."],"caso":{"cliente":"Caso real · X","resultado":"... [dato]"}}
 {"tipo":"comparativa","titulo":"...","izq":{"titulo":"A","texto":"..."},"der":{"titulo":"B","texto":"..."},"comun":{"intro":"...","texto":"..."}}
@@ -58,14 +59,21 @@ Visuales (menos texto, más impacto; úsalas para romper la monotonía):
 {"tipo":"antesdespues","titulo":"Qué cambió","antes":{"titulo":"Antes","items":["…"]},"despues":{"titulo":"Después","items":["…"]}}
 {"tipo":"google","etiqueta":"opcional","titulo":"...","texto":"opcional","busqueda":"barbería guadassuar","resultados":[{"nombre":"Cliente","detalle":"Barbería · Pueblo","destacado":true},{},{}]}
 {"tipo":"iconos","titulo":"...","items":[{"icono":"ubicacion","titulo":"...","texto":"..."}]}
+{"tipo":"notificaciones","etiqueta":"opcional","titulo":"...","hora":"22:41","fecha":"jueves, 3 de diciembre","avisos":[{"app":"Tu web","icono":"mensaje","titulo":"Nueva solicitud","texto":"...","cuando":"ahora"}]}
 ```
 - `dato`: una cifra de `marca.md` (≤ 8 caracteres) a lo grande; siempre con `fuente`.
 - `cita`: solo frases propias de Corexia (lemas, forma de trabajar). Nunca testimonios inventados de clientes.
 - `antesdespues`: 1-3 puntos por lado.
 - `google`: maqueta de móvil con una búsqueda local; máximo 3 resultados. Solo el `destacado` lleva nombre (un cliente real de `marca.md`); los demás van vacíos `{}` y salen como barras grises. Nunca nombres de competidores.
+- `notificaciones`: pantalla de bloqueo de un móvil con 1-3 avisos (una línea de texto cada uno). Ideal para enseñar una automatización funcionando. Situaciones genéricas, sin nombres de clientes inventados.
 - `iconos`: 2-4 elementos (con 4 sale en rejilla 2×2). Iconos: reloj, euro, movil, lupa, grafica, check, mensaje, ubicacion, estrella, rayo, usuario, escudo, calendario, carrito, ajustes.
 
-Ejemplos completos: `assets/ejemplo-seo-geo.json`, `assets/ejemplo-visual.json` (carrusel) y `assets/ejemplo-imagen.json` (imagen única). Límites orientativos: título ≤ 70 caracteres, párrafo ≤ 180, máximo 4 pasos.
+Recursos para que cada carrusel se vea distinto:
+- Portada con `cifra`: número gigante en degradado encima del titular (cuando el tema es «N cosas»). No repitas el mismo estilo de portada dos publicaciones seguidas (tachado, titular, cifra).
+- `"fondo": "degradado"` en cualquier slide: fondo de marca a sangre con texto blanco. Úsalo en 1-2 slides por carrusel (p. ej. la cita o el dato clave) para romper el ritmo.
+- Varía el orden y la mezcla de tipos respecto a la publicación anterior; no empieces siempre con portada → texto → texto.
+
+Ejemplos completos: `assets/ejemplo-seo-geo.json`, `assets/ejemplo-visual.json` (carrusel) y `assets/ejemplo-imagen.json` (imagen única) y `assets/ejemplo-automatizar.json` (portada con cifra, notificaciones y slide de acento). Límites orientativos: título ≤ 70 caracteres, párrafo ≤ 180, máximo 4 pasos.
 
 ## Piezas (se rotan)
 - `carrusel`: 6-8 slides, el formato principal.
