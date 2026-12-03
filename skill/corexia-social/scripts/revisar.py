@@ -14,7 +14,7 @@ COMPETIDORES = ["xufa", "impala seo", "idital", "agenciaseo", "kupakia", "softal
                 "fabrica del seo", "coodex", "adverbis"]
 VISUALES = ("dato", "cita", "antesdespues", "google", "iconos", "notificaciones")
 ICONOS = ("reloj", "euro", "movil", "lupa", "grafica", "check", "mensaje", "ubicacion", "estrella", "rayo",
-          "usuario", "escudo", "calendario", "carrito", "ajustes")  # mismos que render_slides.py
+          "usuario", "escudo", "calendario", "carrito", "ajustes", "documento")  # mismos que render_slides.py
 DIBUJOS = ("pensativo", "contento", "lio", "monedas", "grafica", "bombilla", "reloj", "lupa", "movil", "sobre",
            "calendario", "engranajes", "robot", "bocadillo", "check", "flecha", "chispas",
            "expedientes", "balanza", "mazo", "documento", "portatil")  # mismos que assets/dibujos.js
