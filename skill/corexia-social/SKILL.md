@@ -96,6 +96,7 @@ Dibujos: pensativo (abogado con traje, mano bajo la barbilla, mirada arriba y bu
 - Slides interiores: 2-3 dibujos en fila arriba que cuenten el proceso de izquierda a derecha (entrada → flecha o engranajes → resultado) y texto abajo con `caja` [110, 720, 110, 170].
 - Que no se pisen ni pisen el texto: revisa cada PNG.
 - No copies ilustraciones de otras cuentas: usa solo estos dibujos.
+- **Ilustración en imagen (mejor acabado):** para la portada o una slide clave puedes usar una ilustración en PNG/JPG generada con IA en el estilo de la marca: `{"imagen": "ilustraciones/archivo.png", "x": 79, "y": 184, "tam": 975}` (ruta relativa al JSON o a la skill; `tam` = ancho en px). Se funde con el papel (multiply), así que el fondo de la imagen debe ser blanco o muy claro: aclara el gris de fondo antes de guardarla. El texto lo sigue poniendo la plantilla, nítido. Prompt base en `references/ilustracion.md` → «Ilustraciones generadas con IA».
 Guía de estilo de las ilustraciones (personajes, color, composición, cómo añadir dibujos): `references/ilustracion.md`. Ejemplo: `assets/ejemplo-abogados.json` (5 tareas que un despacho de abogados puede automatizar).
 
 ## Identidad visual (ya incluida en el script; no la cambies)

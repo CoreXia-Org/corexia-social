@@ -54,3 +54,11 @@ Para crear un personaje nuevo, parte de uno existente y conserva el orden de cap
 1. Dibújalo en `assets/dibujos.js` dentro del lienzo 200×200, con los ayudantes `rel` (relleno en degradado de marca), `liso` (relleno liso), `plano` (brillo o sombra sin contorno), `fino` (trazo fino), `grad`/`gradId` (degradados), `svgRaw` (SVG directo para piezas con curvas y esquinas redondeadas) y `persona` (personajes).
 2. Añade su nombre a `DIBUJOS` en `scripts/revisar.py` y a la lista de `SKILL.md`.
 3. Renderiza una hoja de prueba a 330 px y a 200 px y comprueba que se reconoce en los dos tamaños.
+
+## Ilustraciones generadas con IA (acabado de portada)
+Los dibujos en código sirven para slides interiores y piezas rápidas. Para la portada o una escena clave, el mejor acabado es una ilustración generada con IA en este mismo estilo y colocada con `"imagen"` (ver SKILL.md). Ejemplo: `assets/ilustraciones/despacho-portada.png`.
+
+Prompt base (cambia solo la escena):
+> Ilustración vectorial plana estilo corporativo, línea navy fina y uniforme (#0b1530), rellenos con degradado suave de azul #4f6ef7 a violeta #7c5cf6 y acentos cian #17b4f8, blancos lavanda, esquinas redondeadas, sin sombras ni texturas, fondo blanco liso, sin texto. Escena: [p. ej. un abogado con traje pensando con la mano en la barbilla y un bocadillo con «?», a la izquierda una pila de carpetas archivadoras, a la derecha un reloj de pared y una balanza de la justicia]. Composición horizontal, elementos separados, mucho aire.
+
+Después: recorta la escena, aclara el fondo a blanco (o casi) y guárdala en `assets/ilustraciones/`. Revisa que no haya texto inventado, manos deformes ni logos de terceros.
