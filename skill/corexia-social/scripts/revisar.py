@@ -12,7 +12,7 @@ from pathlib import Path
 COMPETIDORES = ["xufa", "impala seo", "idital", "agenciaseo", "kupakia", "softalian", "daimako", "expiey",
                 "tandem", "nereida", "seoinnova", "webpositer", "aznar ortega", "unetcom", "fábrica del seo",
                 "fabrica del seo", "coodex", "adverbis"]
-VISUALES = ("dato", "cita", "antesdespues", "google", "iconos")
+VISUALES = ("dato", "cita", "antesdespues", "google", "iconos", "notificaciones")
 ICONOS = ("reloj", "euro", "movil", "lupa", "grafica", "check", "mensaje", "ubicacion", "estrella", "rayo",
           "usuario", "escudo", "calendario", "carrito", "ajustes")  # mismos que render_slides.py
 RELLENO = ["lorem", "todo:", "xxx", "[palabra]", "palabra_cta", "tu-usuario", "pendiente"]
@@ -71,6 +71,9 @@ def main(path):
         nv = sum(t in VISUALES for t in tipos)
         if nv < 2:
             E.append(f"El carrusel tiene {nv} slides visuales; mínimo 2 de: {', '.join(VISUALES)}.")
+        nacc = sum(s.get("fondo") == "degradado" for s in slides)
+        if nacc > 2:
+            A.append(f"{nacc} slides con fondo degradado; úsalo en 1-2 como mucho para que destaque.")
         racha = max((len(m) for m in re.findall(r"t+", "".join("t" if t == "texto" else "x" for t in tipos))), default=0)
         if racha > 2:
             A.append(f"Hay {racha} slides 'texto' seguidas; intercala una visual.")
@@ -105,6 +108,15 @@ def main(path):
             nombres = [r["nombre"] for r in s.get("resultados", []) if r.get("nombre") and not r.get("destacado")]
             if nombres:
                 E.append(f"Slide {i}: resultados no destacados con nombre ({', '.join(nombres)}); déjalos vacíos {{}} (salen como barras grises).")
+        if s.get("tipo") == "notificaciones":
+            av = s.get("avisos", [])
+            if not 1 <= len(av) <= 3:
+                E.append(f"Slide {i}: 'notificaciones' lleva 1-3 avisos.")
+            for x in av:
+                if x.get("icono", "mensaje") not in ICONOS:
+                    E.append(f"Slide {i}: icono «{x.get('icono')}» no existe.")
+        if s.get("fondo") not in (None, "degradado"):
+            E.append(f"Slide {i}: 'fondo' solo admite 'degradado'.")
         if s.get("tipo") == "dato" and not s.get("fuente"):
             E.append(f"Slide {i}: el 'dato' necesita 'fuente' (caso real o fuente verificada).")
         if s.get("tipo") == "dato" and len(limpio(s.get("cifra", ""))) > 8:
