@@ -263,16 +263,16 @@
    ],
    "dibujos": [
     {
-     "nombre": "portatil",
-     "x": 700,
-     "y": 560,
-     "tam": 320
+     "nombre": "abogada",
+     "x": 720,
+     "y": 200,
+     "tam": 300
     },
     {
-     "nombre": "balanza",
-     "x": 770,
-     "y": 230,
-     "tam": 230
+     "nombre": "portatil",
+     "x": 700,
+     "y": 600,
+     "tam": 300
     }
    ]
   }
