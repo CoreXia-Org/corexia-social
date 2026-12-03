@@ -85,17 +85,18 @@ Regla: tras 2 carruseles seguidos en el historial, la siguiente es `imagen`; nun
 Tres variantes con la misma marca, en este orden: `noche` → `dia` → `boceto` → `noche`…
 - `noche`: fondo navy #060c1a, texto blanco.
 - `dia`: fondo claro #f3f6fc, texto navy #0b1530, tarjetas blancas con sombra suave.
-- `boceto`: estilo editorial de cuaderno. Papel #f3f2ee con textura, tinta negra, titulares enormes, un solo acento azul #3d4ee8 (recuadro de selección `==…==` y círculo a mano en `[…]`) y dibujos a mano (rough.js). Cabecera con línea y «Corexia». Funciona mejor con poco texto: la portada o la imagen única se apoyan en un dibujo + titular corto que nombra el problema del cliente («¿Qué ==automatizo== [primero]?»).
+- `boceto`: estilo ilustrado de cuaderno con los colores de Corexia. Papel #f4f6fb con textura, tinta navy #0b1530, ilustraciones a mano (rough.js) con rellenos rayados en cian y violeta, cabecera con el logo grande («corexia.es» + línea en degradado), recuadro de selección `==…==` y círculo o subrayado a mano en degradado para `[…]`. Pensada para publicaciones que van de la mano de la ilustración: escenas con varios objetos del sector (no una sola figura), titular corto que nombra el problema del cliente y poco texto.
 
 Regla: usa la siguiente a la de la última línea de `historial.md` que tenga `variante:`. Si ninguna la tiene, empieza por `dia`. Se puede forzar con `--variante noche|dia|boceto`.
 
 ### Dibujos (solo `boceto`)
-Cada slide acepta `"dibujos": [{"nombre":"pensativo","pos":"abajo-izq","tam":420}]`. Posición con `pos` (`arriba-izq`, `arriba-der`, `abajo-izq`, `abajo-der`, `centro-izq`, `centro-der`) o con `x`/`y` en píxeles (lienzo 1080×1350); `tam` = lado en px; opcional `rot` (grados) y `acento` (false = todo en negro). Para dejar sitio al dibujo, mueve el bloque de texto con `"caja": [izq, arriba, der, abajo]` (márgenes en px; por defecto 110, 150, 110, 190).
-Dibujos: pensativo, contento, lio (ovillo de dudas con «?»), monedas (€), grafica, bombilla, reloj, lupa, movil, sobre, calendario, engranajes, robot, bocadillo, check, flecha, chispas.
-- Portada típica: personaje (`pensativo` o `lio` encima, como un pensamiento) a la izquierda y titular a la derecha con `caja`; 1-2 dibujos pequeños de apoyo en las esquinas.
-- Slides interiores: como mucho 1 dibujo pequeño (160-280 px) en una esquina libre. Que no pise el texto: revisa cada PNG.
+Cada slide acepta `"dibujos": [{"nombre":"pensativo","pos":"abajo-izq","tam":420}]`. Posición con `pos` (`arriba-izq`, `arriba-der`, `abajo-izq`, `abajo-der`, `centro-izq`, `centro-der`) o con `x`/`y` en píxeles (lienzo 1080×1350); `tam` = lado en px; opcional `rot` (grados) y `acento` (false = todo en negro). Para dejar sitio al dibujo, mueve el bloque de texto con `"caja": [izq, arriba, der, abajo]` (márgenes en px; por defecto 110, 150, 110, 190); con `caja` el texto empieza arriba de la caja, así todas las slides quedan alineadas. La cabecera ocupa hasta y≈170: los dibujos empiezan por debajo.
+Dibujos: pensativo (persona con traje), contento, lio (nube de dudas), monedas (€), grafica, bombilla, reloj, lupa, movil, sobre (con aviso), calendario, engranajes, robot, bocadillo, check, flecha, chispas, expedientes, balanza, mazo, documento (firmado y validado), portatil (con un flujo en pantalla).
+- Portada: escena de 3-4 elementos en la mitad superior (y 200-660) que cuente el problema (p. ej. expedientes + persona pensando + reloj + balanza) y titular abajo con `caja` [110, 690, 80, 170].
+- Slides interiores: 2-3 dibujos en fila arriba que cuenten el proceso de izquierda a derecha (entrada → flecha o engranajes → resultado) y texto abajo con `caja` [110, 720, 110, 170].
+- Que no se pisen ni pisen el texto: revisa cada PNG.
 - No copies ilustraciones de otras cuentas: usa solo estos dibujos.
-Ejemplo: `assets/ejemplo-boceto.json`.
+Ejemplo: `assets/ejemplo-abogados.json` (5 tareas que un despacho de abogados puede automatizar).
 
 ## Identidad visual (ya incluida en el script; no la cambies)
 Fondo con rejilla sutil (navy o claro según variante) · degradado cian #17b4f8 → violeta #7c5cf6 · Poppins · esquinas de marco con cuadrados de color (el motivo del logo) · pie con logo y «corexia.es» · numeración n / total (o «Comenta PALABRA» en imagen única). Formato 1080×1350.

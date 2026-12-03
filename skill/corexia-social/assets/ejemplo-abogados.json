@@ -1,0 +1,245 @@
+{
+ "variante": "boceto",
+ "pieza": "carrusel",
+ "palabra_cta": "DESPACHO",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "Abogados:\n==menos papeleo,==\nmás [casos]",
+   "pie": "5 tareas para automatizar.",
+   "tamano": 100,
+   "caja": [
+    110,
+    690,
+    80,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "expedientes",
+     "x": 70,
+     "y": 330,
+     "tam": 320
+    },
+    {
+     "nombre": "pensativo",
+     "x": 390,
+     "y": 200,
+     "tam": 400
+    },
+    {
+     "nombre": "reloj",
+     "x": 800,
+     "y": 250,
+     "tam": 190
+    },
+    {
+     "nombre": "balanza",
+     "x": 810,
+     "y": 470,
+     "tam": 200
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "1 · Nuevos clientes",
+   "titulo": "Alta de cliente\nsin papeles",
+   "cuerpo": [
+    "El cliente rellena un formulario y se crea su expediente con la hoja de encargo lista para **firmar online**."
+   ],
+   "caja": [
+    110,
+    720,
+    110,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "movil",
+     "x": 90,
+     "y": 250,
+     "tam": 330
+    },
+    {
+     "nombre": "flecha",
+     "x": 380,
+     "y": 300,
+     "tam": 230
+    },
+    {
+     "nombre": "documento",
+     "x": 640,
+     "y": 220,
+     "tam": 360
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "2 · Plazos y vencimientos",
+   "titulo": "Plazos que\nno se escapan",
+   "cuerpo": [
+    "Cada vencimiento entra en la agenda del despacho y avisa **días antes** a quien lleva el asunto."
+   ],
+   "caja": [
+    110,
+    720,
+    110,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "calendario",
+     "x": 80,
+     "y": 230,
+     "tam": 400
+    },
+    {
+     "nombre": "reloj",
+     "x": 520,
+     "y": 210,
+     "tam": 230
+    },
+    {
+     "nombre": "sobre",
+     "x": 700,
+     "y": 430,
+     "tam": 260
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "3 · Documentos repetitivos",
+   "titulo": "Escritos que se\nrellenan solos",
+   "cuerpo": [
+    "Plantillas que toman los datos del expediente: partes, fechas, importes. **Tú revisas y firmas.**"
+   ],
+   "caja": [
+    110,
+    720,
+    110,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "expedientes",
+     "x": 70,
+     "y": 300,
+     "tam": 320
+    },
+    {
+     "nombre": "engranajes",
+     "x": 400,
+     "y": 250,
+     "tam": 240
+    },
+    {
+     "nombre": "documento",
+     "x": 680,
+     "y": 220,
+     "tam": 330
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "4 · Seguimiento",
+   "titulo": "«¿Cómo va lo mío?»\nya no hace falta",
+   "cuerpo": [
+    "El cliente recibe un aviso cuando su asunto avanza. Menos llamadas y **más confianza**."
+   ],
+   "caja": [
+    110,
+    720,
+    110,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "bocadillo",
+     "x": 90,
+     "y": 200,
+     "tam": 330
+    },
+    {
+     "nombre": "movil",
+     "x": 440,
+     "y": 250,
+     "tam": 330
+    },
+    {
+     "nombre": "contento",
+     "x": 760,
+     "y": 360,
+     "tam": 250
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "5 · Cobros",
+   "titulo": "Facturas y provisiones\nque salen a su hora",
+   "cuerpo": [
+    "Al cerrar cada fase se emite la factura o la provisión de fondos, y se recuerda sola si no se paga."
+   ],
+   "caja": [
+    110,
+    720,
+    110,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "documento",
+     "x": 90,
+     "y": 230,
+     "tam": 330
+    },
+    {
+     "nombre": "monedas",
+     "x": 430,
+     "y": 230,
+     "tam": 330
+    },
+    {
+     "nombre": "check",
+     "x": 790,
+     "y": 360,
+     "tam": 200
+    }
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Comenta\n[DESPACHO]",
+   "texto": "y te decimos qué automatizar primero en el tuyo.",
+   "secundario": "¿Prefieres hablarlo? La primera consulta es **gratis y sin compromiso**.",
+   "caja": [
+    110,
+    200,
+    380,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "portatil",
+     "x": 700,
+     "y": 560,
+     "tam": 320
+    },
+    {
+     "nombre": "balanza",
+     "x": 770,
+     "y": 230,
+     "tam": 230
+    }
+   ]
+  }
+ ],
+ "caption": "Abogados: menos papeleo, más casos.\n\nEn un despacho se repiten cada semana las mismas tareas: dar de alta clientes, vigilar plazos, preparar escritos casi iguales, contestar «¿cómo va lo mío?» y perseguir cobros. Todas se pueden automatizar para que el equipo dedique su tiempo a lo que de verdad aporta: el caso.\n\nComenta DESPACHO y te decimos qué automatizar primero en el tuyo.\n\n#Abogados #DespachoDeAbogados #Automatización #LegalTech #Alicante #Valencia",
+ "gbp": "Cinco tareas que un despacho de abogados puede automatizar: alta de clientes con hoja de encargo para firmar online, control de plazos con avisos, escritos que se rellenan con los datos del expediente, avisos al cliente cuando su asunto avanza y facturas o provisiones de fondos que salen solas. Primera consulta gratis en corexia.es",
+ "linkedin_titulo": "5 tareas que un despacho puede automatizar",
+ "linkedin_texto": "En los despachos con los que hablamos, el tiempo no se va en el derecho, se va en lo de alrededor: altas, plazos, escritos casi idénticos, llamadas de seguimiento y cobros. Automatizar no sustituye el criterio del abogado; le quita las tareas repetitivas para que pueda ejercerlo. ¿Cuál de estas cinco te quita más horas a la semana?"
+}
