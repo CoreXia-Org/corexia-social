@@ -14,7 +14,11 @@ COMPETIDORES = ["xufa", "impala seo", "idital", "agenciaseo", "kupakia", "softal
                 "fabrica del seo", "coodex", "adverbis"]
 VISUALES = ("dato", "cita", "antesdespues", "google", "iconos", "notificaciones")
 ICONOS = ("reloj", "euro", "movil", "lupa", "grafica", "check", "mensaje", "ubicacion", "estrella", "rayo",
-          "usuario", "escudo", "calendario", "carrito", "ajustes")  # mismos que render_slides.py
+          "usuario", "escudo", "calendario", "carrito", "ajustes", "documento")  # mismos que render_slides.py
+DIBUJOS = ("pensativo", "contento", "lio", "monedas", "grafica", "bombilla", "reloj", "lupa", "movil", "sobre",
+           "calendario", "engranajes", "robot", "bocadillo", "check", "flecha", "chispas",
+           "expedientes", "balanza", "mazo", "documento", "portatil", "abogada")  # mismos que assets/dibujos.js
+ILUS = Path(__file__).resolve().parent.parent / "assets" / "ilustraciones"  # PNG por dibujo (tienen prioridad)
 RELLENO = ["lorem", "todo:", "xxx", "[palabra]", "palabra_cta", "tu-usuario", "pendiente"]
 TEL = re.compile(r"(\+34[\s-]?)?\b[6789]\d{2}[\s.-]?\d{2,3}[\s.-]?\d{2,3}[\s.-]?\d{0,3}\b")
 
@@ -48,8 +52,9 @@ def main(path):
     lt, ltx = p.get("linkedin_titulo", ""), p.get("linkedin_texto", "")
 
     # Plantilla (se alterna noche / dia; ver SKILL.md)
-    if p.get("variante") not in ("noche", "dia"):
-        E.append("Falta la clave 'variante' o no es 'noche' ni 'dia' (alterna respecto a la última entrada de historial.md).")
+    variante = p.get("variante")
+    if variante not in ("noche", "dia", "boceto"):
+        E.append("Falta la clave 'variante' o no es 'noche', 'dia' ni 'boceto' (rota respecto a la última entrada de historial.md).")
 
     # Pieza y slides
     pieza = p.get("pieza", "carrusel")
@@ -68,13 +73,13 @@ def main(path):
             E.append("La primera slide debe ser tipo 'portada'.")
         if slides and tipos[-1] != "cta":
             E.append("La última slide debe ser tipo 'cta'.")
-        nv = sum(t in VISUALES for t in tipos)
+        nv = sum(s.get("tipo") in VISUALES or bool(s.get("dibujos")) for s in slides)
         if nv < 2:
             E.append(f"El carrusel tiene {nv} slides visuales; mínimo 2 de: {', '.join(VISUALES)}.")
         nacc = sum(s.get("fondo") == "degradado" for s in slides)
         if nacc > 2:
             A.append(f"{nacc} slides con fondo degradado; úsalo en 1-2 como mucho para que destaque.")
-        racha = max((len(m) for m in re.findall(r"t+", "".join("t" if t == "texto" else "x" for t in tipos))), default=0)
+        racha = max((len(m) for m in re.findall(r"t+", "".join("t" if s.get("tipo") == "texto" and not s.get("dibujos") else "x" for s in slides))), default=0)
         if racha > 2:
             A.append(f"Hay {racha} slides 'texto' seguidas; intercala una visual.")
     for i, s in enumerate(slides, 1):
@@ -115,6 +120,13 @@ def main(path):
             for x in av:
                 if x.get("icono", "mensaje") not in ICONOS:
                     E.append(f"Slide {i}: icono «{x.get('icono')}» no existe.")
+        for dj in s.get("dibujos", []) or []:
+            if dj.get("imagen"):
+                continue
+            if dj.get("nombre") not in DIBUJOS and not (ILUS / f"{dj.get('nombre')}.png").exists():
+                E.append(f"Slide {i}: dibujo «{dj.get('nombre')}» no existe. Usa: {', '.join(DIBUJOS)}.")
+        if s.get("dibujos") and variante != "boceto":
+            A.append(f"Slide {i}: 'dibujos' solo se ve bien en la variante 'boceto' (tinta negra).")
         if s.get("fondo") not in (None, "degradado"):
             E.append(f"Slide {i}: 'fondo' solo admite 'degradado'.")
         if s.get("tipo") == "dato" and not s.get("fuente"):

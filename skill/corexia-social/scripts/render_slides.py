@@ -7,7 +7,8 @@ Tipos de slide: portada, texto, caso, comparativa, pasos, cta y visuales: dato, 
 google, iconos, notificaciones (ver SKILL.md).
 Opciones: portada con "cifra" gigante; cualquier slide con "fondo": "degradado" (slide de acento).
 Pieza (clave "pieza"): carrusel (6-8 slides) o imagen (1 sola slide, sin numeración ni «Desliza»).
-Variantes (clave "variante" del JSON o --variante): noche (fondo navy) y dia (fondo claro).
+Variantes (clave "variante" del JSON o --variante): noche (fondo navy), dia (fondo claro) y boceto
+(papel, tinta navy e ilustraciones vectoriales planas con rough.js; clave "dibujos" por slide).
 """
 import argparse, asyncio, base64, html, json, re, sys
 from pathlib import Path
@@ -19,6 +20,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
+ROUGH = ROOT / "assets" / "vendor" / "rough.js"
+DIBUJOS_JS = ROOT / "assets" / "dibujos.js"
 
 
 def font_face():
@@ -33,6 +36,7 @@ def md(t):
     t = html.escape(t or "")
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\[(.+?)\]", r'<span class="grad">\1</span>', t)
+    t = re.sub(r"==(.+?)==", r'<span class="sel">\1</span>', t)
     return t.replace("\n", "<br>")
 
 
@@ -55,6 +59,10 @@ TEMAS = {
             "label": "#0a86c4", "violet": "#6a46f0", "card": "#fff", "cardb": "rgba(23,140,248,.35)",
             "col": "#fff", "colb": "rgba(40,70,160,.14)", "sharea": ".1", "shareb": ".14",
             "shadow": "0 18px 40px rgba(20,40,100,.08)", "phone": "#0b1530"},
+    "boceto": {"bg": "#f4f6fb", "ink": "#0b1530", "text": "#2b3550", "muted": "#6b7690", "soft": "#0b1530", "dot": "#0b1530",
+               "grid": "transparent", "glow1": "transparent", "glow2": "transparent",
+               "label": "#6a46f0", "violet": "#7c5cf6", "card": "transparent", "cardb": "#0b1530",
+               "col": "transparent", "colb": "#0b1530", "sharea": "0", "shareb": "0", "shadow": "none", "phone": "#0b1530"},
 }
 
 
@@ -80,6 +88,7 @@ ICONOS = {
     "escudo": '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
     "calendario": '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     "carrito": '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4h11L21 7H6"/>',
+    "documento": '<path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 12h6M9 16h6"/>',
     "ajustes": '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
 }
 VISUALES = ("dato", "cita", "antesdespues", "google", "iconos", "notificaciones")
@@ -88,7 +97,7 @@ VISUALES = ("dato", "cita", "antesdespues", "google", "iconos", "notificaciones"
 def icono(nombre, size):
     if nombre not in ICONOS:
         sys.exit(f"Icono desconocido: {nombre}. Usa: {', '.join(ICONOS)}")
-    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="#fff" stroke-width="2" '
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round">{ICONOS[nombre]}</svg>')
 
 
@@ -151,7 +160,7 @@ p+p{margin-top:22px}
 .sk{height:16px;border-radius:8px;background:#e3e6ea;margin:6px 0}
 .igrid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .ic{border-radius:22px;padding:34px 32px;background:var(--col);border:2px solid var(--colb);box-shadow:var(--shadow)}
-.ib{width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6);margin-bottom:22px}
+.ib{color:#fff;width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6);margin-bottom:22px}
 .ic h4{font-size:34px;font-weight:700;line-height:1.2;margin-bottom:8px}.ic p{font-size:26px;line-height:1.45}
 .irow{display:flex;gap:30px;align-items:flex-start;margin-bottom:34px}.irow .ib{flex:none;margin:0}
 .irow h4{font-size:38px;font-weight:700;line-height:1.2;margin-bottom:6px}.irow p{font-size:28px;line-height:1.45}
@@ -161,9 +170,31 @@ p+p{margin-top:22px}
 .clk{font-size:92px;font-weight:500;line-height:1;letter-spacing:-2px}
 .dte{font-size:22px;color:rgba(255,255,255,.8);margin:8px 0 24px}
 .ntf{display:flex;gap:16px;text-align:left;background:rgba(255,255,255,.92);color:#16181d;border-radius:24px;padding:14px 18px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.ntf .ni{flex:none;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6)}
+.ntf .ni{color:#fff;flex:none;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17b4f8,#7c5cf6)}
 .ntf .na{display:flex;justify-content:space-between;font-size:15px;color:#6b7280;text-transform:uppercase;letter-spacing:1px}
 .ntf .nt{font-size:21px;font-weight:700;line-height:1.25;margin-top:2px}.ntf .nx{font-size:18px;color:#3f4550;line-height:1.3}
+.sel{display:inline-block;position:relative;padding:.06em .3em;margin:.12em 0;background:rgba(23,180,248,.22);border-left:4px solid var(--label);border-right:4px solid var(--label);font-weight:400;text-transform:uppercase;font-size:.52em;letter-spacing:-.02em;line-height:1.15;vertical-align:middle}
+.sel:before,.sel:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--label)}
+.sel:before{left:-11px;top:-9px}.sel:after{right:-11px;bottom:-9px}
+body.boceto .bg{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.boceto h1{letter-spacing:-4px;line-height:1}body.boceto h2{letter-spacing:-2px}
+body.boceto .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+body.boceto .cta-img .grad,body.boceto p .grad{color:var(--label)}
+body.boceto .sel{background:linear-gradient(90deg,rgba(23,180,248,.22),rgba(124,92,246,.22));border-left-color:#17b4f8;border-right-color:#7c5cf6}
+body.boceto .sel:before{background:#17b4f8}body.boceto .sel:after{background:#7c5cf6}
+body.boceto .card,body.boceto .col,body.boceto .ic,body.boceto .ba,body.boceto .share{background:transparent;border:3px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:none}
+body.boceto .ba-d{border-color:var(--label)}
+body.boceto .n,body.boceto .ib,body.boceto .av{background:transparent;border:3px solid var(--ink);color:var(--ink);border-radius:50% 45% 52% 48%/48% 52% 46% 54%}
+body.boceto .ib{border-radius:18px 22px 16px 24px}
+body.boceto .rule{background:linear-gradient(90deg,#17b4f8,#7c5cf6);height:4px}
+body.boceto .strike:after{background:var(--label)}
+.hdr{position:absolute;left:104px;top:70px;display:flex;align-items:center;gap:18px;font-size:50px;font-weight:700;letter-spacing:-1.5px;color:var(--ink)}
+.hdr .dom{color:var(--muted);font-weight:500}
+.hdr:after{content:"";width:260px;height:4px;margin-left:22px;border-radius:2px;background:linear-gradient(90deg,#17b4f8,#7c5cf6)}
+body.boceto .foot .brand{visibility:hidden}
+.dib{position:absolute;overflow:visible;pointer-events:none}
+.ilus{mix-blend-mode:multiply;height:auto}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible;pointer-events:none}
 body.acento{background:linear-gradient(140deg,#17b4f8 0%,#4f7ff7 45%,#7c5cf6 100%);--ink:#fff;--text:rgba(255,255,255,.9);--muted:rgba(255,255,255,.78);--soft:#fff;--label:#fff;--grid:rgba(255,255,255,.08);--dot:#fff}
 body.acento .glow,body.acento .glow2{display:none}
 body.acento .sq{background:#fff!important}
@@ -262,7 +293,7 @@ def slide_html(s, i):
         out = head.replace('<h2>', '<h2 style="margin-bottom:28px">', 1)
         if s.get("texto"):
             out += f'<p style="margin:-6px 0 34px">{md(s["texto"])}</p>'
-        return out + (f'<div class="phone"><div class="scr"><div class="sbar">{icono("lupa", 26).replace("#fff", "#5f6368")}'
+        return out + (f'<div class="phone"><div class="scr"><div class="sbar">{icono("lupa", 26).replace("currentColor", "#5f6368")}'
                       f'{html.escape(s["busqueda"])}</div><div class="tabs"><span class="on">Todo</span><span>Maps</span>'
                       f'<span>Imágenes</span><span>Noticias</span></div><div class="map">{pins}</div>{res}</div></div>')
     if t == "iconos":
@@ -290,7 +321,90 @@ def slide_html(s, i):
     raise ValueError(f"Tipo de slide desconocido: {t}")
 
 
-def page(inner, n, total, ff, tema, derecha=None, acento=False):
+POSICIONES = {"arriba-izq": (60, 150), "arriba-der": (None, 30), "abajo-izq": (50, None), "abajo-der": (None, None),
+              "centro-izq": (50, "c"), "centro-der": (None, "c")}
+
+
+BASE = Path(".")  # carpeta del JSON: las rutas de "imagen" son relativas a ella
+ILUSTRACIONES = Path(__file__).resolve().parent.parent / "assets" / "ilustraciones"  # <nombre>.png por dibujo
+
+
+def imagen_html(d):
+    """Ilustración en PNG/JPG (p. ej. generada con IA en el estilo de references/ilustracion.md).
+    {"imagen": ruta, "x", "y", "tam": ancho px}. Se funde con el papel con multiply: el fondo de la imagen debe ser blanco."""
+    ruta = Path(d["imagen"])
+    ruta = ruta if ruta.is_absolute() else BASE / ruta
+    if not ruta.exists():
+        ruta = Path(__file__).resolve().parent.parent / d["imagen"]
+    mime = "image/png" if ruta.suffix.lower() == ".png" else "image/jpeg"
+    b64 = base64.b64encode(ruta.read_bytes()).decode()
+    return (f'<img class="dib ilus" src="data:{mime};base64,{b64}" '
+            f'style="left:{d.get("x", 60)}px;top:{d.get("y", 170)}px;width:{d.get("tam", 960)}px">')
+
+
+def dibujos_html(lista):
+    out = ""
+    for k, d in enumerate(lista or []):
+        if d.get("imagen"):
+            out += imagen_html(d)
+            continue
+        tam = d.get("tam", 420)
+        x, y = d.get("x"), d.get("y")
+        px, py = POSICIONES.get(d.get("pos", "abajo-izq"), (50, None))
+        if x is None:
+            x = px if px is not None else 1080 - 50 - tam
+        if y is None:
+            y = (1350 - tam) // 2 if py == "c" else (py if py is not None else 1350 - 170 - tam)
+        png = ILUSTRACIONES / f"{d['nombre']}.png"
+        if png.exists() and not d.get("vector"):  # ilustración de la librería en imagen (mejor acabado)
+            rot = f"transform:rotate({d['rot']}deg);" if d.get("rot") else ""
+            b64 = base64.b64encode(png.read_bytes()).decode()
+            out += (f'<img class="dib ilus" alt="" src="data:image/png;base64,{b64}" '
+                    f'style="left:{x}px;top:{y}px;width:{tam}px;height:{tam}px;object-fit:contain;{rot}">')
+            continue
+        sw = round(5.2 * 200 / tam, 2)  # grosor visual constante (~5 px)
+        op = html.escape(json.dumps({"seed": d.get("seed", 11 + k * 7), "sw": d.get("trazo", sw), "acento": d.get("acento", True)}))
+        rot = f"transform:rotate({d['rot']}deg);" if d.get("rot") else ""
+        out += (f'<svg class="dib" data-dibujo="{html.escape(d["nombre"])}" data-op="{op}" viewBox="0 0 200 200" '
+                f'style="left:{x}px;top:{y}px;width:{tam}px;height:{tam}px;{rot}"></svg>')
+    return out
+
+
+SCRIPT_BOCETO = """<script>{rough}</script><script>{dib}</script><script>
+document.fonts.ready.then(() => {{
+  try {{
+    document.querySelectorAll('svg[data-dibujo]').forEach(el => dibujar(el, el.dataset.dibujo, JSON.parse(el.dataset.op)));
+    const ov = document.getElementById('ov'), rc = rough.svg(ov);
+    let defs = '';
+    document.querySelectorAll('h1 .grad, h2 .grad').forEach((e, i) => {{
+      const r = e.getBoundingClientRect();
+      defs += `<linearGradient id="cxg${{i}}" gradientUnits="userSpaceOnUse" x1="${{r.left - 40}}" y1="0" x2="${{r.right + 40}}" y2="0"><stop offset="0" stop-color="#17b4f8"/><stop offset="1" stop-color="#7c5cf6"/></linearGradient>`;
+      const o = {{stroke: `url(#cxg${{i}})`, strokeWidth: 5, roughness: 1.3, bowing: 2, seed: 9 + i, disableMultiStroke: true}};
+      if (r.width / r.height > 3.6) {{  // palabra muy ancha: subrayado a mano en vez de círculo
+        const y = r.bottom - r.height * 0.08;
+        ov.appendChild(rc.curve([[r.left - 6, y], [r.left + r.width * .5, y + 10], [r.right + 8, y - 2]], o));
+        ov.appendChild(rc.curve([[r.left + 14, y + 14], [r.left + r.width * .55, y + 20], [r.right - 10, y + 10]], o));
+      }} else {{
+        ov.appendChild(rc.ellipse(r.left + r.width / 2, r.top + r.height / 2 + 4, r.width + 56, r.height + 6, o));
+      }}
+    }});
+    ov.insertAdjacentHTML('afterbegin', '<defs>' + defs + '</defs>');
+  }} catch (err) {{ window.__error = String(err); }}
+  Promise.all([...document.images].map(i => i.decode().catch(() => {{}}))).then(() => {{ window.__listo = true; }});
+}});
+</script>"""
+
+
+def page(inner, n, total, ff, tema, derecha=None, acento=False, boceto=False, s=None):
+    s = s or {}
+    if boceto:
+        caja = s.get("caja")
+        estilo_c = f' style="left:{caja[0]}px;top:{caja[1]}px;right:{caja[2]}px;bottom:{caja[3]}px;justify-content:flex-start"' if caja else ""
+        script = SCRIPT_BOCETO.format(rough=ROUGH.read_text(encoding="utf-8"), dib=DIBUJOS_JS.read_text(encoding="utf-8"))
+        return (f'<html><head><meta charset="utf-8"><style>{ff}{tema}{CSS}</style></head><body class="boceto{" acento" if acento else ""}">'
+                f'<div class="bg"></div><div class="hdr">{logo("h" + str(n), "width:86px;height:86px")}<span>corexia<span class="dom">.es</span></span></div>{dibujos_html(s.get("dibujos"))}<div class="c"{estilo_c}>{inner}</div>'
+                f'<svg id="ov"></svg><div class="foot"><div class="brand">{logo(n, "width:40px;height:40px")}corexia.es</div>'
+                f'<div>{derecha or f"{n} / {total}"}</div></div>{script}</body></html>')
     corners = ('<div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>'
                '<div class="sq" style="left:43px;top:43px;background:#17b4f8"></div><div class="sq" style="right:43px;top:43px;background:#7c5cf6"></div>'
                '<div class="sq" style="left:43px;bottom:43px;background:#7c5cf6"></div><div class="sq" style="right:43px;bottom:43px;background:#17b4f8"></div>')
@@ -319,8 +433,13 @@ async def render(spec, out, prefijo, variante=None):
         b = await p.chromium.launch()
         pg = await b.new_page(viewport={"width": 1080, "height": 1350})
         for i, s in enumerate(slides, 1):
-            await pg.set_content(page(slide_html(s, i), i, len(slides), ff, tema, derecha, s.get("fondo") == "degradado"))
+            await pg.set_content(page(slide_html(s, i), i, len(slides), ff, tema, derecha, s.get("fondo") == "degradado", variante == "boceto", s))
             await pg.evaluate("document.fonts.ready")
+            if variante == "boceto":
+                await pg.wait_for_function("window.__listo === true", timeout=10000)
+                err = await pg.evaluate("window.__error || ''")
+                if err:
+                    sys.exit(f"Error al dibujar la slide {i}: {err}")
             await pg.wait_for_timeout(150)
             over = await pg.evaluate("(()=>{const c=document.querySelector('.c');return c.scrollHeight>c.clientHeight+2})()")
             f = out / f"{prefijo}-{i}.png"
@@ -361,4 +480,5 @@ if __name__ == "__main__":
     ap.add_argument("--prefijo", default="corexia")
     ap.add_argument("--variante", choices=list(TEMAS), help="anula la clave \"variante\" del JSON")
     a = ap.parse_args()
+    BASE = Path(a.spec).resolve().parent
     asyncio.run(render(json.loads(Path(a.spec).read_text(encoding="utf-8")), Path(a.salida), a.prefijo, a.variante))
