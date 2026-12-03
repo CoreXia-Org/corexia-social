@@ -17,7 +17,7 @@ ICONOS = ("reloj", "euro", "movil", "lupa", "grafica", "check", "mensaje", "ubic
           "usuario", "escudo", "calendario", "carrito", "ajustes", "documento")  # mismos que render_slides.py
 DIBUJOS = ("pensativo", "contento", "lio", "monedas", "grafica", "bombilla", "reloj", "lupa", "movil", "sobre",
            "calendario", "engranajes", "robot", "bocadillo", "check", "flecha", "chispas",
-           "expedientes", "balanza", "mazo", "documento", "portatil")  # mismos que assets/dibujos.js
+           "expedientes", "balanza", "mazo", "documento", "portatil", "abogada")  # mismos que assets/dibujos.js
 RELLENO = ["lorem", "todo:", "xxx", "[palabra]", "palabra_cta", "tu-usuario", "pendiente"]
 TEL = re.compile(r"(\+34[\s-]?)?\b[6789]\d{2}[\s.-]?\d{2,3}[\s.-]?\d{2,3}[\s.-]?\d{0,3}\b")
 

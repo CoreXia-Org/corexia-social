@@ -34,27 +34,57 @@
   }
 
   const D = {
-    // ---------- personas (torso con jersey de color, sin figura de palitos) ----------
-    pensativo(rc, g, svg, s) {
-      g(rc.path("M40 200 C 44 150 66 128 100 128 C 134 128 156 150 160 200", rel(s, C2, 7)));
-      g(rc.circle(100, 78, 70, liso(s, PAPEL)));
-      g(rc.path("M66 70 C 66 40 92 32 108 38 C 126 44 136 56 134 72 C 120 62 96 60 80 58 Z", rel(s, INK, 4)));
-      g(rc.circle(88, 84, 6, liso(s, INK))); g(rc.circle(112, 84, 6, liso(s, INK)));
-      g(rc.curve([[90, 102], [100, 98], [112, 103]], s));
-      g(rc.path("M70 200 C 72 168 82 140 98 122 L 112 128 C 100 148 92 172 92 200 Z", rel(s, C2, 5)));
-      g(rc.circle(104, 116, 20, liso(s, PAPEL)));
+    // ---------- personas ----------
+    // Reglas (references/ilustracion.md): cabeza ≈ 1/3 de la figura, cuello, hombros redondeados,
+    // ropa rayada en cian o violeta, piel = papel, pelo en tinta rayada densa, cara mínima
+    // (ojos punto, cejas, nariz de un trazo, boca) y manos como óvalos simples.
+    pensativo(rc, g, svg, s) { // abogado pensando, mano en la barbilla
+      g(rc.rectangle(90, 116, 20, 26, liso(s, PAPEL)));
+      g(rc.path("M34 200 C 36 160 60 138 100 138 C 140 138 164 160 166 200", rel(s, C2, 6)));
+      g(rc.polygon([[84, 138], [116, 138], [100, 166]], liso(s, PAPEL)));
+      g(rc.polygon([[96, 148], [104, 148], [107, 186], [100, 194], [93, 186]], rel(s, C1, 3)));
+      g(rc.ellipse(67, 88, 10, 16, liso(s, PAPEL))); g(rc.ellipse(133, 88, 10, 16, liso(s, PAPEL)));
+      g(rc.ellipse(100, 84, 66, 76, liso(s, PAPEL)));
+      g(rc.path("M66 82 C 60 50 82 40 102 42 C 124 44 140 58 134 84 C 128 70 114 62 98 64 C 84 66 72 72 66 82 Z", rel(s, INK, 3)));
+      g(rc.circle(88, 88, 7, liso(s, INK))); g(rc.circle(112, 88, 7, liso(s, INK)));
+      g(rc.line(81, 78, 94, 76, s)); g(rc.line(106, 74, 119, 79, s));
+      g(rc.curve([[100, 90], [97, 99], [102, 100]], fino(s, 0.7)));
+      g(rc.curve([[93, 110], [100, 108], [109, 111]], s));
+      g(rc.path("M46 200 C 52 174 68 148 86 128 L 110 136 C 96 154 86 176 82 200 Z", rel(s, C2, 5)));
+      g(rc.ellipse(98, 122, 26, 20, liso(s, PAPEL)));
+      g(rc.line(92, 116, 104, 114, fino(s, 0.5)));
       texto(svg, 160, 40, "?", 34, 12, C1);
       texto(svg, 178, 72, "?", 24, -10, C2);
     },
-    contento(rc, g, svg, s) {
-      g(rc.path("M48 200 C 50 154 70 136 100 136 C 130 136 150 154 152 200", rel(s, C1, 7)));
-      g(rc.circle(100, 86, 68, liso(s, PAPEL)));
-      g(rc.path("M68 78 C 66 50 90 40 106 44 C 124 48 134 62 132 78 C 118 68 96 66 82 66 Z", rel(s, INK, 4)));
-      g(rc.curve([[86, 90], [90, 86], [94, 90]], s)); g(rc.curve([[106, 90], [110, 86], [114, 90]], s));
-      g(rc.curve([[86, 104], [100, 114], [114, 104]], s));
-      g(rc.line(56, 150, 30, 96, s)); g(rc.line(144, 150, 170, 96, s));
-      g(rc.circle(28, 90, 14, liso(s, PAPEL))); g(rc.circle(172, 90, 14, liso(s, PAPEL)));
-      g(rc.line(14, 60, 6, 48, fino(s, 0.8))); g(rc.line(186, 60, 194, 48, fino(s, 0.8)));
+    contento(rc, g, svg, s) { // persona celebrando con los brazos arriba
+      g(rc.rectangle(90, 120, 20, 24, liso(s, PAPEL)));
+      g(rc.path("M44 200 C 46 164 66 142 100 142 C 134 142 154 164 156 200", rel(s, C1, 6)));
+      g(rc.polygon([[56, 160], [72, 150], [50, 96], [36, 104]], rel(s, C1, 5)));
+      g(rc.polygon([[144, 160], [128, 150], [150, 96], [164, 104]], rel(s, C1, 5)));
+      g(rc.ellipse(42, 92, 22, 24, liso(s, PAPEL))); g(rc.ellipse(158, 92, 22, 24, liso(s, PAPEL)));
+      g(rc.ellipse(100, 88, 64, 74, liso(s, PAPEL)));
+      g(rc.path("M68 84 C 64 56 84 46 102 48 C 122 50 136 62 132 86 C 120 74 104 70 90 72 C 80 74 72 78 68 84 Z", rel(s, INK, 3)));
+      g(rc.curve([[84, 92], [89, 86], [94, 92]], s)); g(rc.curve([[106, 92], [111, 86], [116, 92]], s));
+      g(rc.curve([[100, 96], [98, 102], [102, 103]], fino(s, 0.7)));
+      g(rc.path("M88 110 Q 100 124 112 110 Z", liso(s, INK)));
+      g(rc.line(26, 64, 18, 52, { ...s, stroke: C2 })); g(rc.line(174, 64, 182, 52, { ...s, stroke: C2 }));
+      g(rc.line(100, 30, 100, 18, { ...s, stroke: C1 }));
+    },
+    abogada(rc, g, svg, s) { // abogada con un documento en la mano
+      g(rc.path("M60 134 C 50 96 56 44 100 40 C 144 44 150 96 140 134 Z", rel(s, INK, 3)));
+      g(rc.rectangle(90, 116, 20, 26, liso(s, PAPEL)));
+      g(rc.path("M36 200 C 38 162 62 140 100 140 C 138 140 162 162 164 200", rel(s, C2, 6)));
+      g(rc.polygon([[86, 140], [114, 140], [100, 170]], liso(s, PAPEL)));
+      g(rc.line(86, 140, 100, 186, fino(s, 0.8))); g(rc.line(114, 140, 100, 186, fino(s, 0.8)));
+      g(rc.ellipse(100, 86, 62, 74, liso(s, PAPEL)));
+      g(rc.path("M70 84 C 70 60 86 50 104 52 C 120 54 132 64 130 84 C 118 70 96 66 70 84 Z", rel(s, INK, 3)));
+      g(rc.circle(89, 90, 7, liso(s, INK))); g(rc.circle(111, 90, 7, liso(s, INK)));
+      g(rc.line(82, 80, 94, 79, s)); g(rc.line(106, 79, 118, 80, s));
+      g(rc.curve([[100, 92], [98, 100], [102, 101]], fino(s, 0.7)));
+      g(rc.curve([[92, 110], [100, 116], [108, 110]], s));
+      g(rc.polygon([[112, 150], [166, 142], [172, 192], [118, 200]], liso(s, PAPEL)));
+      for (let k = 0; k < 3; k++) g(rc.line(124, 160 + k * 11, 160, 155 + k * 11, fino(s, 0.5)));
+      g(rc.ellipse(118, 172, 22, 26, liso(s, PAPEL)));
     },
     // ---------- objetos de oficina y negocio ----------
     lio(rc, g, svg, s, o) { // nube de dudas: papeles sueltos girando con interrogaciones
