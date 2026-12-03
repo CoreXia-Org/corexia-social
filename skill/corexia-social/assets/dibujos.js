@@ -38,23 +38,41 @@
     // Reglas (references/ilustracion.md): cabeza ≈ 1/3 de la figura, cuello, hombros redondeados,
     // ropa rayada en cian o violeta, piel = papel, pelo en tinta rayada densa, cara mínima
     // (ojos punto, cejas, nariz de un trazo, boca) y manos como óvalos simples.
-    pensativo(rc, g, svg, s) { // abogado pensando, mano en la barbilla
-      g(rc.rectangle(90, 116, 20, 26, liso(s, PAPEL)));
-      g(rc.path("M34 200 C 36 160 60 138 100 138 C 140 138 164 160 166 200", rel(s, C2, 6)));
-      g(rc.polygon([[84, 138], [116, 138], [100, 166]], liso(s, PAPEL)));
-      g(rc.polygon([[96, 148], [104, 148], [107, 186], [100, 194], [93, 186]], rel(s, C1, 3)));
-      g(rc.ellipse(67, 88, 10, 16, liso(s, PAPEL))); g(rc.ellipse(133, 88, 10, 16, liso(s, PAPEL)));
-      g(rc.ellipse(100, 84, 66, 76, liso(s, PAPEL)));
-      g(rc.path("M66 82 C 60 50 82 40 102 42 C 124 44 140 58 134 84 C 128 70 114 62 98 64 C 84 66 72 72 66 82 Z", rel(s, INK, 3)));
-      g(rc.circle(88, 88, 7, liso(s, INK))); g(rc.circle(112, 88, 7, liso(s, INK)));
-      g(rc.line(81, 78, 94, 76, s)); g(rc.line(106, 74, 119, 79, s));
-      g(rc.curve([[100, 90], [97, 99], [102, 100]], fino(s, 0.7)));
-      g(rc.curve([[93, 110], [100, 108], [109, 111]], s));
-      g(rc.path("M46 200 C 52 174 68 148 86 128 L 110 136 C 96 154 86 176 82 200 Z", rel(s, C2, 5)));
-      g(rc.ellipse(98, 122, 26, 20, liso(s, PAPEL)));
-      g(rc.line(92, 116, 104, 114, fino(s, 0.5)));
-      texto(svg, 160, 40, "?", 34, 12, C1);
-      texto(svg, 178, 72, "?", 24, -10, C2);
+    pensativo(rc, g, svg, s) { // abogado pensando: puño bajo la barbilla, mirada arriba, burbujas de pensamiento
+      const grupo = (rot, cx, cy) => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        el.setAttribute("transform", `translate(0 7) rotate(${rot} ${cx} ${cy})`);
+        svg.appendChild(el);
+        return (n) => el.appendChild(n);
+      };
+      // cuerpo: americana con solapas, camisa y corbata
+      g(rc.rectangle(88, 118, 22, 24, liso(s, PAPEL)));
+      g(rc.path("M30 200 C 32 162 58 140 99 140 C 140 140 166 162 168 200 Z", rel(s, C2, 6)));
+      g(rc.polygon([[84, 140], [114, 140], [99, 176]], liso(s, PAPEL)));
+      g(rc.polygon([[95, 150], [103, 150], [106, 186], [99, 196], [92, 186]], rel(s, C1, 3)));
+      g(rc.line(84, 140, 99, 194, fino(s, 0.8))); g(rc.line(114, 140, 99, 194, fino(s, 0.8)));
+      // cabeza ladeada
+      const h = grupo(-7, 100, 110);
+      h(rc.ellipse(66, 84, 10, 16, liso(s, PAPEL))); h(rc.ellipse(134, 84, 10, 16, liso(s, PAPEL)));
+      h(rc.ellipse(100, 80, 66, 78, liso(s, PAPEL)));
+      h(rc.path("M66 80 C 60 46 84 36 104 38 C 126 40 142 56 134 82 C 130 66 118 58 100 58 C 90 58 80 64 74 70 C 72 74 68 76 66 80 Z", rel(s, INK, 3)));
+      h(rc.circle(88, 82, 11, liso(s, PAPEL))); h(rc.circle(112, 82, 11, liso(s, PAPEL)));
+      h(rc.circle(90, 79, 6, liso(s, INK))); h(rc.circle(114, 79, 6, liso(s, INK)));
+      h(rc.curve([[80, 70], [87, 66], [95, 69]], s)); h(rc.curve([[105, 64], [113, 60], [121, 64]], s));
+      h(rc.curve([[101, 86], [98, 95], [103, 96]], fino(s, 0.7)));
+      h(rc.curve([[100, 104], [108, 103], [116, 100]], s));
+      // antebrazo desde abajo a la izquierda hasta la mandíbula; papel debajo para separarlo de la americana
+      const brazo = [[30, 200], [64, 200], [80, 138], [58, 132]];
+      g(rc.polygon(brazo, liso(s, PAPEL)));
+      g(rc.polygon(brazo, { ...rel(s, C2, 5), hachureAngle: 50 }));
+      g(rc.polygon([[58, 132], [80, 138], [83, 128], [61, 122]], liso(s, PAPEL)));
+      // puño apoyado en el lado de la mandíbula (sin dedos sobre la cara)
+      g(rc.path("M58 122 C 54 108 62 100 72 101 C 82 102 86 110 84 120 C 82 128 74 131 66 130 C 62 129 59 126 58 122 Z", liso(s, PAPEL)));
+      g(rc.line(62, 111, 78, 109, fino(s, 0.5))); g(rc.line(62, 119, 78, 118, fino(s, 0.5)));
+      // burbujas de pensamiento
+      g(rc.circle(146, 44, 8, { ...s, stroke: C2 })); g(rc.circle(158, 30, 12, { ...s, stroke: C2 }));
+      g(rc.circle(178, 16, 26, rel(s, C1, 4)));
+      texto(svg, 178, 17, "?", 22, 0, INK);
     },
     contento(rc, g, svg, s) { // persona celebrando con los brazos arriba
       g(rc.rectangle(90, 120, 20, 24, liso(s, PAPEL)));
