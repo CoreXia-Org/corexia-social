@@ -16,7 +16,8 @@ VISUALES = ("dato", "cita", "antesdespues", "google", "iconos", "notificaciones"
 ICONOS = ("reloj", "euro", "movil", "lupa", "grafica", "check", "mensaje", "ubicacion", "estrella", "rayo",
           "usuario", "escudo", "calendario", "carrito", "ajustes")  # mismos que render_slides.py
 DIBUJOS = ("pensativo", "contento", "lio", "monedas", "grafica", "bombilla", "reloj", "lupa", "movil", "sobre",
-           "calendario", "engranajes", "robot", "bocadillo", "check", "flecha", "chispas")  # mismos que assets/dibujos.js
+           "calendario", "engranajes", "robot", "bocadillo", "check", "flecha", "chispas",
+           "expedientes", "balanza", "mazo", "documento", "portatil")  # mismos que assets/dibujos.js
 RELLENO = ["lorem", "todo:", "xxx", "[palabra]", "palabra_cta", "tu-usuario", "pendiente"]
 TEL = re.compile(r"(\+34[\s-]?)?\b[6789]\d{2}[\s.-]?\d{2,3}[\s.-]?\d{2,3}[\s.-]?\d{0,3}\b")
 
@@ -71,13 +72,13 @@ def main(path):
             E.append("La primera slide debe ser tipo 'portada'.")
         if slides and tipos[-1] != "cta":
             E.append("La última slide debe ser tipo 'cta'.")
-        nv = sum(t in VISUALES for t in tipos)
+        nv = sum(s.get("tipo") in VISUALES or bool(s.get("dibujos")) for s in slides)
         if nv < 2:
             E.append(f"El carrusel tiene {nv} slides visuales; mínimo 2 de: {', '.join(VISUALES)}.")
         nacc = sum(s.get("fondo") == "degradado" for s in slides)
         if nacc > 2:
             A.append(f"{nacc} slides con fondo degradado; úsalo en 1-2 como mucho para que destaque.")
-        racha = max((len(m) for m in re.findall(r"t+", "".join("t" if t == "texto" else "x" for t in tipos))), default=0)
+        racha = max((len(m) for m in re.findall(r"t+", "".join("t" if s.get("tipo") == "texto" and not s.get("dibujos") else "x" for s in slides))), default=0)
         if racha > 2:
             A.append(f"Hay {racha} slides 'texto' seguidas; intercala una visual.")
     for i, s in enumerate(slides, 1):
