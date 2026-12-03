@@ -85,7 +85,7 @@ Regla: tras 2 carruseles seguidos en el historial, la siguiente es `imagen`; nun
 Tres variantes con la misma marca, en este orden: `noche` → `dia` → `boceto` → `noche`…
 - `noche`: fondo navy #060c1a, texto blanco.
 - `dia`: fondo claro #f3f6fc, texto navy #0b1530, tarjetas blancas con sombra suave.
-- `boceto`: estilo ilustrado de cuaderno con los colores de Corexia. Papel #f4f6fb con textura, tinta navy #0b1530, ilustraciones a mano (rough.js) con rellenos rayados en cian y violeta, cabecera con el logo grande («corexia.es» + línea en degradado), recuadro de selección `==…==` y círculo o subrayado a mano en degradado para `[…]`. Pensada para publicaciones que van de la mano de la ilustración: escenas con varios objetos del sector (no una sola figura), titular corto que nombra el problema del cliente y poco texto.
+- `boceto`: estilo ilustrado de cuaderno con los colores de Corexia. Papel #f4f6fb con textura, tinta navy #0b1530, ilustraciones vectoriales planas (contorno navy limpio, rellenos lisos en violeta, azul y cian, personajes sobrios; ver `references/ilustracion.md`), cabecera con el logo grande («corexia.es» + línea en degradado), recuadro de selección `==…==` y círculo o subrayado a mano en degradado para `[…]`. Pensada para publicaciones que van de la mano de la ilustración: escenas con varios objetos del sector (no una sola figura), titular corto que nombra el problema del cliente y poco texto.
 
 Regla: usa la siguiente a la de la última línea de `historial.md` que tenga `variante:`. Si ninguna la tiene, empieza por `dia`. Se puede forzar con `--variante noche|dia|boceto`.
 
