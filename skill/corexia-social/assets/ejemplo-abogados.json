@@ -5,9 +5,9 @@
  "slides": [
   {
    "tipo": "portada",
-   "titulo": "Abogados:\n==menos papeleo,==\nmás [casos]",
-   "pie": "5 tareas para automatizar.",
-   "tamano": 100,
+   "titulo": "Captar clientes\n==sin perder horas==\nen el [despacho]",
+   "pie": "4 atascos y cómo resolverlos.",
+   "tamano": 96,
    "caja": [
     110,
     690,
@@ -42,11 +42,52 @@
    ]
   },
   {
+   "tipo": "iconos",
+   "etiqueta": "Lo que vemos en muchos despachos",
+   "titulo": "Los 4 atascos\nde siempre",
+   "caja": [
+    110,
+    210,
+    110,
+    170
+   ],
+   "items": [
+    {
+     "icono": "mensaje",
+     "titulo": "Consultas que no encajan",
+     "texto": "Llamadas y citas con asuntos que no lleváis."
+    },
+    {
+     "icono": "documento",
+     "titulo": "Papeleo a mano",
+     "texto": "Pedir y perseguir documentos por correo."
+    },
+    {
+     "icono": "usuario",
+     "titulo": "Las mismas dudas",
+     "texto": "«¿Qué pedimos en este caso?» cada semana."
+    },
+    {
+     "icono": "reloj",
+     "titulo": "Clientes sin noticias",
+     "texto": "Nadie sabe si ya se les contestó."
+    }
+   ],
+   "dibujos": [
+    {
+     "nombre": "lio",
+     "x": 740,
+     "y": 180,
+     "tam": 250
+    }
+   ]
+  },
+  {
    "tipo": "texto",
-   "etiqueta": "1 · Nuevos clientes",
-   "titulo": "Alta de cliente\nsin papeles",
+   "etiqueta": "Solución 1 · La web",
+   "titulo": "Un formulario\nque filtra por ti",
    "cuerpo": [
-    "El cliente rellena un formulario y se crea su expediente con la hoja de encargo lista para **firmar online**."
+    "Pregunta qué asunto es, la urgencia y qué documentos tiene. **Si encaja, reserva cita**; si no, recibe una respuesta amable."
    ],
    "caja": [
     110,
@@ -56,31 +97,31 @@
    ],
    "dibujos": [
     {
-     "nombre": "movil",
-     "x": 90,
-     "y": 250,
-     "tam": 330
+     "nombre": "portatil",
+     "x": 70,
+     "y": 240,
+     "tam": 340
     },
     {
      "nombre": "flecha",
-     "x": 380,
+     "x": 400,
      "y": 300,
-     "tam": 230
+     "tam": 220
     },
     {
-     "nombre": "documento",
-     "x": 640,
-     "y": 220,
-     "tam": 360
+     "nombre": "check",
+     "x": 690,
+     "y": 250,
+     "tam": 300
     }
    ]
   },
   {
    "tipo": "texto",
-   "etiqueta": "2 · Plazos y vencimientos",
-   "titulo": "Plazos que\nno se escapan",
+   "etiqueta": "Solución 2 · La documentación",
+   "titulo": "Llega a la cita\ncon todo preparado",
    "cuerpo": [
-    "Cada vencimiento entra en la agenda del despacho y avisa **días antes** a quien lleva el asunto."
+    "Con la cita confirmada recibe la lista de documentos **de su caso** y los sube a un enlace seguro. Si falta alguno, se le avisa solo."
    ],
    "caja": [
     110,
@@ -91,64 +132,30 @@
    "dibujos": [
     {
      "nombre": "calendario",
-     "x": 80,
-     "y": 230,
-     "tam": 400
+     "x": 70,
+     "y": 240,
+     "tam": 340
     },
     {
-     "nombre": "reloj",
-     "x": 520,
-     "y": 210,
-     "tam": 230
+     "nombre": "flecha",
+     "x": 400,
+     "y": 300,
+     "tam": 220
     },
-    {
-     "nombre": "sobre",
-     "x": 700,
-     "y": 430,
-     "tam": 260
-    }
-   ]
-  },
-  {
-   "tipo": "texto",
-   "etiqueta": "3 · Documentos repetitivos",
-   "titulo": "Escritos que se\nrellenan solos",
-   "cuerpo": [
-    "Plantillas que toman los datos del expediente: partes, fechas, importes. **Tú revisas y firmas.**"
-   ],
-   "caja": [
-    110,
-    720,
-    110,
-    170
-   ],
-   "dibujos": [
     {
      "nombre": "expedientes",
-     "x": 70,
-     "y": 300,
-     "tam": 320
-    },
-    {
-     "nombre": "engranajes",
-     "x": 400,
-     "y": 250,
-     "tam": 240
-    },
-    {
-     "nombre": "documento",
-     "x": 680,
-     "y": 220,
+     "x": 660,
+     "y": 270,
      "tam": 330
     }
    ]
   },
   {
    "tipo": "texto",
-   "etiqueta": "4 · Seguimiento",
-   "titulo": "«¿Cómo va lo mío?»\nya no hace falta",
+   "etiqueta": "Solución 3 · El equipo",
+   "titulo": "Vuestros protocolos,\na una pregunta",
    "cuerpo": [
-    "El cliente recibe un aviso cuando su asunto avanza. Menos llamadas y **más confianza**."
+    "Un asistente de IA que responde con **vuestra documentación interna**: qué pedir, qué modelo usar, qué plazo aplica. La decisión, siempre del abogado."
    ],
    "caja": [
     110,
@@ -159,30 +166,30 @@
    "dibujos": [
     {
      "nombre": "bocadillo",
-     "x": 90,
-     "y": 200,
-     "tam": 330
+     "x": 70,
+     "y": 210,
+     "tam": 300
     },
     {
-     "nombre": "movil",
-     "x": 440,
-     "y": 250,
-     "tam": 330
+     "nombre": "robot",
+     "x": 400,
+     "y": 230,
+     "tam": 300
     },
     {
-     "nombre": "contento",
-     "x": 760,
-     "y": 360,
-     "tam": 250
+     "nombre": "documento",
+     "x": 730,
+     "y": 230,
+     "tam": 290
     }
    ]
   },
   {
    "tipo": "texto",
-   "etiqueta": "5 · Cobros",
-   "titulo": "Facturas y provisiones\nque salen a su hora",
+   "etiqueta": "Solución 4 · Los procesos",
+   "titulo": "Lo repetitivo\nva solo",
    "cuerpo": [
-    "Al cerrar cada fase se emite la factura o la provisión de fondos, y se recuerda sola si no se paga."
+    "Alta del expediente, hoja de encargo para **firmar online**, avisos de plazos y al cliente cuando su asunto avanza."
    ],
    "caja": [
     110,
@@ -192,29 +199,61 @@
    ],
    "dibujos": [
     {
-     "nombre": "documento",
-     "x": 90,
+     "nombre": "engranajes",
+     "x": 80,
      "y": 230,
      "tam": 330
     },
     {
-     "nombre": "monedas",
+     "nombre": "documento",
      "x": 430,
      "y": 230,
-     "tam": 330
+     "tam": 300
     },
     {
-     "nombre": "check",
+     "nombre": "sobre",
+     "x": 740,
+     "y": 300,
+     "tam": 260
+    }
+   ]
+  },
+  {
+   "tipo": "antesdespues",
+   "titulo": "Cómo cambia\nel día a día",
+   "caja": [
+    110,
+    200,
+    110,
+    170
+   ],
+   "antes": {
+    "items": [
+     "Consultas que no encajan",
+     "Papeles por correo",
+     "Las mismas dudas cada semana"
+    ]
+   },
+   "despues": {
+    "items": [
+     "Solo citas que encajan",
+     "Documentación completa antes de la cita",
+     "Respuestas con vuestros criterios"
+    ]
+   },
+   "dibujos": [
+    {
+     "nombre": "contento",
      "x": 790,
-     "y": 360,
-     "tam": 200
+     "y": 160,
+     "tam": 210
     }
    ]
   },
   {
    "tipo": "cta",
    "titulo": "Comenta\n[DESPACHO]",
-   "texto": "y te decimos qué automatizar primero en el tuyo.",
+   "texto": "y te enviamos el esquema de este flujo para un despacho pequeño.",
    "secundario": "¿Prefieres hablarlo? La primera consulta es **gratis y sin compromiso**.",
    "caja": [
     110,
@@ -238,8 +277,8 @@
    ]
   }
  ],
- "caption": "Abogados: menos papeleo, más casos.\n\nEn un despacho se repiten cada semana las mismas tareas: dar de alta clientes, vigilar plazos, preparar escritos casi iguales, contestar «¿cómo va lo mío?» y perseguir cobros. Todas se pueden automatizar para que el equipo dedique su tiempo a lo que de verdad aporta: el caso.\n\nComenta DESPACHO y te decimos qué automatizar primero en el tuyo.\n\n#Abogados #DespachoDeAbogados #Automatización #LegalTech #Alicante #Valencia",
- "gbp": "Cinco tareas que un despacho de abogados puede automatizar: alta de clientes con hoja de encargo para firmar online, control de plazos con avisos, escritos que se rellenan con los datos del expediente, avisos al cliente cuando su asunto avanza y facturas o provisiones de fondos que salen solas. Primera consulta gratis en corexia.es",
- "linkedin_titulo": "5 tareas que un despacho puede automatizar",
- "linkedin_texto": "En los despachos con los que hablamos, el tiempo no se va en el derecho, se va en lo de alrededor: altas, plazos, escritos casi idénticos, llamadas de seguimiento y cobros. Automatizar no sustituye el criterio del abogado; le quita las tareas repetitivas para que pueda ejercerlo. ¿Cuál de estas cinco te quita más horas a la semana?"
+ "caption": "Captar clientes sin perder horas en el despacho.\n\nEn muchos despachos pequeños el tiempo se va antes de empezar a trabajar el caso: consultas que no encajan, documentos que hay que perseguir por correo, las mismas dudas internas cada semana y clientes que no saben si se les ha contestado.\n\nSe puede ordenar con un flujo sencillo:\n1. Un formulario en la web que filtra qué asunto es y si encaja.\n2. Cita confirmada y lista de documentos según el caso, con subida a un enlace seguro.\n3. Un asistente de IA que responde al equipo con vuestra documentación interna. La decisión, siempre del abogado.\n4. Procesos automáticos: alta del expediente, hoja de encargo para firmar online y avisos.\n\nComenta DESPACHO y te enviamos el esquema de este flujo para un despacho pequeño.\n\n#Abogados #DespachoDeAbogados #Automatización #LegalTech #Alicante #Valencia",
+ "gbp": "¿Tu despacho dedica demasiadas horas a consultas que no encajan, a pedir documentos y a resolver las mismas dudas? Un flujo sencillo lo ordena: formulario web que filtra cada asunto, cita con la lista de documentos según el caso, un asistente de IA que responde al equipo con la documentación interna del despacho y procesos automáticos para el alta, la hoja de encargo y los avisos. Primera consulta gratis en corexia.es",
+ "linkedin_titulo": "Captar clientes sin perder horas en el despacho",
+ "linkedin_texto": "En un despacho pequeño, buena parte del tiempo se va antes de trabajar el caso: filtrar consultas, perseguir documentos, resolver las mismas dudas internas y mantener informado al cliente. Proponemos un flujo en cuatro piezas: un formulario web que filtra, una cita que llega con la documentación completa, un asistente de IA que responde con los protocolos del propio despacho (la decisión sigue siendo del abogado) y procesos automáticos para el alta, la hoja de encargo y los avisos. ¿Cuál de los cuatro atascos os cuesta más horas?"
 }

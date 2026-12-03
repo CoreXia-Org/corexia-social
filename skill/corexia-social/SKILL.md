@@ -66,7 +66,7 @@ Visuales (menos texto, más impacto; úsalas para romper la monotonía):
 - `antesdespues`: 1-3 puntos por lado.
 - `google`: maqueta de móvil con una búsqueda local; máximo 3 resultados. Solo el `destacado` lleva nombre (un cliente real de `marca.md`); los demás van vacíos `{}` y salen como barras grises. Nunca nombres de competidores.
 - `notificaciones`: pantalla de bloqueo de un móvil con 1-3 avisos (una línea de texto cada uno). Ideal para enseñar una automatización funcionando. Situaciones genéricas, sin nombres de clientes inventados.
-- `iconos`: 2-4 elementos (con 4 sale en rejilla 2×2). Iconos: reloj, euro, movil, lupa, grafica, check, mensaje, ubicacion, estrella, rayo, usuario, escudo, calendario, carrito, ajustes.
+- `iconos`: 2-4 elementos (con 4 sale en rejilla 2×2). Iconos: reloj, euro, movil, lupa, grafica, check, mensaje, ubicacion, estrella, rayo, usuario, escudo, calendario, carrito, ajustes, documento.
 
 Recursos para que cada carrusel se vea distinto:
 - Portada con `cifra`: número gigante en degradado encima del titular (cuando el tema es «N cosas»). No repitas el mismo estilo de portada dos publicaciones seguidas (tachado, titular, cifra).
