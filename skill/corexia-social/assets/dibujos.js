@@ -66,10 +66,8 @@
       g(rc.polygon(brazo, liso(s, PAPEL)));
       g(rc.polygon(brazo, { ...rel(s, C2, 5), hachureAngle: 50 }));
       g(rc.polygon([[80, 146], [110, 150], [112, 141], [81, 137]], liso(s, PAPEL)));
-      // puño de frente bajo la barbilla: cuatro dedos doblados y el pulgar por encima
-      g(rc.path("M80 128 C 80 121 86 119 94 120 L 108 120 C 114 120 117 124 116 130 Q 118 137 113 140 Q 114 146 107 146 Q 103 149 99 146 Q 95 149 91 146 Q 86 148 84 143 C 80 139 80 134 80 128 Z", liso(s, PAPEL)));
-      g(rc.line(91, 133, 91, 145, fino(s, 0.5))); g(rc.line(99, 133, 99, 146, fino(s, 0.5))); g(rc.line(107, 133, 107, 145, fino(s, 0.5)));
-      g(rc.curve([[82, 130], [92, 125], [106, 127], [112, 131]], fino(s, 0.7)));
+      // mano: un círculo simple bajo la barbilla, sin dedos
+      g(rc.circle(98, 132, 30, liso(s, PAPEL)));
       // burbujas de pensamiento
       g(rc.circle(146, 44, 8, { ...s, stroke: C2 })); g(rc.circle(158, 30, 12, { ...s, stroke: C2 }));
       g(rc.circle(178, 16, 26, rel(s, C1, 4)));
