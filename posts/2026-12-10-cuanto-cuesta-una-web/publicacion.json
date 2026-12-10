@@ -1,0 +1,221 @@
+{
+ "palabra_cta": "PRESUPUESTO",
+ "variante": "boceto",
+ "pieza": "carrusel",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "¿Cuánto cuesta\n[una web]\nde verdad?",
+   "pie": "De qué depende el precio, sin letra pequeña.",
+   "tamano": 96,
+   "caja": [
+    110,
+    690,
+    80,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "lio",
+     "x": 90,
+     "y": 200,
+     "tam": 300
+    },
+    {
+     "nombre": "pensativo",
+     "x": 380,
+     "y": 210,
+     "tam": 430
+    },
+    {
+     "nombre": "monedas",
+     "x": 800,
+     "y": 250,
+     "tam": 230
+    },
+    {
+     "nombre": "portatil",
+     "x": 790,
+     "y": 470,
+     "tam": 220
+    }
+   ]
+  },
+  {
+   "tipo": "iconos",
+   "etiqueta": "De qué depende el precio",
+   "titulo": "Lo que mueve\nla cifra",
+   "caja": [
+    110,
+    210,
+    110,
+    170
+   ],
+   "items": [
+    {
+     "icono": "documento",
+     "titulo": "Páginas e idiomas",
+     "texto": "No cuesta lo mismo una web de 5 páginas que una de 30 en dos idiomas."
+    },
+    {
+     "icono": "ajustes",
+     "titulo": "Integraciones",
+     "texto": "Conectarla con tu programa de gestión o con tu CRM (donde guardas tus clientes)."
+    },
+    {
+     "icono": "carrito",
+     "titulo": "Tienda o reservas",
+     "texto": "Vender o dar citas desde la web añade pagos, avisos y pruebas."
+    },
+    {
+     "icono": "lupa",
+     "titulo": "Textos y SEO",
+     "texto": "Quién hace los textos y si se trabaja el SEO (que Google te encuentre)."
+    }
+   ],
+   "dibujos": [
+    {
+     "nombre": "lupa",
+     "x": 760,
+     "y": 175,
+     "tam": 230
+    }
+   ]
+  },
+  {
+   "tipo": "dato",
+   "etiqueta": "Una referencia de mercado",
+   "cifra": "1.500-2.000 €",
+   "titulo": "de media por una web\ncorporativa en WordPress",
+   "texto": "En España. Es una referencia de mercado, no un precio: lo que fija la cifra es el alcance.",
+   "fuente": "Fuente: GoDaddy, «¿Cuánto cuesta crear una página web en 2025?» (nov. 2025)",
+   "fondo": "degradado",
+   "tamano": 125
+  },
+  {
+   "tipo": "comparativa",
+   "etiqueta": "Plantilla o a medida",
+   "titulo": "No resuelven\nel mismo problema",
+   "caja": [
+    110,
+    210,
+    110,
+    170
+   ],
+   "izq": {
+    "titulo": "Con plantilla",
+    "texto": "Parte de un diseño ya hecho. Es rápida y económica para presentar la empresa."
+   },
+   "der": {
+    "titulo": "A medida",
+    "texto": "Se construye para cómo vendes: integraciones, procesos propios, sedes o idiomas."
+   },
+   "comun": {
+    "intro": "Por eso dos presupuestos",
+    "texto": "pueden ser muy distintos y ser los dos honestos."
+   }
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Lo que no se ve",
+   "titulo": "Lo que no siempre\nentra en el precio",
+   "cuerpo": [
+    "El diseño y la puesta en marcha suelen estar. Lo que llega después, no siempre: **mantenimiento, seguridad, copias de seguridad, posicionamiento y mejoras**."
+   ],
+   "destacado": "Pregúntalo antes de firmar.",
+   "caja": [
+    110,
+    590,
+    110,
+    190
+   ],
+   "dibujos": [
+    {
+     "nombre": "portatil",
+     "x": 70,
+     "y": 200,
+     "tam": 330
+    },
+    {
+     "nombre": "flecha",
+     "x": 410,
+     "y": 230,
+     "tam": 260
+    },
+    {
+     "nombre": "engranajes",
+     "x": 690,
+     "y": 200,
+     "tam": 320
+    }
+   ]
+  },
+  {
+   "tipo": "pasos",
+   "etiqueta": "Antes de firmar",
+   "titulo": "Cómo comparar\ndos presupuestos",
+   "caja": [
+    110,
+    210,
+    110,
+    170
+   ],
+   "pasos": [
+    {
+     "titulo": "Alcance por escrito",
+     "texto": "Páginas, funciones y si los textos están incluidos."
+    },
+    {
+     "titulo": "Plazos con fecha",
+     "texto": "Cuándo ves avances y cuándo se publica."
+    },
+    {
+     "titulo": "Propiedad a tu nombre",
+     "texto": "Dominio, web y accesos son tuyos si cambias de proveedor."
+    },
+    {
+     "titulo": "El después",
+     "texto": "Qué cuesta el mantenimiento al año y qué cubre."
+    }
+   ],
+   "dibujos": [
+    {
+     "nombre": "documento",
+     "x": 790,
+     "y": 170,
+     "tam": 220
+    }
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Comenta\n[PRESUPUESTO]",
+   "texto": "y te enviamos las preguntas que conviene hacer antes de contratar una web.",
+   "secundario": "En Corexia el alcance, el precio y el plazo van **cerrados por escrito** antes de empezar.",
+   "caja": [
+    110,
+    200,
+    380,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "check",
+     "x": 730,
+     "y": 220,
+     "tam": 280
+    },
+    {
+     "nombre": "contento",
+     "x": 700,
+     "y": 580,
+     "tam": 320
+    }
+   ]
+  }
+ ],
+ "caption": "¿Cuánto cuesta una web para una empresa? Depende. Y aquí te explicamos de qué, sin letra pequeña.\n\nLo que mueve la cifra:\n- Páginas e idiomas.\n- Integraciones con tu programa de gestión o tu CRM (la herramienta donde guardas tus clientes).\n- Tienda online o reservas.\n- Quién escribe los textos y si se trabaja el SEO (que Google te encuentre cuando te buscan).\n\nComo referencia, una web corporativa en WordPress cuesta de media entre 1.500 y 2.000 € en España (fuente: GoDaddy). Una web con plantilla y una a medida no resuelven el mismo problema, por eso dos presupuestos pueden ser muy distintos y ser los dos honestos.\n\nLo que no siempre aparece: mantenimiento, seguridad, copias de seguridad, posicionamiento y mejoras.\n\nAntes de firmar, pide por escrito el alcance, los plazos con fecha, que el dominio y la web queden a tu nombre y cuánto cuesta el mantenimiento al año.\n\nComenta PRESUPUESTO y te enviamos las preguntas que conviene hacer antes de contratar una web.\n\n#diseñoweb #paginaweb #pymes #empresas #presupuesto #valencia #alicante",
+ "gbp": "¿Cuánto cuesta una web para una empresa? Depende del alcance: número de páginas e idiomas, integraciones con el programa de gestión o el CRM, tienda online o reservas, y quién se encarga de los textos y del posicionamiento en Google.\n\nComo referencia de mercado, una web corporativa en WordPress cuesta de media entre 1.500 y 2.000 € en España (fuente: GoDaddy). Una web con plantilla y una web a medida no resuelven el mismo problema, por eso los presupuestos varían tanto.\n\nRevisa también lo que no siempre se incluye: mantenimiento, seguridad, copias de seguridad y mejoras. Antes de contratar, pide por escrito el alcance, los plazos y que el dominio, la web y los accesos queden a tu nombre. Primera consulta gratis en corexia.es",
+ "linkedin_titulo": "Cuánto cuesta una web: de qué depende el precio",
+ "linkedin_texto": "«¿Cuánto cuesta una web?» es una de las preguntas más habituales cuando una empresa se plantea renovar la suya, y la respuesta honesta es otra pregunta: ¿qué tiene que hacer?\n\nUna web corporativa en WordPress cuesta de media entre 1.500 y 2.000 € en España (fuente: GoDaddy). Es una referencia útil, pero lo que fija el precio es el alcance: número de páginas e idiomas, integraciones con el programa de gestión o el CRM (la herramienta donde se guardan los clientes), tienda o reservas, y quién se encarga de los textos y del posicionamiento.\n\nPor eso dos presupuestos pueden diferir mucho y ser los dos honestos. Una plantilla bien elegida resuelve la presencia; una web a medida resuelve un proceso de venta. El problema aparece cuando se comparan como si fueran lo mismo.\n\nNuestro criterio para comparar propuestas:\n1. Alcance por escrito, partida a partida.\n2. Plazos con fechas, no «unas semanas».\n3. Dominio, web y accesos a nombre de la empresa.\n4. Coste anual de mantenimiento y qué cubre: actualizaciones, seguridad y copias.\n\nCreemos que la transparencia en el precio es la primera señal de confianza. Por eso en Corexia el alcance, el precio y el plazo se cierran por escrito antes de empezar.\n\n¿Qué duda tenéis cuando os llega un presupuesto de web? Contestamos en los comentarios."
+}
