@@ -1,0 +1,106 @@
+{
+ "palabra_cta": "DECIDIR",
+ "variante": "noche",
+ "pieza": "carrusel",
+ "slides": [
+  {
+   "tipo": "portada",
+   "tachado": [
+    "Elige la web",
+    "más barata."
+   ],
+   "titulo": "Elige la que\nte sirva\n[en un año].",
+   "pie": "Plantilla o a medida: cuándo compensa cada una"
+  },
+  {
+   "tipo": "comparativa",
+   "etiqueta": "Plantilla o a medida",
+   "titulo": "Cuándo compensa\ncada una",
+   "izq": {
+    "titulo": "Con plantilla",
+    "texto": "Empiezas o necesitas estar online pronto. Pocas páginas y una web que informa y recoge contactos."
+   },
+   "der": {
+    "titulo": "A medida",
+    "texto": "Cuando la web forma parte de cómo vendes, no solo de cómo te presentas."
+   },
+   "comun": {
+    "intro": "Las dos pueden verse bien.",
+    "texto": "La diferencia está en lo que hacen por tu negocio."
+   }
+  },
+  {
+   "tipo": "iconos",
+   "etiqueta": "Señales",
+   "titulo": "4 señales de que\nte compensa a medida",
+   "items": [
+    {
+     "icono": "ajustes",
+     "titulo": "Integraciones",
+     "texto": "Tu web tiene que hablar con tu programa de gestión o tu CRM (donde guardas tus clientes)."
+    },
+    {
+     "icono": "ubicacion",
+     "titulo": "Sedes o idiomas",
+     "texto": "Varias sedes, varios idiomas o públicos muy distintos."
+    },
+    {
+     "icono": "calendario",
+     "titulo": "Procesos propios",
+     "texto": "Reservas, presupuestos o zonas privadas para clientes que no caben en un formulario."
+    },
+    {
+     "icono": "carrito",
+     "titulo": "Canal de venta",
+     "texto": "Una parte importante de tus ventas empieza en la web."
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "El error típico",
+   "titulo": "Decidir por la primera\nfactura y no por el\ncoste a [3 años]",
+   "cuerpo": [
+    "Suma lo que pagarás en ese tiempo: **licencias y plugins** (complementos que añaden funciones), mantenimiento, parches cuando la plantilla no da más de sí y, a veces, rehacer la web."
+   ],
+   "destacado": "Y al revés: pagar a medida lo que no vas a usar tampoco compensa."
+  },
+  {
+   "tipo": "cita",
+   "etiqueta": "La pregunta que lo decide",
+   "texto": "¿Qué tiene que hacer\ntu web por tu negocio\n[dentro de un año]?",
+   "autor": "Equipo Corexia",
+   "rol": "Ingeniería digital para empresas que crecen",
+   "fondo": "degradado"
+  },
+  {
+   "tipo": "pasos",
+   "titulo": "Cómo lo decidimos\ncontigo",
+   "pasos": [
+    {
+     "titulo": "Entendemos cómo vendes",
+     "texto": "Cómo llegan tus clientes, qué piden y dónde se atasca el proceso."
+    },
+    {
+     "titulo": "Listamos lo que debe hacer la web",
+     "texto": "Hoy y dentro de un año: idiomas, sedes, reservas, integraciones."
+    },
+    {
+     "titulo": "Te recomendamos una opción",
+     "texto": "Aunque sea la más sencilla. Con alcance, precio y plazos cerrados por escrito."
+    }
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Comenta [DECIDIR]",
+   "texto": "y te ayudamos a elegir entre plantilla y a medida según tu caso.",
+   "secundario": "O pide tu primera consulta gratis",
+   "web": "corexia.es"
+  }
+ ],
+ "caption": "La web más barata no siempre es la que menos cuesta.\n\nPlantilla o a medida es una de las dudas más habituales cuando una empresa renueva su web. Y la respuesta honesta es que ninguna es mejor en abstracto: depende de lo que tenga que hacer tu web.\n\nUna plantilla compensa cuando empiezas, necesitas estar online pronto, tienes pocas páginas y la web sirve sobre todo para informar y recoger contactos.\n\nA medida compensa cuando la web se tiene que conectar con tu programa de gestión o tu CRM (la herramienta donde guardas tus clientes), cuando hay varias sedes, idiomas o procesos propios, o cuando la web es un canal de venta clave.\n\nEl error típico es decidir por la primera factura. Mira el coste a 3 años: licencias y plugins (complementos que añaden funciones), mantenimiento, parches cuando la plantilla se queda corta y, a veces, rehacerla. Y al revés: pagar a medida lo que no vas a usar tampoco compensa.\n\nNuestra pregunta para decidir: ¿qué tiene que hacer tu web por tu negocio dentro de un año?\n\nComenta DECIDIR y te ayudamos a elegir según tu caso. O pide tu primera consulta gratis en corexia.es.\n\n#diseñoweb #paginaweb #pymes #webamedida #wordpress #transformaciondigital #alicante #valencia",
+ "gbp": "Web con plantilla o web a medida: cuándo compensa cada una.\n\nNinguna opción es mejor en abstracto; depende de lo que tenga que hacer la web por tu negocio.\n\nUna plantilla compensa cuando empiezas, necesitas estar online pronto, tienes pocas páginas en un solo idioma y la web sirve sobre todo para informar y recoger contactos.\n\nUna web a medida compensa cuando tiene que conectarse con tu programa de gestión o tu CRM (la herramienta donde guardas tus clientes), cuando hay varias sedes, idiomas o procesos propios, o cuando la web es un canal de venta clave.\n\nEl error más habitual es decidir solo por el precio inicial. Conviene mirar el coste a tres años: licencias y complementos, mantenimiento, cambios que la plantilla no admite y, en algunos casos, tener que rehacer la web. También ocurre lo contrario: pagar a medida funciones que no se van a usar.\n\nEn Corexia primero entendemos cómo vende tu empresa, después listamos lo que la web debe hacer hoy y dentro de un año, y te recomendamos la opción que compensa, con alcance, precio y plazos cerrados por escrito.\n\nPrimera consulta gratis en corexia.es",
+ "linkedin_titulo": "Web con plantilla o a medida: cuándo compensa cada una",
+ "linkedin_texto": "«¿Plantilla o a medida?» no se responde con una preferencia técnica, sino con otra pregunta: ¿qué tiene que hacer la web por el negocio dentro de un año?\n\nUna plantilla bien elegida es una decisión sensata para muchas empresas. Compensa cuando la prioridad es estar online pronto, el sitio tiene pocas páginas y un solo idioma, y su función principal es presentar la empresa y recoger contactos.\n\nEl desarrollo a medida compensa cuando la web forma parte del proceso comercial: se conecta con el programa de gestión o el CRM (la herramienta donde se guardan los clientes), da servicio a varias sedes o idiomas, gestiona reservas, presupuestos o zonas privadas para clientes, o es un canal de venta clave.\n\nEl error que más vemos es comparar solo la primera factura. A tres años entran en juego licencias y plugins, mantenimiento, los parches cuando la plantilla se queda corta y, a veces, rehacer la web desde cero. El error contrario existe y también cuesta dinero: pagar desarrollo a medida para funciones que nadie va a usar.\n\nNuestro criterio, en tres pasos:\n1. Entender cómo vende la empresa y dónde se atasca el proceso.\n2. Listar lo que la web debe hacer hoy y dentro de un año.\n3. Recomendar la opción que compensa, aunque sea la más sencilla, con alcance, precio y plazos cerrados por escrito.\n\n¿En vuestra empresa la web es hoy un folleto o una herramienta de venta?"
+}
