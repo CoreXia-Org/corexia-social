@@ -1,0 +1,123 @@
+{
+ "palabra_cta": "DIAGNÓSTICO",
+ "variante": "dia",
+ "pieza": "carrusel",
+ "slides": [
+  {
+   "tipo": "portada",
+   "fondo": "degradado",
+   "titulo": "Antes de darte\nun presupuesto,\n[diagnosticamos].",
+   "subtitulo": "Así es un Diagnóstico Digital por dentro: qué revisamos y qué te llevas.",
+   "tamano": 92
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Paso 1 · Entrevista con gerencia",
+   "titulo": "Primero, tus objetivos.\nDespués, la [tecnología].",
+   "cuerpo": [
+    "Nuestros ingenieros se sientan con la dirección: qué quieres conseguir este año, qué servicios te dejan más margen y dónde se escapan clientes."
+   ],
+   "destacado": "Sin entender cómo vende tu empresa, cualquier presupuesto es una suposición."
+  },
+  {
+   "tipo": "iconos",
+   "etiqueta": "Paso 2 · Auditoría técnica",
+   "titulo": "Cómo te ven Google\ny los buscadores con IA",
+   "items": [
+    {
+     "icono": "movil",
+     "titulo": "Tu web",
+     "texto": "Velocidad, móvil, formularios y errores que frenan a quien quiere contactarte."
+    },
+    {
+     "icono": "lupa",
+     "titulo": "Google",
+     "texto": "Para qué búsquedas apareces y para cuáles no, aunque sean tu servicio."
+    },
+    {
+     "icono": "rayo",
+     "titulo": "Buscadores con IA",
+     "texto": "Si ChatGPT o Gemini te mencionan cuando alguien pregunta por lo que haces."
+    },
+    {
+     "icono": "grafica",
+     "titulo": "3 competidores",
+     "texto": "Los comparamos contigo en todo lo anterior, punto por punto."
+    }
+   ]
+  },
+  {
+   "tipo": "notificaciones",
+   "etiqueta": "Paso 3 · Embudo comercial",
+   "titulo": "¿Cuántas llegan y\ncuántas se pierden?",
+   "texto": "Seguimos el camino de cada solicitud, desde que un cliente te escribe hasta que firma. Ahí buscamos las fugas.",
+   "hora": "9:12",
+   "fecha": "lunes",
+   "avisos": [
+    {
+     "app": "Formulario web",
+     "icono": "mensaje",
+     "titulo": "Solicitud sin responder",
+     "texto": "Llegó el viernes. Nadie la tiene asignada.",
+     "cuando": "3 d"
+    },
+    {
+     "app": "Correo",
+     "icono": "documento",
+     "titulo": "Presupuesto enviado",
+     "texto": "Nadie ha vuelto a llamar al cliente.",
+     "cuando": "14 d"
+    }
+   ]
+  },
+  {
+   "tipo": "antesdespues",
+   "etiqueta": "Paso 4 · Automatización",
+   "titulo": "Qué tareas pueden\nhacerse solas",
+   "antes": {
+    "titulo": "Hoy, a mano",
+    "items": [
+     "Pasar cada factura de proveedor a contabilidad",
+     "Responder una a una las mismas preguntas por correo"
+    ]
+   },
+   "despues": {
+    "titulo": "Después, en automático",
+    "items": [
+     "La factura se lee y se registra sola",
+     "Respuesta automática a las preguntas frecuentes"
+    ]
+   }
+  },
+  {
+   "tipo": "pasos",
+   "etiqueta": "Lo que te llevas",
+   "titulo": "Hoja de ruta a [12 meses],\ncon presupuesto y\nretorno por fase",
+   "pasos": [
+    {
+     "titulo": "Fase 1 · Lo que más frena hoy",
+     "texto": "Los arreglos que antes se notan en solicitudes y ventas."
+    },
+    {
+     "titulo": "Fase 2 · Lo que ahorra horas",
+     "texto": "Las tareas a automatizar, con las horas que liberan cada semana."
+    },
+    {
+     "titulo": "Fase 3 · Lo que te hace crecer",
+     "texto": "Visibilidad en buscadores y captación de nuevos clientes."
+    }
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Comenta\n[DIAGNÓSTICO]",
+   "texto": "y te contamos cómo funciona.",
+   "secundario": "Te presentamos la hoja de ruta y tú decides qué fase hacer y cuándo.",
+   "web": "corexia.es"
+  }
+ ],
+ "caption": "¿Te han dado un presupuesto sin preguntarte cómo vende tu empresa?\n\nEn Corexia no presupuestamos una web, un posicionamiento o una automatización sin entender antes el negocio. Para eso hacemos el Diagnóstico Digital. Lo hace nuestro equipo de ingeniería, junto a la dirección de tu empresa. Así es por dentro:\n\n1. Entrevista con gerencia. Qué quieres conseguir este año, qué servicios te dejan más margen y dónde notas que se escapan clientes.\n\n2. Auditoría técnica. Revisamos tu web (velocidad, móvil, formularios), para qué búsquedas apareces en Google y si los buscadores con IA, como ChatGPT o Gemini, te mencionan cuando alguien pregunta por lo que haces. Y lo comparamos con 3 competidores.\n\n3. Embudo comercial, es decir, el camino de un cliente desde que te escribe hasta que firma. Contamos cuántas solicitudes llegan y cuántas se pierden por el camino.\n\n4. Automatización. Qué tareas repetitivas pueden hacerse solas y cuántas horas a la semana liberarían.\n\nEl resultado: una hoja de ruta a 12 meses en tres fases (lo que más frena hoy, lo que ahorra horas y lo que te hace crecer), cada una con su presupuesto y el retorno esperado. Te la presentamos en una reunión y tú decides qué fase hacer y cuándo.\n\nComenta DIAGNÓSTICO y te contamos cómo funciona.\n\n#transformaciondigital #pymes #diseñoweb #posicionamientoweb #automatizacion #riberaalta #valencia #alicante",
+ "gbp": "Cómo es un Diagnóstico Digital por dentro.\n\nAntes de presupuestar una web, un posicionamiento en buscadores o una automatización, en Corexia entendemos cómo vende la empresa. Nuestro equipo de ingeniería hace el diagnóstico junto a la dirección, en cuatro partes:\n\n1. Entrevista con gerencia: objetivos del año, servicios con más margen y dónde se pierden clientes.\n\n2. Auditoría técnica: estado de la web (velocidad, móvil y formularios), visibilidad en Google y en los buscadores con inteligencia artificial, como ChatGPT o Gemini, comparada con tres competidores.\n\n3. Revisión del embudo comercial, el camino del cliente desde que contacta hasta que firma: cuántas solicitudes llegan y cuántas se pierden.\n\n4. Procesos que se pueden automatizar y las horas semanales que se ahorrarían.\n\nEl resultado es una hoja de ruta a 12 meses en tres fases, cada una con su presupuesto y el retorno esperado. Te la presentamos y la empresa decide qué fase abordar y cuándo.\n\nPrimera consulta gratis en corexia.es",
+ "linkedin_titulo": "Cómo es un Diagnóstico Digital por dentro",
+ "linkedin_texto": "Diagnosticar antes de recetar.\n\nEn medicina nadie aceptaría un tratamiento sin una exploración previa. En digital, en cambio, es habitual recibir un presupuesto de web, de posicionamiento o de publicidad sin que nadie haya preguntado cómo vende la empresa.\n\nPor eso no damos presupuesto sin entender antes el negocio. Nuestro Diagnóstico Digital lo hace nuestro equipo de ingeniería junto a la dirección, en cuatro partes:\n\n1. Entrevista con gerencia: objetivos del año, servicios con más margen y dónde se pierden clientes.\n2. Auditoría técnica de la web y de la visibilidad en Google y en los buscadores con IA, como ChatGPT o Gemini, comparada con tres competidores.\n3. Revisión del embudo comercial: cuántas solicitudes llegan y cuántas se pierden entre el primer contacto y la firma.\n4. Procesos que se pueden automatizar y las horas semanales que liberarían.\n\nEl entregable no es un informe genérico generado por una herramienta, sino una hoja de ruta a 12 meses en tres fases, cada una con presupuesto y retorno esperado. Se presenta en una reunión y la dirección decide con criterio qué hacer primero y qué puede esperar.\n\nA veces la conclusión es que la web no es el problema, sino lo que ocurre después de que llega una solicitud. Preferimos decirlo antes de vender nada.\n\n¿Cuándo fue la última vez que alguien revisó a la vez vuestra web, vuestra captación y vuestros procesos?"
+}
