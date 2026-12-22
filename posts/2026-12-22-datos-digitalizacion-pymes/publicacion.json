@@ -1,0 +1,199 @@
+{
+ "palabra_cta": "DATOS",
+ "variante": "boceto",
+ "pieza": "carrusel",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "Tener web ya no\nte [diferencia]",
+   "pie": "Lo que dicen los datos del INE\ny qué hacer con ellos.",
+   "tamano": 100,
+   "caja": [
+    110,
+    700,
+    80,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "grafica",
+     "x": 80,
+     "y": 220,
+     "tam": 290
+    },
+    {
+     "nombre": "pensativo",
+     "x": 370,
+     "y": 200,
+     "tam": 440
+    },
+    {
+     "nombre": "lupa",
+     "x": 810,
+     "y": 230,
+     "tam": 210
+    },
+    {
+     "nombre": "portatil",
+     "x": 790,
+     "y": 450,
+     "tam": 230
+    }
+   ]
+  },
+  {
+   "tipo": "dato",
+   "etiqueta": "Dato 1 · La web",
+   "cifra": "82,9 %",
+   "titulo": "de las empresas\ncon 10 o más empleados\ntiene web",
+   "texto": "Entre las que tienen Internet. Hace años, tener web te distinguía. Hoy es lo mínimo que espera tu cliente.",
+   "fuente": "Fuente: INE, Encuesta TIC en empresas, 1.er trimestre de 2026",
+   "tamano": 210,
+   "caja": [
+    110,
+    210,
+    110,
+    190
+   ]
+  },
+  {
+   "tipo": "antesdespues",
+   "etiqueta": "Qué ha cambiado",
+   "titulo": "Lo que te diferencia\nya no es lo mismo",
+   "antes": {
+    "titulo": "Antes bastaba con",
+    "items": [
+     "Tener web",
+     "Salir en Google con tu nombre"
+    ]
+   },
+   "despues": {
+    "titulo": "Ahora marca la diferencia",
+    "items": [
+     "Que la web consiga solicitudes",
+     "Que cada solicitud se responda rápido",
+     "Saber de dónde llega cada cliente"
+    ]
+   },
+   "caja": [
+    110,
+    210,
+    110,
+    190
+   ]
+  },
+  {
+   "tipo": "dato",
+   "etiqueta": "Dato 2 · La inteligencia artificial",
+   "cifra": "33,6 %",
+   "titulo": "de las empresas\ncon 10 o más empleados\nya usa IA",
+   "texto": "Una de cada tres, en el primer trimestre de 2026. La pregunta ya no es si usarla, sino para qué tarea concreta.",
+   "fuente": "Fuente: INE, Encuesta TIC en empresas, 1.er trimestre de 2026",
+   "fondo": "degradado",
+   "tamano": 210
+  },
+  {
+   "tipo": "iconos",
+   "etiqueta": "Dónde está la diferencia",
+   "titulo": "Que las tres piezas\n[trabajen juntas]",
+   "items": [
+    {
+     "icono": "movil",
+     "titulo": "La web",
+     "texto": "Convierte visitas en solicitudes, también desde el teléfono móvil."
+    },
+    {
+     "icono": "lupa",
+     "titulo": "La captación",
+     "texto": "Google, anuncios y buscadores con IA, como ChatGPT, te traen a quien busca lo que haces."
+    },
+    {
+     "icono": "ajustes",
+     "titulo": "Los procesos",
+     "texto": "Cada solicitud llega a quien toca y se responde sin copiar datos a mano."
+    }
+   ],
+   "caja": [
+    110,
+    210,
+    110,
+    190
+   ],
+   "dibujos": [
+    {
+     "nombre": "portatil",
+     "x": 110,
+     "y": 930,
+     "tam": 230
+    },
+    {
+     "nombre": "flecha",
+     "x": 420,
+     "y": 950,
+     "tam": 200
+    },
+    {
+     "nombre": "engranajes",
+     "x": 700,
+     "y": 920,
+     "tam": 240
+    }
+   ]
+  },
+  {
+   "tipo": "pasos",
+   "etiqueta": "Para empezar 2027",
+   "titulo": "3 preguntas\npara tu equipo",
+   "pasos": [
+    {
+     "titulo": "¿Cuántas solicitudes trajo\nla web en 2026?",
+     "texto": "Y cuántas acabaron en cliente. Si no lo sabes, empieza por medirlo."
+    },
+    {
+     "titulo": "¿Qué tarea le quita más\nhoras a tu equipo?",
+     "texto": "Es la primera candidata a automatizar, es decir, a que se haga sola."
+    },
+    {
+     "titulo": "¿Te encuentran cuando\nbuscan lo que haces?",
+     "texto": "Pruébalo en Google y en un buscador con IA, sin escribir tu nombre."
+    }
+   ],
+   "caja": [
+    110,
+    210,
+    110,
+    190
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Comenta\n[DATOS]",
+   "texto": "y te enviamos las tres preguntas para planificar 2027, con qué mirar en cada una y cómo medirlo.",
+   "secundario": "En Corexia primero entendemos **cómo vende tu empresa**; después proponemos.",
+   "caja": [
+    110,
+    200,
+    380,
+    170
+   ],
+   "dibujos": [
+    {
+     "nombre": "calendario",
+     "x": 730,
+     "y": 220,
+     "tam": 280
+    },
+    {
+     "nombre": "contento",
+     "x": 700,
+     "y": 580,
+     "tam": 320
+    }
+   ]
+  }
+ ],
+ "caption": "Tener web ya no diferencia a tu empresa. Los datos del INE lo dejan claro.\n\nEl 82,9 % de las empresas de 10 o más empleados con conexión a Internet tiene web. Y el 33,6 % de las empresas de 10 o más empleados usó inteligencia artificial en el primer trimestre de 2026: una de cada tres (fuente: INE, Encuesta sobre el uso de TIC y del comercio electrónico en las empresas, primer trimestre de 2026).\n\nSi casi todas tienen web, lo que marca la diferencia es otra cosa: que la web consiga solicitudes, que la captación (Google, anuncios y buscadores con IA como ChatGPT) traiga a quien busca lo que haces, y que cada solicitud llegue a quien toca y se responda rápido. Tres piezas que tienen que trabajar juntas.\n\nTres preguntas para hacerte antes de empezar 2027:\n1. ¿Cuántas solicitudes trajo tu web en 2026 y cuántas acabaron en cliente?\n2. ¿Qué tarea repetitiva le quita más horas a tu equipo?\n3. ¿Te encuentran en Google y en un buscador con IA cuando buscan lo que haces, sin escribir tu nombre?\n\nComenta DATOS y te enviamos las tres preguntas para planificar 2027, con qué mirar en cada una y cómo medirlo.\n\n#transformaciondigital #pymes #empresas #inteligenciaartificial #diseñoweb #vegabaja #alicante #valencia",
+ "gbp": "Tener web ya no diferencia a una empresa. Según el INE, el 82,9 % de las empresas de 10 o más empleados con conexión a Internet tiene página web, y el 33,6 % de las empresas de 10 o más empleados usó inteligencia artificial en el primer trimestre de 2026 (Encuesta sobre el uso de TIC y del comercio electrónico en las empresas, primer trimestre de 2026).\n\nLa diferencia está en que tres piezas trabajen juntas: una web que convierte visitas en solicitudes, una captación que trae a quien busca lo que haces (Google, anuncios y buscadores con inteligencia artificial como ChatGPT) y unos procesos que hacen llegar cada solicitud a quien toca, sin copiar datos a mano.\n\nTres preguntas para planificar 2027:\n1. ¿Cuántas solicitudes trajo la web en 2026 y cuántas acabaron en cliente?\n2. ¿Qué tarea repetitiva le quita más horas al equipo?\n3. ¿Te encuentran en Google y en un buscador con inteligencia artificial cuando buscan lo que haces, sin escribir tu nombre?\n\nPrimera consulta gratis en corexia.es",
+ "linkedin_titulo": "Digitalización de las pymes en 2026: datos y qué hacer",
+ "linkedin_texto": "Tener web ya no es una ventaja competitiva. Es el mínimo.\n\nLa última Encuesta sobre el uso de TIC y del comercio electrónico en las empresas del INE (primer trimestre de 2026) deja dos datos que conviene leer juntos:\n\n· El 82,9 % de las empresas de 10 o más empleados con conexión a Internet tiene página web.\n· El 33,6 % de las empresas de 10 o más empleados usó inteligencia artificial en el primer trimestre de 2026.\n\nNuestra lectura: la encuesta mide adopción, no resultados. Que una empresa tenga web o use IA no dice si esa web genera solicitudes ni si la IA ahorra horas a alguien. Y ahí está la diferencia real entre pymes que crecen y pymes que solo están presentes.\n\nMuchas veces el atasco no es la falta de una herramienta, sino que la web, la captación y los procesos internos funcionan por separado: la web recibe una solicitud, alguien la copia a mano en otra herramienta y nadie sabe al final del año qué canal trajo a cada cliente.\n\nAntes de decidir el presupuesto digital de 2027, proponemos tres preguntas al equipo directivo:\n\n1. ¿Cuántas solicitudes trajo la web en 2026 y cuántas se convirtieron en clientes? Si no hay respuesta, la prioridad es medir.\n2. ¿Qué tarea repetitiva consume más horas cada semana? Es la primera candidata a automatizar.\n3. ¿Os encuentran en Google y en los buscadores con IA cuando alguien busca lo que hacéis, sin escribir vuestro nombre?\n\nLas respuestas suelen ordenar las prioridades mejor que cualquier lista de tendencias.\n\n¿Cuál de las tres os cuesta más responder con datos?\n\nFuente: INE, Encuesta sobre el uso de TIC y del comercio electrónico en las empresas. Año 2025 - Primer trimestre 2026 (ine.es)."
+}
