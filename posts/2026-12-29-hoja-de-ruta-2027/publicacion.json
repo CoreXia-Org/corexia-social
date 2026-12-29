@@ -1,0 +1,130 @@
+{
+ "palabra_cta": "HOJA",
+ "variante": "noche",
+ "pieza": "carrusel",
+ "slides": [
+  {
+   "tipo": "portada",
+   "cifra": "3",
+   "titulo": "fases para ordenar\nlo digital de tu\nempresa en [2027]",
+   "pie": "¿En cuál estás tú?"
+  },
+  {
+   "tipo": "antesdespues",
+   "etiqueta": "Por qué por fases",
+   "titulo": "El orden importa\nmás que la herramienta",
+   "antes": {
+    "titulo": "Sin orden",
+    "items": [
+     "Anuncios que llevan a una web que no consigue solicitudes",
+     "Automatizar un proceso que cada uno hace a su manera"
+    ]
+   },
+   "despues": {
+    "titulo": "Por fases",
+    "items": [
+     "Cada fase prepara la siguiente",
+     "Sabes qué medir antes de invertir más"
+    ]
+   }
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Fase 1 · Ordenar la base",
+   "titulo": "Una web que consigue\n[solicitudes]",
+   "cuerpo": [
+    "Que pedir presupuesto sea fácil también desde el móvil, que puedas medir de dónde llega cada cliente y que Google te encuentre cuando buscan lo que haces en tu zona."
+   ],
+   "destacado": "Objetivo medible: saber cuántas solicitudes llegan cada mes y desde qué canal."
+  },
+  {
+   "tipo": "notificaciones",
+   "etiqueta": "Fase 2 · Automatizar lo repetitivo",
+   "titulo": "Lo que se repite,\nque se haga [solo]",
+   "texto": "Objetivo medible: las horas a la semana que tu equipo deja de dedicar a copiar datos y contestar lo mismo.",
+   "hora": "8:30",
+   "fecha": "lunes",
+   "avisos": [
+    {
+     "app": "Tu web",
+     "icono": "mensaje",
+     "titulo": "Solicitud asignada al comercial",
+     "texto": "El cliente ya ha recibido respuesta",
+     "cuando": "ahora"
+    },
+    {
+     "app": "Reservas",
+     "icono": "calendario",
+     "titulo": "Recordatorio de cita enviado",
+     "texto": "Cita de mañana a las 10:00",
+     "cuando": "5 min"
+    },
+    {
+     "app": "Informes",
+     "icono": "documento",
+     "titulo": "Informe mensual listo",
+     "texto": "Solicitudes, pedidos y ventas del mes",
+     "cuando": "1 h"
+    }
+   ]
+  },
+  {
+   "tipo": "iconos",
+   "etiqueta": "Fase 3 · Crecer con datos",
+   "titulo": "Invertir donde los\ndatos dicen que rinde",
+   "items": [
+    {
+     "icono": "lupa",
+     "titulo": "SEO",
+     "texto": "Aparecer en Google y en buscadores con IA, como ChatGPT, sin pagar por cada clic."
+    },
+    {
+     "icono": "rayo",
+     "titulo": "Publicidad",
+     "texto": "Google Ads solo para los servicios que ya te traen clientes, no para todos."
+    },
+    {
+     "icono": "ubicacion",
+     "titulo": "Nuevos mercados",
+     "texto": "Otras ciudades, otros idiomas o venta online."
+    },
+    {
+     "icono": "grafica",
+     "titulo": "Objetivo medible",
+     "texto": "Clientes nuevos por canal y lo que cuesta conseguir cada uno."
+    }
+   ]
+  },
+  {
+   "tipo": "pasos",
+   "fondo": "degradado",
+   "etiqueta": "Sin plazos fijos: se avanza cuando la fase anterior ya se mide",
+   "titulo": "¿En qué fase\nestás hoy?",
+   "pasos": [
+    {
+     "titulo": "¿Sabes cuántas solicitudes\ntrae tu web cada mes?",
+     "texto": "Si no, empieza por la fase 1."
+    },
+    {
+     "titulo": "¿Ya lo mides, pero tu equipo\nsigue copiando datos a mano?",
+     "texto": "Toca la fase 2."
+    },
+    {
+     "titulo": "¿Sabes qué canal te trae\nlos mejores clientes?",
+     "texto": "Estás listo para invertir en la fase 3."
+    }
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Comenta [HOJA]",
+   "texto": "y te avisamos cuando esté lista nuestra guía «Hoja de ruta digital para pymes en crecimiento».",
+   "secundario": "Las tres fases por escrito: qué revisar, en qué orden y cómo medir cada una.",
+   "web": "corexia.es"
+  }
+ ],
+ "caption": "El error más caro al planificar lo digital de 2027 no es elegir mal la herramienta. Es el orden.\n\nEnero es el mes en que muchas empresas deciden qué hacer con su web, su publicidad y sus procesos. Y es fácil empezar por el final: pagar anuncios que llevan a una web que no consigue solicitudes, o automatizar un proceso que cada persona hace a su manera. Por eso en Corexia nuestro equipo trabaja en tres fases, cada una con un objetivo que se puede medir:\n\nFase 1 · Ordenar la base. Una web en la que pedir presupuesto sea fácil también desde el móvil, medición para saber de dónde llega cada cliente y que Google te encuentre cuando buscan lo que haces.\nObjetivo: saber cuántas solicitudes llegan cada mes y desde qué canal.\n\nFase 2 · Automatizar lo repetitivo. Solicitudes que llegan solas al comercial, reservas con recordatorio, pedidos sin copiar datos a mano e informes que se preparan solos.\nObjetivo: las horas a la semana que tu equipo recupera.\n\nFase 3 · Crecer con datos. SEO (aparecer en Google y en buscadores con IA, como ChatGPT, sin pagar por cada clic), publicidad en Google para los servicios que ya te traen clientes y, si toca, nuevos mercados.\nObjetivo: clientes nuevos por canal y lo que cuesta conseguir cada uno.\n\n¿Por dónde empezar? Si no sabes cuántas solicitudes trae tu web, por la fase 1. Saltarse fases suele salir caro. Y no hace falta un plazo fijo por fase: se pasa a la siguiente cuando la anterior ya se puede medir.\n\nEstamos preparando la guía «Hoja de ruta digital para pymes en crecimiento», con las tres fases por escrito: qué revisar, en qué orden y cómo medir cada una.\n\nComenta HOJA y te avisamos cuando esté disponible.\n\n#transformaciondigital #pymes #empresas #planificacion #automatizacion #diseñoweb #riberaalta #valencia",
+ "gbp": "Tu hoja de ruta digital para 2027 en tres fases.\n\nAl planificar el año, el error más habitual es el orden: invertir en publicidad que lleva a una web que no consigue solicitudes, o automatizar procesos que aún no están definidos. En Corexia proponemos avanzar por fases, cada una con un objetivo medible:\n\n1. Ordenar la base: una web en la que pedir presupuesto sea fácil también desde el móvil, medición del origen de cada cliente y presencia en Google. Objetivo: saber cuántas solicitudes llegan cada mes y desde qué canal.\n\n2. Automatizar lo repetitivo: solicitudes, reservas, pedidos e informes que se gestionan sin copiar datos a mano. Objetivo: horas semanales que recupera el equipo.\n\n3. Crecer con datos: posicionamiento en Google y en buscadores con inteligencia artificial, publicidad en Google para los servicios que ya generan clientes y nuevos mercados. Objetivo: clientes nuevos por canal y coste de cada uno.\n\nEstamos preparando la guía «Hoja de ruta digital para pymes en crecimiento», con qué revisar, en qué orden y cómo medir cada fase.\n\nPrimera consulta gratis en corexia.es",
+ "linkedin_titulo": "Hoja de ruta digital para 2027 en tres fases",
+ "linkedin_texto": "Planificar lo digital de 2027 empieza por decidir el orden, no las herramientas.\n\nEn estas semanas muchas direcciones cierran presupuestos: una web nueva, más inversión en publicidad, algo de inteligencia artificial. El problema rara vez es la herramienta elegida, sino el orden. Invertir en anuncios que llevan a una web que no consigue solicitudes, o automatizar un proceso que cada persona hace a su manera, solo acelera lo que ya no funciona.\n\nPor eso proponemos trabajar en tres fases, cada una con un objetivo medible:\n\n1. Ordenar la base. Una web que consigue que las visitas pidan presupuesto, medición del origen de cada cliente y presencia básica en Google.\nObjetivo: saber cuántas solicitudes llegan cada mes y desde qué canal.\n\n2. Automatizar lo repetitivo. Solicitudes, reservas, pedidos e informes sin copiar datos a mano.\nObjetivo: horas semanales que recupera el equipo.\n\n3. Crecer con datos. Posicionamiento en Google y en buscadores con IA, publicidad para los servicios que ya traen clientes y nuevos mercados.\nObjetivo: clientes nuevos por canal y lo que cuesta conseguir cada uno.\n\nLa regla que aplicamos: no se pasa a la siguiente fase sin poder medir la anterior. Sin el dato de la fase 1, cualquier inversión de la fase 3 es una apuesta.\n\nEstamos preparando la guía «Hoja de ruta digital para pymes en crecimiento», con las tres fases desarrolladas: qué revisar, en qué orden y cómo medir cada una.\n\n¿Cuál es la prioridad digital de tu empresa para 2027 y en qué fase la situarías?"
+}
